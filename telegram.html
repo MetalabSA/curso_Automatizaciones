@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar Telegram en n8n — Curso Automatiza</title>
+<meta name="description" content="Mini guía para crear un bot de Telegram, conectarlo a n8n y obtener el chat ID. Paso a paso, sin conocimientos técnicos.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="telegram" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Puesta a punto · Antes del módulo 7</p>
+    <h1>Conectar Telegram</h1>
+    <p class="lead">Crear un bot, conectarlo a n8n y obtener el chat ID. Es la forma más rápida de tener un agente atendiendo 24/7 sin pasar por WhatsApp Business.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">⏱ 20–30 minutos</li>
+      <li class="chip">🎯 Nivel cero</li>
+      <li class="chip">🤖 Bot + n8n</li>
+      <li class="chip chip--salvia">Se hace antes de la clase 7</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">La idea en 30 segundos</p>
+      <p>Telegram te da un <strong>bot</strong> con un token. Ese token es la llave que n8n usa para leer y enviar mensajes. El <strong>chat ID</strong> es el número que identifica la conversación: el de tu usuario, el de un cliente o el de un grupo. Con esas dos cosas, el agente puede recibir y responder.</p>
+    </div>
+
+    <h2>Antes de empezar</h2>
+    <ul class="clean">
+      <li>Telegram instalado en el teléfono o abierto en <a href="https://web.telegram.org/" target="_blank" rel="noopener">web.telegram.org</a>.</li>
+      <li>n8n Cloud (recomendado) o tu instancia self-hosted con HTTPS.</li>
+      <li>El celular a mano para aprobar el bot y mandar el primer mensaje.</li>
+      <li>10 minutos de paciencia: el bot no puede escribirte primero.</li>
+    </ul>
+
+    <div class="callout callout--warn">
+      <p class="callout__title">El token es una contraseña</p>
+      <p>No lo pegues en el chat del curso, en un Sheet ni en un repositorio. Si se filtra, cualquiera puede controlar tu bot. Se revoca desde BotFather y se genera otro.</p>
+    </div>
+  </section>
+
+  <section class="section" id="botfather">
+    <span class="section__kicker">Paso 1</span>
+    <h2>Crea el bot con BotFather</h2>
+    <ol class="steps">
+      <li><strong>Abrí BotFather</strong><p>En Telegram, busca <strong>@BotFather</strong> (el oficial, con tilde azul). Inicia el chat y toca <strong>Start</strong>.</p></li>
+      <li><strong>Crea un bot nuevo</strong><p>Escribe <code class="inline">/newbot</code>. BotFather te pide dos cosas: un nombre visible (“Vereda Soporte”) y un usuario que termine en <code class="inline">bot</code> (“vereda_soporte_bot”). El usuario tiene que estar libre.</p></li>
+      <li><strong>Guarda el token</strong><p>BotFather te devuelve algo así: <code class="inline">123456789:AAH... </code>. Copialo y guardalo en un lugar seguro. Es la única vez que lo muestra completo.</p></li>
+      <li><strong>Opcional: descripción y foto</strong><p>Con <code class="inline">/setdescription</code> y <code class="inline">/setuserpic</code> puedes dejar el bot presentable para la demo.</p></li>
+    </ol>
+    <div class="callout callout--tip">
+      <p class="callout__title">Un bot por práctica</p>
+      <p>Crea un bot distinto para el curso. Si después armas el bot real de tu negocio, no mezclas pruebas con clientes.</p>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <span class="section__kicker">Paso 2</span>
+    <h2>Inicia la conversación</h2>
+    <p>Un bot no puede mandarte el primer mensaje: Telegram lo prohíbe para evitar spam. Abrí el link <code class="inline">t.me/TU_BOT</code> (o busca el usuario que creaste), toca <strong>Start</strong> y mándale “hola”.</p>
+    <p>Si no lo haces, el primer envío desde n8n va a fallar con <em>“chat not found”</em>. No es un error de n8n: es que la conversación todavía no existe.</p>
+  </section>
+
+  <section class="section" id="credencial">
+    <span class="section__kicker">Paso 3</span>
+    <h2>Conecta el bot a n8n</h2>
+    <ol class="steps">
+      <li><strong>Agrega una ficha de Telegram</strong><p>En n8n, busca “Telegram” y arrastra el nodo <strong>Telegram</strong> (no el Trigger todavía).</p></li>
+      <li><strong>Crea la credencial</strong><p>En <em>Credential</em>, elige <em>Create new</em>. Pega el token de BotFather y guarda. El nombre puede ser “Telegram · Vereda”.</p></li>
+      <li><strong>Prueba el bot</strong><p>En el nodo, elige <em>Send Message</em>, poné tu chat ID (lo ves en el paso 4) y un texto: “Hola desde n8n”. Ejecuta y revisa Telegram.</p></li>
+    </ol>
+    <div class="callout callout--warn">
+      <p class="callout__title">Self-hosted</p>
+      <p>Si tu n8n no tiene una URL pública con HTTPS, el trigger de Telegram no va a recibir mensajes. En Cloud funciona sin tocar nada. Para self-hosted, configura <code class="inline">WEBHOOK_URL</code> y un dominio con certificado.</p>
+    </div>
+  </section>
+
+  <section class="section" id="chatid">
+    <span class="section__kicker">Paso 4</span>
+    <h2>Obtené el chat ID</h2>
+    <p>El chat ID es el número que identifica la conversación. La forma más simple de verlo es con el <strong>Telegram Trigger</strong>:</p>
+    <ol class="steps">
+      <li><strong>Agrega un Telegram Trigger</strong><p>Elige el evento <em>Message</em>. Guarda y ejecuta el workflow en modo prueba.</p></li>
+      <li><strong>Mandale un mensaje al bot</strong><p>Desde tu Telegram, escribe “prueba”. El trigger se dispara y muestra los datos.</p></li>
+      <li><strong>Busca <code class="inline">message.chat.id</code></strong><p>En el panel de salida, abrí <code class="inline">message</code> → <code class="inline">chat</code> → <code class="inline">id</code>. Copia ese número. Es tu chat ID.</p></li>
+      <li><strong>Guardalo</strong><p>Anotalo junto al nombre del bot. Lo vas a usar en el nodo de envío y en la memoria del agente.</p></li>
+    </ol>
+
+    <div class="snippet">
+      <div class="snippet__head">
+        <span class="snippet__label">Copiar y pegar · M7</span>
+        <span class="snippet__where">En el chat ID del nodo Telegram</span>
+        <button type="button" class="copy" data-copy="#tg-chat">Copiar</button>
+      </div>
+      <div class="snippet__body">
+        <p class="snippet__what"><strong>Referenciar el chat que escribió:</strong> usa el ID del mensaje que acaba de entrar.</p>
+        <pre><code id="tg-chat">{{ $('Telegram Trigger').item.json.message.chat.id }}</code></pre>
+        <p class="snippet__hint">Cambia <code class="inline">Telegram Trigger</code> por el nombre exacto de tu nodo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="enviar">
+    <span class="section__kicker">Paso 5</span>
+    <h2>Manda el primer mensaje</h2>
+    <ol class="steps">
+      <li><strong>Usa el nodo Telegram</strong><p>Operación <em>Send Message</em>. En <em>Chat ID</em>, pega tu chat ID o la expresión del paso 4. En <em>Text</em>, escribe “Hola desde n8n”.</p></li>
+      <li><strong>Ejecuta</strong><p>Si todo está bien, el mensaje llega a tu Telegram en segundos.</p></li>
+      <li><strong>Prueba el camino inverso</strong><p>Mandale un mensaje al bot y mira cómo el Trigger lo recibe. Ese ida y vuelta es la base del agente del módulo 7.</p></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Checklist de conexión</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-task="tg-t1"><span>Bot creado en BotFather y token guardado.</span></label></li>
+      <li><label><input type="checkbox" data-task="tg-t2"><span>Le di Start al bot y le mandé un mensaje.</span></label></li>
+      <li><label><input type="checkbox" data-task="tg-t3"><span>Credencial de Telegram creada en n8n.</span></label></li>
+      <li><label><input type="checkbox" data-task="tg-t4"><span>Telegram Trigger recibió el mensaje y vi el chat ID.</span></label></li>
+      <li><label><input type="checkbox" data-task="tg-t5"><span>Envié un mensaje desde n8n y llegó.</span></label></li>
+      <li><label><input type="checkbox" data-task="tg-t6"><span>Guardé una captura para la clase 7.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="section" id="errores">
+    <h2>Errores típicos</h2>
+    <details class="acc" open>
+      <summary>“Chat not found”</summary>
+      <div class="acc__body"><p>No le diste Start al bot o el chat ID está mal. Abrí <code class="inline">t.me/TU_BOT</code>, toca Start, mándale “hola” y volvé a probar.</p></div>
+    </details>
+    <details class="acc">
+      <summary>“Unauthorized” o “401”</summary>
+      <div class="acc__body"><p>El token está mal copiado, tiene espacios o fue revocado. Generá uno nuevo en BotFather con <code class="inline">/token</code> y reemplazalo en la credencial.</p></div>
+    </details>
+    <details class="acc">
+      <summary>El trigger no recibe nada</summary>
+      <div class="acc__body"><p>El workflow no está activo o tu self-hosted no tiene URL pública. En Cloud, revisa que hayas ejecutado el trigger en modo prueba y que el bot no tenga un webhook viejo.</p></div>
+    </details>
+    <details class="acc">
+      <summary>“409 Conflict” o webhook duplicado</summary>
+      <div class="acc__body"><p>Hay dos instancias de n8n escuchando el mismo bot, o quedó un webhook viejo. Usa un bot por instancia y borra el webhook anterior desde BotFather o la API de Telegram.</p></div>
+    </details>
+    <details class="acc">
+      <summary>El bot no responde en un grupo</summary>
+      <div class="acc__body"><p>Por defecto, el bot solo lee mensajes que lo mencionan. En grupos, escribe <code class="inline">/start@TU_BOT</code> o cambia el modo privacidad en BotFather (<code class="inline">/setprivacy</code>). Para el curso, practica en un chat individual.</p></div>
+    </details>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Listo para el módulo 7</p>
+      <p>Ya tienes bot, credencial y chat ID. En el <a href="modulos/07-agentes-produccion.html">módulo 7</a> vas a conectar el agente, memoria por chat y una aprobación humana antes de responder casos sensibles.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn-arrow" href="modulos/07-agentes-produccion.html">Ir al módulo 7</a>
+      <a class="btn btn--ghost" href="recursos.html">Ver recursos</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

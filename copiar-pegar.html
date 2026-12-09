@@ -21,27 +21,27 @@
   <section class="module-hero">
     <p class="eyebrow">Recursos · Copiar y pegar</p>
     <h1>Recetario de fórmulas</h1>
-    <p class="lead">Fórmulas, filtros, JSON y prompts listos para pegar en n8n. No hace falta entender la sintaxis: copias, pegás y seguís con el ejercicio.</p>
+    <p class="lead">Fórmulas, filtros, JSON y prompts listos para pegar en n8n. No hace falta entender la sintaxis: copias, pegas y sigues con el ejercicio.</p>
     <ul class="chips">
-      <li class="chip chip--terra">📋 25 recetas</li>
+      <li class="chip chip--terra">📋 38 recetas</li>
       <li class="chip">⚡ Sin explicación técnica</li>
       <li class="chip">🧩 M2 a M9</li>
-      <li class="chip chip--salvia">Para cuando te trabás</li>
+      <li class="chip chip--salvia">Para cuando te trabas</li>
     </ul>
   </section>
 
   <section class="section">
     <div class="callout callout--tip">
       <p class="callout__title">Cómo se usa</p>
-      <p>1) Buscá la receta por módulo. 2) Copia con el botón. 3) Pegala en el campo que dice “Dónde va”. 4) Cambiá solo lo que está entre corchetes o el nombre del nodo. 5) Seguí con el ejercicio. Si quieres entender por qué funciona, está en el <a href="anexo-n8n.html">anexo técnico</a>.</p>
+      <p>1) Buscá la receta por módulo. 2) Copia con el botón. 3) Pegala en el campo que dice “Dónde va”. 4) Cambia solo lo que está entre corchetes o el nombre del nodo. 5) Seguí con el ejercicio. Si quieres entender por qué funciona, está en el <a href="anexo-n8n.html">anexo técnico</a>.</p>
     </div>
 
     <div class="filter-bar" data-filter-bar>
-      <button type="button" data-filter="todos" class="is-active">Todos</button><button type="button" data-filter="m2" class="">M2 · n8n</button><button type="button" data-filter="m3" class="">M3 · IA</button><button type="button" data-filter="m4" class="">M4 · Google</button><button type="button" data-filter="m5" class="">M5 · RAG</button><button type="button" data-filter="m6" class="">M6 · Agentes</button><button type="button" data-filter="m7" class="">M7 · Producción</button><button type="button" data-filter="m9" class="">M9 · Producción</button>
+      <button type="button" data-filter="todos" class="is-active">Todos</button><button type="button" data-filter="m1" class="">M1 · n8n</button><button type="button" data-filter="m2" class="">M2 · n8n</button><button type="button" data-filter="m3" class="">M3 · IA</button><button type="button" data-filter="m4" class="">M4 · Google</button><button type="button" data-filter="m5" class="">M5 · RAG</button><button type="button" data-filter="m6" class="">M6 · Agentes</button><button type="button" data-filter="m7" class="">M7 · Producción</button><button type="button" data-filter="m8" class="">M8 · Orquesta</button><button type="button" data-filter="m9" class="">M9 · Producción</button><button type="button" data-filter="m10" class="">M10 · Escalar</button>
     </div>
 
     <div class="recetario-intro">
-      <p class="small">Las recetas usan datos de ejemplo de Vereda Café. Reemplazá los nombres de nodos por los tuyos. Los prompts están en español LATAM y puedes adaptarlos a tu negocio.</p>
+      <p class="small">Las recetas usan datos de ejemplo de Vereda Café. Reemplaza los nombres de nodos por los tuyos. Los prompts están en español LATAM y puedes adaptarlos a tu negocio.</p>
     </div>
 
     <article class="snippet" data-tags="m2">
@@ -113,7 +113,7 @@
   <div class="snippet__body">
     <p class="snippet__what"><strong>Asunto con el nombre:</strong> Usa el nombre que llegó en el formulario.</p>
     <pre><code id="r-asunto">Bienvenido a Vereda, {{ $('Formulario').item.json.nombre }}</code></pre>
-    <p class="snippet__hint">Cambiá <code>Formulario</code> por el nombre exacto de tu nodo.</p>
+    <p class="snippet__hint">Cambia <code>Formulario</code> por el nombre exacto de tu nodo.</p>
   </div>
 </article>
 <article class="snippet" data-tags="m2">
@@ -186,7 +186,7 @@
     <p class="snippet__what"><strong>Prompt clasificador:</strong> Clasifica un correo con categorías cerradas.</p>
     <pre><code id="r-prompt-clasifica">Clasificá el siguiente correo en una de estas categorías: envío, devolución, venta, mayorista o spam.
 Devolvé SOLO un JSON con las claves: categoria, urgencia (alta/media/baja), pedido (código VC-2026-0000 o vacío) y resumen (máximo 20 palabras).
-Si no estás seguro, usá categoria "spam" y urgencia "baja".
+Si no estás seguro, usa categoria "spam" y urgencia "baja".
 
 Correo:
 {{ $json.cuerpo }}</code></pre>
@@ -280,7 +280,7 @@ No inventes precios, plazos ni stock.</code></pre>
   </div>
   <div class="snippet__body">
     <p class="snippet__what"><strong>Si no encuentra, deriva:</strong> Cierra la respuesta sin inventar.</p>
-    <pre><code id="r-no-encontrado">Si no encontrás el dato en la documentación, respondé exactamente:
+    <pre><code id="r-no-encontrado">Si no encuentras el dato en la documentación, respondé exactamente:
 "No tengo ese dato en la información cargada. Te derivo con una persona del equipo."
 No intentes adivinar.</code></pre>
     
@@ -362,6 +362,191 @@ Error: {{ $json.execution.error.message }}</code></pre>
   <div class="snippet__body">
     <p class="snippet__what"><strong>Filtrar últimas 24 horas:</strong> Deja pasar solo los registros del último día.</p>
     <pre><code id="r-ultimas24">{{ $now.minus({ hours: 24 }).toMillis() &lt; new Date($json.fecha).getTime() }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m1">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M1 · n8n</span>
+    <span class="snippet__where">En la columna id_gasto</span>
+    <button type="button" class="copy" data-copy="#r-gasto-id">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>ID de gasto:</strong> Genera un identificador para cada gasto.</p>
+    <pre><code id="r-gasto-id">{{ 'GASTO-' + $now.toMillis() }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m3">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M3 · IA</span>
+    <span class="snippet__where">En el prompt del modelo</span>
+    <button type="button" class="copy" data-copy="#r-respuesta">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Borrador de respuesta:</strong> Redacta una respuesta breve con tono de marca.</p>
+    <pre><code id="r-respuesta">Redactá un borrador de respuesta para este correo.
+Tono cálido y directo, máximo 80 palabras.
+No prometas fechas ni reintegros.
+Si falta un dato, pedilo.
+
+Correo:
+{{ $json.cuerpo }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m4">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M4 · Google</span>
+    <span class="snippet__where">En la columna fecha_recordatorio</span>
+    <button type="button" class="copy" data-copy="#r-seguimiento">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Fecha de seguimiento:</strong> Calcula una fecha tres días después.</p>
+    <pre><code id="r-seguimiento">{{ $now.plus({ days: 3 }).toFormat('yyyy-MM-dd') }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m5">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M5 · RAG</span>
+    <span class="snippet__where">En la tool del vector store</span>
+    <button type="button" class="copy" data-copy="#r-tool-rag">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Descripción de la tool RAG:</strong> Le dice al agente cuándo buscar en los documentos.</p>
+    <pre><code id="r-tool-rag">Busca en las preguntas frecuentes, el catálogo y las políticas de Vereda Café.
+Usala siempre antes de responder sobre precios, envíos, devoluciones, suscripción o mayorista.
+Cita el documento de origen.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m6">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M6 · Agentes</span>
+    <span class="snippet__where">En el filtro de la tool de Sheets</span>
+    <button type="button" class="copy" data-copy="#r-fromai">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Parámetro para una tool:</strong> Deja que el modelo complete el código del pedido.</p>
+    <pre><code id="r-fromai">{{ $fromAI('pedido_id', 'Código del pedido, formato VC-2026-0000', 'string') }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m7">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M7 · Producción</span>
+    <span class="snippet__where">En el mensaje de Telegram</span>
+    <button type="button" class="copy" data-copy="#r-derivacion">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Mensaje de derivación:</strong> Avisa al cliente que una persona toma el caso.</p>
+    <pre><code id="r-derivacion">Gracias por la paciencia. Una persona del equipo está revisando tu caso y te escribe hoy antes de las 18 h.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el prompt del investigador</span>
+    <button type="button" class="copy" data-copy="#r-brief">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Brief de contenido:</strong> Le da contexto al investigador para producir.</p>
+    <pre><code id="r-brief">Tema: {{ $json.tema }}
+Público: {{ $json.publico }}
+Formato: {{ $json.formato }}
+Objetivo: {{ $json.objetivo }}
+
+Investigá y devolvé 5 datos poco obvios, 3 mitos y una fuente por dato.
+No escribas el contenido todavía.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el AI Agent editor</span>
+    <button type="button" class="copy" data-copy="#r-editor">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>System prompt del editor:</strong> Revisa el borrador y frena afirmaciones sin fuente.</p>
+    <pre><code id="r-editor">Sos editor de marca. Recortá, ordena y frena cualquier afirmación que no se pueda sostener.
+Preferí una frase menos vendedora y verdadera.
+Devolvé solo la versión final, sin explicaciones.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el Execute Sub-workflow Trigger</span>
+    <button type="button" class="copy" data-copy="#r-subflujo">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Contrato de subflujo:</strong> Define qué recibe y qué devuelve el subflujo.</p>
+    <pre><code id="r-subflujo">{"tema": "texto", "publico": "texto", "formato": "blog|email|instagram", "objetivo": "texto"}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m9">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M9 · Producción</span>
+    <span class="snippet__where">En un campo de texto o Code</span>
+    <button type="button" class="copy" data-copy="#r-costo">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Costo por corrida:</strong> Estima el costo de una corrida con tokens y precio.</p>
+    <pre><code id="r-costo">{{ (Number($json.tokens) / 1000000 * 0.5).toFixed(4) }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En el prompt del LLM</span>
+    <button type="button" class="copy" data-copy="#r-reporte">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Reporte semanal en 5 bullets:</strong> Convierte los números en un resumen ejecutivo.</p>
+    <pre><code id="r-reporte">Sos analista de Vereda Café. Escribe un reporte de 5 bullets para la dueña.
+Datos: pedidos {{ $json.pedidos }}, ingresos {{ $json.ingresos }}, gastos {{ $json.gastos }}, margen {{ $json.margen }}.
+1) El número más importante. 2) Un riesgo. 3) Una oportunidad. 4) Una decisión. 5) Una métrica nueva.
+No inventes datos.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En ChatGPT o un LLM</span>
+    <button type="button" class="copy" data-copy="#r-pitch">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Pitch de una página:</strong> Ordena la oferta para presentarla.</p>
+    <pre><code id="r-pitch">Armá un pitch de 1 minuto para [NEGOCIO].
+Problema: [dolor].
+Solución: [automatización].
+Resultado: [métrica].
+Precio: [precio].
+Cierre: [próximo paso].
+Tono: directo, sin jerga.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En ChatGPT o un LLM</span>
+    <button type="button" class="copy" data-copy="#r-plan">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Plan de 90 días:</strong> Divide el plan en tres fases concretas.</p>
+    <pre><code id="r-plan">Armá un plan de 90 días para automatizar [NEGOCIO].
+Fase 1 (días 1–30): 3 quick wins.
+Fase 2 (31–60): datos, SOPs y documentación.
+Fase 3 (61–90): escalar y medir.
+Cada ítem con responsable y métrica.</code></pre>
     
   </div>
 </article>

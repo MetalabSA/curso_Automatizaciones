@@ -42,8 +42,9 @@ robots.txt / sitemap.xml    Indexación y mapa del sitio
 empezar.html                Módulo 0: puesta a punto de cuentas y credenciales
 quick-wins.html             Semana 0 obligatoria: tres quick wins con ChatGPT
 google.html                 Guía para conectar Sheets, Gmail, Drive, Docs y Calendar
+telegram.html               Mini guía: bot, credencial y chat ID
 anexo-n8n.html              Anexo opcional: items, JSON, expresiones, IF/Merge y errores
-copiar-pegar.html           Recetario de 25 fórmulas, filtros, JSON y prompts
+copiar-pegar.html           Recetario de 38 fórmulas, filtros, JSON y prompts
 slides/                     11 presentaciones PPTX (Semana 0 + 10 módulos)
 descargas/                  Cuaderno de ejercicios PDF y ZIP de slides
 modulos/01-fundamentos.html … 10-escalar.html

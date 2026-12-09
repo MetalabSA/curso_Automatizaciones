@@ -294,6 +294,60 @@ Reglas:
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m6">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M6 · Agentes</span>
+    <span class="snippet__where">En el AI Agent</span>
+    <button type="button" class="copy" data-copy="#r-system-soporte">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>System prompt de soporte:</strong> Define objetivo, límites y derivación.</p>
+    <pre><code id="r-system-soporte">Sos el agente de soporte de Vereda Café. Respondés en español LATAM, breve y cálido.
+Usá las herramientas antes de responder. No inventes estados de pedido.
+Si hay enojo, dinero de por medio o dos intentos fallidos, deriva a una persona.
+No pidas datos de tarjeta ni contraseñas. Máximo 100 palabras.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m6">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M6 · Agentes</span>
+    <span class="snippet__where">En la descripción de la tool</span>
+    <button type="button" class="copy" data-copy="#r-tool">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Descripción de una tool:</strong> Le dice al agente cuándo y cómo usar la herramienta.</p>
+    <pre><code id="r-tool">Busca un pedido por su código (formato VC-2026-0000).
+Usala cuando el cliente pregunte por su envío o estado.
+Devuelve estado, fecha estimada, transportista y link de seguimiento.
+Si no encuentra el pedido, devuelve encontrado: false.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m6">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M6 · Agentes</span>
+    <span class="snippet__where">En el filtro de la tool de Sheets</span>
+    <button type="button" class="copy" data-copy="#r-fromai">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Parámetro para una tool:</strong> Deja que el modelo complete el código del pedido.</p>
+    <pre><code id="r-fromai">{{ $fromAI('pedido_id', 'Código del pedido, formato VC-2026-0000', 'string') }}</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

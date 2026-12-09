@@ -313,6 +313,67 @@ Métrica de éxito: ahorro neto positivo y 0 incidentes críticos sin aviso</cod
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En el prompt del LLM</span>
+    <button type="button" class="copy" data-copy="#r-reporte">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Reporte semanal en 5 bullets:</strong> Convierte los números en un resumen ejecutivo.</p>
+    <pre><code id="r-reporte">Sos analista de Vereda Café. Escribe un reporte de 5 bullets para la dueña.
+Datos: pedidos {{ $json.pedidos }}, ingresos {{ $json.ingresos }}, gastos {{ $json.gastos }}, margen {{ $json.margen }}.
+1) El número más importante. 2) Un riesgo. 3) Una oportunidad. 4) Una decisión. 5) Una métrica nueva.
+No inventes datos.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En ChatGPT o un LLM</span>
+    <button type="button" class="copy" data-copy="#r-pitch">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Pitch de una página:</strong> Ordena la oferta para presentarla.</p>
+    <pre><code id="r-pitch">Armá un pitch de 1 minuto para [NEGOCIO].
+Problema: [dolor].
+Solución: [automatización].
+Resultado: [métrica].
+Precio: [precio].
+Cierre: [próximo paso].
+Tono: directo, sin jerga.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m10">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M10 · Escalar</span>
+    <span class="snippet__where">En ChatGPT o un LLM</span>
+    <button type="button" class="copy" data-copy="#r-plan">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Plan de 90 días:</strong> Divide el plan en tres fases concretas.</p>
+    <pre><code id="r-plan">Armá un plan de 90 días para automatizar [NEGOCIO].
+Fase 1 (días 1–30): 3 quick wins.
+Fase 2 (31–60): datos, SOPs y documentación.
+Fase 3 (61–90): escalar y medir.
+Cada ítem con responsable y métrica.</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

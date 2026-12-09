@@ -228,6 +228,7 @@
         <a class="side-link" href="${url("empezar.html")}"><span class="side-link__num">00</span><span>Puesta a punto</span><span></span></a>
         <a class="side-link" href="${url("quick-wins.html")}"><span class="side-link__num">0</span><span>Semana 0 · ChatGPT</span><span></span></a>
         <a class="side-link" href="${url("google.html")}"><span class="side-link__num">G</span><span>Conectar Google</span><span></span></a>
+        <a class="side-link" href="${url("telegram.html")}"><span class="side-link__num">✈</span><span>Conectar Telegram</span><span></span></a>
         <a class="side-link" href="${url("copiar-pegar.html")}"><span class="side-link__num">📋</span><span>Recetario copiar/pegar</span><span></span></a>
         <a class="side-link" href="${url("anexo-n8n.html")}"><span class="side-link__num">⚙</span><span>Anexo técnico</span><span></span></a>
         <a class="side-link" href="${url("proyecto.html")}"><span class="side-link__num">★</span><span>Proyecto final</span><span></span></a>

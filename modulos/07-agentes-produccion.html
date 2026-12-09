@@ -104,6 +104,10 @@
       </div>
 
       <p>Empieza por Telegram aunque tus clientes no lo usen: la fricción técnica es casi cero y pruebas memoria, tools y aprobaciones en una tarde. WhatsApp es el destino natural de Vereda, pero exige verificación, número dedicado y plantillas. Aprender eso con clientes reales el primer día es mala idea.</p>
+      <div class="callout callout--tip">
+        <p class="callout__title">Antes de la clase 7</p>
+        <p>Haz la <a href="../telegram.html">mini guía de Telegram</a>: crear el bot, conectarlo y obtener el chat ID. Son 20 minutos y llegás con el canal listo.</p>
+      </div>
       <div class="callout callout--warn">
         <p class="callout__title">No estrenes en WhatsApp</p>
         <p>La ventana de 24 horas de WhatsApp obliga a usar plantillas aprobadas para retomar la conversación. Si el agente no está probado, gastas la semana en trámites. Practica en Telegram y migra cuando esté estable.</p>
@@ -291,6 +295,54 @@ Reglas:
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m7">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M7 · Producción</span>
+    <span class="snippet__where">En la memoria del agente</span>
+    <button type="button" class="copy" data-copy="#r-session">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Session key de Telegram:</strong> Separa la memoria de cada chat.</p>
+    <pre><code id="r-session">{{ $('Telegram Trigger').item.json.message.chat.id }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m7">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M7 · Producción</span>
+    <span class="snippet__where">En la condición del IF</span>
+    <button type="button" class="copy" data-copy="#r-aprobacion">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Aprobar solo lo caro:</strong> Pide aprobación humana si el monto supera 50.000.</p>
+    <pre><code id="r-aprobacion">{{ Number($json.monto) &gt; 50000 }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m7">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M7 · Producción</span>
+    <span class="snippet__where">En el mensaje de Telegram</span>
+    <button type="button" class="copy" data-copy="#r-derivacion">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Mensaje de derivación:</strong> Avisa al cliente que una persona toma el caso.</p>
+    <pre><code id="r-derivacion">Gracias por la paciencia. Una persona del equipo está revisando tu caso y te escribe hoy antes de las 18 h.</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>
@@ -438,6 +490,11 @@ Reglas:
     <section class="section" id="recursos">
       <h2>Recursos del módulo</h2>
       <div class="card-grid">
+        <article class="card">
+          <h3>Conectar Telegram</h3>
+          <p><a href="../telegram.html">Bot, credencial y chat ID</a></p>
+          <p>La guía previa para tener el agente andando en 20 minutos.</p>
+        </article>
         <article class="card">
           <h3>Workflow listo</h3>
           <p><a href="../workflows/m07-agente-telegram.json">m07-agente-telegram.json</a></p>

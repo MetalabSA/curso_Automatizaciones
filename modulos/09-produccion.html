@@ -273,6 +273,55 @@ Gobierno: aprobación humana, tools peligrosas bloqueadas, revisión mensual, pr
         </article>      </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m9">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M9 · Producción</span>
+    <span class="snippet__where">En el Error Trigger</span>
+    <button type="button" class="copy" data-copy="#r-alerta">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Mensaje de alerta:</strong> Avisa qué flujo falló y a qué hora.</p>
+    <pre><code id="r-alerta">El flujo {{ $json.workflow.name }} falló a las {{ $now.toFormat('HH:mm') }}.
+Error: {{ $json.execution.error.message }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m9">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M9 · Producción</span>
+    <span class="snippet__where">En la condición de un IF</span>
+    <button type="button" class="copy" data-copy="#r-ultimas24">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Filtrar últimas 24 horas:</strong> Deja pasar solo los registros del último día.</p>
+    <pre><code id="r-ultimas24">{{ $now.minus({ hours: 24 }).toMillis() &lt; new Date($json.fecha).getTime() }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m9">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M9 · Producción</span>
+    <span class="snippet__where">En un campo de texto o Code</span>
+    <button type="button" class="copy" data-copy="#r-costo">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Costo por corrida:</strong> Estima el costo de una corrida con tokens y precio.</p>
+    <pre><code id="r-costo">{{ (Number($json.tokens) / 1000000 * 0.5).toFixed(4) }}</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

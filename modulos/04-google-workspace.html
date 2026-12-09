@@ -270,6 +270,66 @@ Camila · Vereda Café</code></pre>
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m4">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M4 · Google</span>
+    <span class="snippet__where">En el filtro de Google Sheets</span>
+    <button type="button" class="copy" data-copy="#r-buscar-cliente">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Buscar cliente por email:</strong> Usa el email del formulario para buscar la fila.</p>
+    <pre><code id="r-buscar-cliente">{{ $('Formulario').item.json.email.toLowerCase().trim() }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m4">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M4 · Google</span>
+    <span class="snippet__where">En el nombre del archivo de Drive</span>
+    <button type="button" class="copy" data-copy="#r-pdf">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Nombre del PDF:</strong> Arma un nombre claro para la propuesta.</p>
+    <pre><code id="r-pdf">Propuesta {{ $('Armar propuesta').item.json.numero }} · {{ $('Armar propuesta').item.json.empresa }}.pdf</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m4">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M4 · Google</span>
+    <span class="snippet__where">En el cuerpo del correo</span>
+    <button type="button" class="copy" data-copy="#r-link-drive">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Link de Drive:</strong> Toma el link del archivo que acabas de subir.</p>
+    <pre><code id="r-link-drive">{{ $('Subir a Drive').item.json.webViewLink }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m4">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M4 · Google</span>
+    <span class="snippet__where">En la columna fecha_recordatorio</span>
+    <button type="button" class="copy" data-copy="#r-seguimiento">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Fecha de seguimiento:</strong> Calcula una fecha tres días después.</p>
+    <pre><code id="r-seguimiento">{{ $now.plus({ days: 3 }).toFormat('yyyy-MM-dd') }}</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

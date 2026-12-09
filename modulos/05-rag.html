@@ -313,6 +313,61 @@ Reglas:
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m5">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M5 · RAG</span>
+    <span class="snippet__where">En el system prompt del agente</span>
+    <button type="button" class="copy" data-copy="#r-citas">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Respuesta con citas:</strong> Obliga al asistente a citar el documento.</p>
+    <pre><code id="r-citas">Respondé solo con la información de los documentos recuperados.
+Cita la fuente entre corchetes: [FAQ], [Catálogo] o [Políticas].
+Si la respuesta no está en los documentos, decí: "Eso no está en la información que tengo".
+No inventes precios, plazos ni stock.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m5">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M5 · RAG</span>
+    <span class="snippet__where">En el prompt del asistente</span>
+    <button type="button" class="copy" data-copy="#r-no-encontrado">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Si no encuentra, deriva:</strong> Cierra la respuesta sin inventar.</p>
+    <pre><code id="r-no-encontrado">Si no encuentras el dato en la documentación, respondé exactamente:
+"No tengo ese dato en la información cargada. Te derivo con una persona del equipo."
+No intentes adivinar.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m5">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M5 · RAG</span>
+    <span class="snippet__where">En la tool del vector store</span>
+    <button type="button" class="copy" data-copy="#r-tool-rag">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Descripción de la tool RAG:</strong> Le dice al agente cuándo buscar en los documentos.</p>
+    <pre><code id="r-tool-rag">Busca en las preguntas frecuentes, el catálogo y las políticas de Vereda Café.
+Usala siempre antes de responder sobre precios, envíos, devoluciones, suscripción o mayorista.
+Cita el documento de origen.</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

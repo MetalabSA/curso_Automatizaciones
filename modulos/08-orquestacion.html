@@ -291,6 +291,62 @@ Si falta una fuente, aprobado = false y explica cuál falta.</code></pre>
         </article>      </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el prompt del investigador</span>
+    <button type="button" class="copy" data-copy="#r-brief">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Brief de contenido:</strong> Le da contexto al investigador para producir.</p>
+    <pre><code id="r-brief">Tema: {{ $json.tema }}
+Público: {{ $json.publico }}
+Formato: {{ $json.formato }}
+Objetivo: {{ $json.objetivo }}
+
+Investigá y devolvé 5 datos poco obvios, 3 mitos y una fuente por dato.
+No escribas el contenido todavía.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el AI Agent editor</span>
+    <button type="button" class="copy" data-copy="#r-editor">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>System prompt del editor:</strong> Revisa el borrador y frena afirmaciones sin fuente.</p>
+    <pre><code id="r-editor">Sos editor de marca. Recortá, ordena y frena cualquier afirmación que no se pueda sostener.
+Preferí una frase menos vendedora y verdadera.
+Devolvé solo la versión final, sin explicaciones.</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m8">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M8 · Orquesta</span>
+    <span class="snippet__where">En el Execute Sub-workflow Trigger</span>
+    <button type="button" class="copy" data-copy="#r-subflujo">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Contrato de subflujo:</strong> Define qué recibe y qué devuelve el subflujo.</p>
+    <pre><code id="r-subflujo">{"tema": "texto", "publico": "texto", "formato": "blog|email|instagram", "objetivo": "texto"}</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>

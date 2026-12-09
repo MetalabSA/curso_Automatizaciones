@@ -294,6 +294,77 @@ motivo         string  "Una frase con el pedido concreto del cliente."</code></p
       </div>
     </section>
 
+    <!-- SNIPPETS:START -->
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Copiar y pegar</span>
+      <h2>Fórmulas listas para esta clase</h2>
+      <p>No hace falta entender la sintaxis. Copia la fórmula, pégala en el campo que dice “Dónde va” y cambia solo el nombre del nodo si no coincide. Son atajos para que el ejercicio funcione, no una clase de código.</p>
+      <article class="snippet" data-tags="m3">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M3 · IA</span>
+    <span class="snippet__where">En el prompt del modelo</span>
+    <button type="button" class="copy" data-copy="#r-json-clasifica">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>JSON de clasificación:</strong> Contrato de salida para clasificar un correo.</p>
+    <pre><code id="r-json-clasifica">{"categoria": "envio|devolucion|venta|mayorista|spam", "urgencia": "alta|media|baja", "pedido": "VC-2026-0000 o vacío"}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m3">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M3 · IA</span>
+    <span class="snippet__where">En Basic LLM Chain o AI Agent</span>
+    <button type="button" class="copy" data-copy="#r-prompt-clasifica">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Prompt clasificador:</strong> Clasifica un correo con categorías cerradas.</p>
+    <pre><code id="r-prompt-clasifica">Clasificá el siguiente correo en una de estas categorías: envío, devolución, venta, mayorista o spam.
+Devolvé SOLO un JSON con las claves: categoria, urgencia (alta/media/baja), pedido (código VC-2026-0000 o vacío) y resumen (máximo 20 palabras).
+Si no estás seguro, usa categoria "spam" y urgencia "baja".
+
+Correo:
+{{ $json.cuerpo }}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m3">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M3 · IA</span>
+    <span class="snippet__where">En un Information Extractor</span>
+    <button type="button" class="copy" data-copy="#r-extraer">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Extraer datos de un pedido:</strong> Saca número, producto y fecha de un correo.</p>
+    <pre><code id="r-extraer">{"pedido": "VC-2026-0000", "producto": "texto", "fecha_compra": "YYYY-MM-DD", "importe": "número"}</code></pre>
+    
+  </div>
+</article>
+<article class="snippet" data-tags="m3">
+  <div class="snippet__head">
+    <span class="snippet__label">Copiar y pegar · M3 · IA</span>
+    <span class="snippet__where">En el prompt del modelo</span>
+    <button type="button" class="copy" data-copy="#r-respuesta">Copiar</button>
+  </div>
+  <div class="snippet__body">
+    <p class="snippet__what"><strong>Borrador de respuesta:</strong> Redacta una respuesta breve con tono de marca.</p>
+    <pre><code id="r-respuesta">Redactá un borrador de respuesta para este correo.
+Tono cálido y directo, máximo 80 palabras.
+No prometas fechas ni reintegros.
+Si falta un dato, pedilo.
+
+Correo:
+{{ $json.cuerpo }}</code></pre>
+    
+  </div>
+</article>
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Quieres entender qué hacen?</p>
+        <p>Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>. Si no, copia y pega: el objetivo de la clase es que el flujo funcione. Hay más recetas en el <a href="../copiar-pegar.html">recetario completo</a>.</p>
+      </div>
+    </section>
+    <!-- SNIPPETS:END -->
+
     <section class="section task-box" id="tarea">
       <div class="task-box__head">
         <div>
