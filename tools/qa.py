@@ -117,7 +117,7 @@ def module_check(path: Path, d: Doc, n: int):
     return not problems
 
 def main():
-    files = [ROOT/"index.html", ROOT/"empezar.html", ROOT/"quick-wins.html", ROOT/"google.html", ROOT/"anexo-n8n.html", ROOT/"proyecto.html", ROOT/"certificado.html"]
+    files = [ROOT/"index.html", ROOT/"empezar.html", ROOT/"quick-wins.html", ROOT/"google.html", ROOT/"anexo-n8n.html", ROOT/"copiar-pegar.html", ROOT/"proyecto.html", ROOT/"certificado.html"]
     files += sorted((ROOT/"modulos").glob("*.html"))
     files += [p for p in [ROOT/"recursos.html", ROOT/"instructor.html"] if p.exists()]
     ok = True

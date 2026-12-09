@@ -805,3 +805,31 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-wi
   .instructor-card__avatar { width: 76px; height: 76px; font-size: 1.5rem; }
   .lock-screen { margin: 24px 0 40px; padding: 32px 20px; }
 }
+
+/* --- Recetario: copiar y pegar ----------------------------------------- */
+.snippet {
+  border: 1px solid var(--linea); border-left: 4px solid var(--dorado);
+  border-radius: 12px; background: #fffdf9; margin: 18px 0; overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.snippet__head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 9px 12px 9px 14px; background: var(--dorado-claro);
+  border-bottom: 1px solid #ecd7ab;
+}
+.snippet__label {
+  font-size: 0.64rem; letter-spacing: 0.13em; text-transform: uppercase;
+  font-weight: 700; color: #77571c;
+}
+.snippet__where { font-size: 0.7rem; color: var(--texto-suave); margin-left: auto; }
+.snippet__body { padding: 13px 15px 15px; }
+.snippet__what { font-size: 0.86rem; margin: 0 0 9px; color: var(--texto); }
+.snippet pre {
+  margin: 0; padding: 12px 14px; background: #f7f3ec; border: 1px solid var(--linea);
+  border-radius: 8px; overflow-x: auto; font-size: 0.8rem; line-height: 1.6;
+}
+.snippet pre code { font-family: "SFMono-Regular", Consolas, Menlo, monospace; color: #372a20; }
+.snippet__hint { margin: 8px 0 0; font-size: 0.72rem; color: var(--texto-suave); }
+.snippet__hint a { color: var(--terracota-osc); }
+.recetario-intro { max-width: 68ch; }
+.recetario-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 24px; }

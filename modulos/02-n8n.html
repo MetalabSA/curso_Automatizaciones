@@ -207,6 +207,66 @@
       </div>
     </section>
 
+    <section class="section" id="copiar-pegar">
+      <span class="section__kicker">Extras</span>
+      <h2>Copiar y pegar (sin entender la fórmula)</h2>
+      <p>Si quieres que el flujo haga algo un poco más complejo, no hace falta aprender sintaxis. Copia la fórmula, pegala en el campo que dice “Dónde va” y cambiá solo el nombre del nodo si no coincide.</p>
+
+      <div class="snippet">
+        <div class="snippet__head">
+          <span class="snippet__label">Copiar y pegar · M2</span>
+          <span class="snippet__where">En la columna fecha_alta</span>
+          <button type="button" class="copy" data-copy="#m2s-fecha">Copiar</button>
+        </div>
+        <div class="snippet__body">
+          <p class="snippet__what"><strong>Fecha y hora:</strong> llena la columna con el momento en que entra el lead.</p>
+          <pre><code id="m2s-fecha">{{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
+        </div>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet__head">
+          <span class="snippet__label">Copiar y pegar · M2</span>
+          <span class="snippet__where">En la columna email</span>
+          <button type="button" class="copy" data-copy="#m2s-email">Copiar</button>
+        </div>
+        <div class="snippet__body">
+          <p class="snippet__what"><strong>Email limpio:</strong> lo pasa a minúsculas y le quita espacios.</p>
+          <pre><code id="m2s-email">{{ ($json.email || '').toLowerCase().trim() }}</code></pre>
+        </div>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet__head">
+          <span class="snippet__label">Copiar y pegar · M2</span>
+          <span class="snippet__where">En el asunto de Gmail</span>
+          <button type="button" class="copy" data-copy="#m2s-asunto">Copiar</button>
+        </div>
+        <div class="snippet__body">
+          <p class="snippet__what"><strong>Asunto con el nombre:</strong> usa el nombre que llegó en el formulario.</p>
+          <pre><code id="m2s-asunto">Bienvenido a Vereda, {{ $('Formulario').item.json.nombre }}</code></pre>
+          <p class="snippet__hint">Cambiá <code class="inline">Formulario</code> por el nombre exacto de tu nodo.</p>
+        </div>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet__head">
+          <span class="snippet__label">Copiar y pegar · M2</span>
+          <span class="snippet__where">En la condición de un IF</span>
+          <button type="button" class="copy" data-copy="#m2s-mayorista">Copiar</button>
+        </div>
+        <div class="snippet__body">
+          <p class="snippet__what"><strong>Filtro mayorista:</strong> deja pasar solo los leads que marcaron “mayorista”.</p>
+          <pre><code id="m2s-mayorista">{{ $json.interes === 'mayorista' }}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Hay más</p>
+        <p>El <a href="../copiar-pegar.html">recetario completo</a> tiene 25 fórmulas, filtros y prompts para los módulos 2 a 9. Si quieres entender qué hace una, está en el <a href="../anexo-n8n.html">anexo técnico</a>; si no, copia y pegá.</p>
+      </div>
+    </section>
+
     <section class="section" id="vereda">
       <span class="section__kicker">Caso</span>
       <h2>En Vereda: el lead que ya no se pierde</h2>
@@ -384,7 +444,7 @@
       <div class="card-grid">
         <article class="card"><h3>Workflow listo</h3><p><a href="../workflows/m02-leads-form-a-crm.json">m02-leads-form-a-crm.json</a></p><p>Importalo y conecta tus cuentas. Las fichas extra ya vienen armadas.</p></article>
         <article class="card"><h3>Conectar Google</h3><p><a href="../google.html">Guía paso a paso</a></p><p>Sheets, Gmail, Drive, Docs y Calendar, con los errores típicos.</p></article>
-        <article class="card"><h3>Anexo técnico</h3><p><a href="../anexo-n8n.html">Datos, expresiones y lógica</a></p><p>Para cuando quieras entender las fichas avanzadas. No es obligatorio.</p></article>
+        <article class="card"><h3>Recetario</h3><p><a href="../copiar-pegar.html">25 fórmulas para copiar y pegar</a></p><p>Fechas, filtros, JSON y prompts listos.</p></article><article class="card"><h3>Anexo técnico</h3><p><a href="../anexo-n8n.html">Datos, expresiones y lógica</a></p><p>Para cuando quieras entender las fichas avanzadas. No es obligatorio.</p></article>
         <article class="card"><h3>Datos de práctica</h3><p><a href="../datos/leads-ejemplo.csv">leads-ejemplo.csv</a></p><p>Diez leads ficticios para probar la planilla.</p></article>
       </div>
 
