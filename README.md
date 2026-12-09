@@ -104,6 +104,8 @@ El repositorio es **[github.com/MetalabSA/curso_Automatizaciones](https://github
 
 > El workflow copia solo el sitio a `_site` y agrega `.nojekyll`. No publica `docs/`, `tools/`, el ZIP ni el README interno.
 
+> **Si el workflow falla con “Resource not accessible by integration”**, es porque GitHub Pages todavía no está habilitado. Andá a **Settings → Pages → Source: GitHub Actions**, guardá, y volvé a ejecutar el workflow desde **Actions → Publicar curso en GitHub Pages → Re-run all jobs**. Ese permiso solo se puede dar desde la interfaz de GitHub, no desde el repositorio.
+
 ### Actualizar el curso
 
 ```bash
