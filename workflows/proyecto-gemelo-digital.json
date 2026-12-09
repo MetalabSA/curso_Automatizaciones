@@ -1,0 +1,547 @@
+{
+  "name": "Proyecto final · Gemelo digital de Vereda",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Vereda Café · Hablemos",
+        "formDescription": "Compras, mayorista o soporte: contanos qué necesitás.",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "text",
+              "fieldLabel": "Nombre",
+              "fieldName": "nombre",
+              "requiredField": true
+            },
+            {
+              "fieldType": "email",
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldType": "text",
+              "fieldLabel": "Empresa o barrio",
+              "fieldName": "empresa",
+              "requiredField": false
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Motivo",
+              "fieldName": "tipo",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "quiero comprar"
+                  },
+                  {
+                    "option": "soy cafetería"
+                  },
+                  {
+                    "option": "soporte"
+                  },
+                  {
+                    "option": "otro"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Mensaje",
+              "fieldName": "mensaje",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "vereda-hablemos"
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000001",
+      "name": "Entra un lead",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -180,
+        0
+      ],
+      "webhookId": "9c2f4a10-0011-4f3a-9d21-2b7c4e6a1011"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "nombre",
+              "value": "={{ $json.nombre.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "email",
+              "value": "={{ $json.email.toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "empresa",
+              "value": "={{ $json.empresa || 'sin datos' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "tipo",
+              "value": "={{ $json.tipo }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "mensaje",
+              "value": "={{ $json.mensaje }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "canal",
+              "value": "formulario",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000002",
+      "name": "Normalizar el lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        40,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "inputText": "=Motivo declarado: {{ $json.tipo }}\nEmpresa o barrio: {{ $json.empresa }}\nMensaje: {{ $json.mensaje }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "mayorista",
+              "description": "Un negocio quiere comprar por volumen, revender o pide lista mayorista, factura A o condiciones."
+            },
+            {
+              "category": "minorista",
+              "description": "Una persona quiere comprar para consumo propio, pide precios, recomendaciones o un regalo."
+            },
+            {
+              "category": "soporte",
+              "description": "Problema con un pedido existente: demora, producto dañado, devolución, cambio o reclamo."
+            },
+            {
+              "category": "spam",
+              "description": "Publicidad no solicitada, propuestas de SEO, criptomonedas o intentos de fraude."
+            }
+          ]
+        },
+        "options": {
+          "includeConfidenceScores": true,
+          "fallback": "other"
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000003",
+      "name": "Clasificar el lead",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna"
+        },
+        "options": {}
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000004",
+      "name": "Modelo clasificador",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "nombre": "={{ $json.nombre }}",
+            "email": "={{ $json.email }}",
+            "telefono": "",
+            "canal": "={{ $json.canal }}",
+            "interes": "={{ $json.classification.category }}",
+            "mensaje": "={{ $json.mensaje }}",
+            "estado": "nuevo"
+          },
+          "schema": [
+            {
+              "id": "fecha",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "fecha",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "nombre",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefono",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "telefono",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canal",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "canal",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "interes",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "interes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensaje",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "mensaje",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "estado",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000005",
+      "name": "Guardar en el CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        520,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Vereda Café · propuesta para {{ $json.nombre }}",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Hola {{ $json.nombre }}:</p>\n<p>Gracias por escribirnos. Según lo que nos contaste, te armamos una propuesta inicial:</p>\n<ul>\n  <li>Servicio: {{ $json.tipo }} para {{ $json.empresa }}.</li>\n  <li>Envío: gratis desde $60.000; CABA y GBA en 24 a 48 horas hábiles.</li>\n  <li>Mayorista: desde 10 kg por mes, 25 % de descuento sobre lista y factura A.</li>\n</ul>\n<p>En la semana 4 este correo sale con el PDF adjunto y el estado del lead se actualiza en la planilla. Si quieres avanzar ahora, responde este correo con la cantidad aproximada y te confirmamos precio y fecha de entrega.</p>\n<p>Que tengas un buen día,<br>Camila · Vereda Café</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000006",
+      "name": "Enviar propuesta",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "PEGA_AQUI_TU_CHAT_ID_DE_TELEGRAM",
+        "text": "=Lead mayorista nuevo\n\n{{ $json.nombre }} · {{ $json.empresa }}\n{{ $json.email }}\n\n\"{{ $json.mensaje }}\"\n\nAcción: responder hoy con la lista mayorista.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000007",
+      "name": "Avisar al equipo",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensaje }}",
+        "options": {
+          "systemMessage": "Eres Vereda Responde, el asistente de soporte de Vereda Café. Respondes en español LATAM, cálido y breve.\n\nPLACEHOLDER del proyecto final: todavía no tienes herramientas conectadas. En la semana 5 sumas la base de conocimiento (vector store) y en la semana 6 la consulta de pedidos por Google Sheets. Hasta entonces:\n- No inventes estados de pedido, plazos ni reintegros.\n- Si la consulta es sobre un pedido, pide el código VC-2026-0000 y di que una persona lo va a revisar.\n- Ofrece escribir a hola@veredacafe.example para casos urgentes.\n- Máximo 100 palabras.",
+          "maxIterations": 3
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000008",
+      "name": "Soporte 24/7 (placeholder)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        760,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna"
+        },
+        "options": {}
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000009",
+      "name": "Modelo de soporte",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalizar el lead').first().json.email }}",
+        "subject": "=Re: tu consulta a Vereda Café",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Hola:</p>\n<p>{{ $json.output }}</p>\n<p>Si necesitás algo más, responde este correo y lo vemos.</p>\n<p>Equipo Vereda Café</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000010",
+      "name": "Responder la consulta",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1000,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Proyecto final · Gemelo digital\n\nEste workflow es el **esqueleto** del sistema que armás durante las 11 semanas. Cada bloque ya tiene su lugar; lo que falta está marcado con `[SEMANA N]` en las notas.\n\n| Semana | Qué completás acá |\n|---|---|\n| 2 | Formulario, validación de email y guardado en `Leads`. |\n| 3 | Clasificación con IA y prompt con salida controlada. |\n| 4 | Propuesta en PDF: copiar plantilla, completar y adjuntar. |\n| 5 | Base de conocimiento: cargar FAQ, catálogo y políticas. |\n| 6 | Herramientas del agente: pedidos y escalado. |\n| 7 | Aprobación humana antes de responder. |\n| 8 | Sub-workflows: un flujo por agente, reutilizables. |\n| 9 | Logs, errores y costo por ejecución. |\n| 10 | Reporte semanal y plan de 90 días. |\n\n**Regla del proyecto:** cada semana reemplazás un placeholder por una pieza real. No agregues nodos nuevos sin borrar el placeholder que reemplazan.\n\n**Credenciales necesarias al final:** Google Sheets, Docs, Drive, Gmail, OpenAI, Telegram.",
+        "height": 520,
+        "width": 460,
+        "color": 5
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000011",
+      "name": "Mapa del proyecto por semanas",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Checklist de la entrega\n\n**Funcional**\n- [ ] Un lead de prueba recorre formulario → CRM → email → aviso.\n- [ ] La clasificación acierta en 8 de 10 casos de prueba (anotá la matriz).\n- [ ] La propuesta sale en PDF con los datos correctos.\n- [ ] El agente de soporte responde con citas y no inventa.\n\n**Técnico**\n- [ ] Sin credenciales hardcodeadas; todo en el gestor de n8n.\n- [ ] IDs de planilla, plantilla y chat en un solo lugar (nota o Set).\n- [ ] Error workflow configurado: si falla, te enterás.\n- [ ] `active` apagado durante las pruebas.\n\n**Negocio**\n- [ ] Costo estimado por ejecución y por mes.\n- [ ] 3 métricas para el reporte semanal.\n- [ ] Plan de 90 días con una sola prioridad por mes.\n\n**Presentación de 5 minutos**\n1. El problema (30 s). 2. El flujo en vivo (2 min). 3. Los números (1 min). 4. Lo que aprendiste y lo que falta (1 min). 5. Una decisión que tomarías con esto (30 s).\n\nUsá siempre datos ficticios en la demo: el dataset de `datos/` alcanza y evita exponer clientes reales.",
+        "height": 560,
+        "width": 460,
+        "color": 4
+      },
+      "id": "b1a1c011-0000-4000-8000-000000000012",
+      "name": "Qué completar antes de presentar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        340
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Entra un lead": {
+      "main": [
+        [
+          {
+            "node": "Normalizar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar el lead": {
+      "main": [
+        [
+          {
+            "node": "Clasificar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo clasificador": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Clasificar el lead",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar el lead": {
+      "main": [
+        [
+          {
+            "node": "Guardar en el CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar propuesta",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Avisar al equipo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar en el CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar en el CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Soporte 24/7 (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar en el CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar en el CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo de soporte": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Soporte 24/7 (placeholder)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soporte 24/7 (placeholder)": {
+      "main": [
+        [
+          {
+            "node": "Responder la consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c011-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

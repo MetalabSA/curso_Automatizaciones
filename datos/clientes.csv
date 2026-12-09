@@ -1,0 +1,9 @@
+cliente_id,nombre,email,telefono,tipo,ciudad,ultima_compra
+CLI-001,Lucía Ferrer,lucia.ferrer@example.com,+54 9 11 4523-8810,minorista,CABA,2026-12-01
+CLI-002,Martín Salas,martin.salas@example.com,+54 9 11 6032-7741,mayorista,Ramos Mejía,2026-11-19
+CLI-003,Carolina Duarte,caro.duarte@example.com,+54 9 341 555-2210,suscripción,Rosario,2026-11-21
+CLI-004,Julián Paredes,julian.paredes@example.com,+54 9 11 4477-1290,minorista,Mar del Plata,2026-11-23
+CLI-005,Estudio Norte Café,hola@estudionorte.example.com,+54 9 11 3388-5566,mayorista,CABA,2026-11-27
+CLI-006,Agustina Reyes,agus.reyes@example.com,+54 9 11 5987-3344,minorista,CABA,2026-11-24
+CLI-007,Pablo Godoy,pablo.godoy@example.com,+54 9 261 441-7788,suscripción,Mendoza,2026-11-25
+CLI-008,Café de la Esquina,compras@cafedelaesquina.example.com,+54 9 11 2244-9090,mayorista,La Plata,2026-11-30

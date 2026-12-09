@@ -1,0 +1,407 @@
+{
+  "name": "M03 · Triaje de la bandeja con IA",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000001",
+      "name": "Llega un correo",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -140,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "de",
+              "value": "={{ $json.from }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "asunto",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "cuerpo",
+              "value": "={{ $json.text || $json.snippet }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "thread_id",
+              "value": "={{ $json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "email_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000002",
+      "name": "Limpiar el email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "inputText": "=Asunto: {{ $json.asunto }}\n\nCuerpo: {{ $json.cuerpo }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "envio",
+              "description": "El cliente pregunta por el estado, la demora o la dirección de un pedido; también cambios de molienda o de dirección de entrega."
+            },
+            {
+              "category": "devolucion",
+              "description": "El cliente pide cambiar, devolver o reclama un producto dañado, incompleto o equivocado."
+            },
+            {
+              "category": "venta",
+              "description": "Consulta comercial de una persona: precios, stock, qué café elegir, regalos, suscripción, cómo comprar."
+            },
+            {
+              "category": "mayorista",
+              "description": "Un negocio (cafetería, hotel, restaurante, oficina) pide lista mayorista, volumen, factura A o condiciones comerciales."
+            },
+            {
+              "category": "spam",
+              "description": "Publicidad no solicitada, phishing, promesas de posicionamiento SEO, criptomonedas o intentos de fraude."
+            }
+          ]
+        },
+        "options": {
+          "includeConfidenceScores": true,
+          "fallback": "other"
+        }
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000003",
+      "name": "Clasificar el email",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna"
+        },
+        "options": {}
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000004",
+      "name": "Modelo clasificador",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        300,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Conversaciones",
+          "mode": "name"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "de": "={{ $json.de }}",
+            "asunto": "={{ $json.asunto }}",
+            "categoria": "={{ $json.classification.category }}",
+            "prioridad": "={{ ['envio','devolucion'].includes($json.classification.category) ? 'alta' : ($json.classification.category === 'spam' ? 'baja' : 'media') }}",
+            "thread_id": "={{ $json.thread_id }}",
+            "estado": "nuevo"
+          },
+          "schema": [
+            {
+              "id": "fecha",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "fecha",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "de",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "de",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "asunto",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "asunto",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoria",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "categoria",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "prioridad",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thread_id",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "thread_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "estado",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000005",
+      "name": "Registrar el triaje",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        560,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $json.asunto }}",
+        "emailType": "text",
+        "message": "Hola:\n\nRecibimos tu mensaje y ya lo estamos revisando. Para ubicar el pedido más rápido, responde este correo con el número (formato VC-2026-0000).\n\nSi el envío está demorado, te confirmamos el estado del seguimiento hoy mismo. Si es un cambio o una devolución, con una foto del paquete alcanza para iniciar el reclamo: no hace falta que devuelvas el café.\n\nGracias por escribirnos.\nEquipo Vereda Café",
+        "options": {
+          "sendTo": "={{ $json.de }}",
+          "threadId": "={{ $json.thread_id }}"
+        }
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000006",
+      "name": "Borrador · envío y devolución",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        30
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $json.asunto }}",
+        "emailType": "text",
+        "message": "Hola:\n\nGracias por escribir a Vereda Café. Te paso la información que pediste.\n\nSi es una compra minorista: el catálogo con precios está en veredacafe.example/catalogo. El envío es gratis desde $60.000 y en CABA/GBA llega en 24 a 48 horas hábiles. Si quieres, te recomiendo un café según cómo lo prepares.\n\nSi es una compra mayorista: trabajamos desde 10 kg por mes, con 25 % de descuento sobre la lista y factura A. La cuenta corriente a 30 días se evalúa después de dos meses de compras al contado. Te paso la lista completa y coordinamos una llamada de 15 minutos.\n\nQuedamos atentos.\nEquipo Vereda Café",
+        "options": {
+          "sendTo": "={{ $json.de }}",
+          "threadId": "={{ $json.thread_id }}"
+        }
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000007",
+      "name": "Borrador · venta y mayorista",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M03 · Triaje de la bandeja\n\n**Qué hace**\n1. Un Gmail Trigger escucha la bandeja.\n2. Un Set deja solo lo que importa: fecha, remitente, asunto, cuerpo y thread.\n3. El **Text Classifier** decide entre 5 categorías: `envio`, `devolucion`, `venta`, `mayorista`, `spam`.\n4. Todo se registra en la pestaña `Conversaciones`.\n5. Según la categoría se deja un **borrador** listo para revisar: operativo (envío/devolución) o comercial (venta/mayorista). Spam no recibe respuesta.\n\n**Por qué no hay un Switch**\nEl Text Classifier de n8n devuelve **una salida por categoría**: ya es un router. Por eso las ramas salen directo del nodo. Si quieres ver el Switch en acción, cambia el clasificador por un AI Agent que devuelva `{\"categoria\": \"...\"}` y ruteá por ese campo.\n\n**Credenciales**\n- Gmail → OAuth2.\n- OpenAI → API key.\n\n**Qué reemplazar**\n- `PEGA_AQUI_EL_ID_DE_TU_PLANILLA` y crea la pestaña `Conversaciones`:\n  `fecha | de | asunto | categoria | prioridad | thread_id | estado`.\n- Revisa el modelo en *Modelo clasificador*: elige el más barato del desplegable.\n\n**Cómo probarlo sin tocar la casilla real**\nUsá una cuenta de prueba, manda los 20 correos de `datos/emails-ejemplo.csv` y compará la columna `categoria_esperada` con lo que escribió el clasificador. Los borradores quedan en *Drafts*, no se envían solos: eso es a propósito.\n\n**Datos**\nPracticá con los 20 correos de `datos/emails-ejemplo.csv`. Nunca conectes una casilla real en la primera prueba.",
+        "height": 560,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b1a1c003-0000-4000-8000-000000000008",
+      "name": "Cómo usar este workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Llega un correo": {
+      "main": [
+        [
+          {
+            "node": "Limpiar el email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpiar el email": {
+      "main": [
+        [
+          {
+            "node": "Clasificar el email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo clasificador": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Clasificar el email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar el email": {
+      "main": [
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borrador · envío y devolución",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borrador · envío y devolución",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borrador · venta y mayorista",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Borrador · venta y mayorista",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar el triaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c003-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

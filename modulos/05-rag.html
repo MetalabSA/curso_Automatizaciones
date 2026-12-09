@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 5 · Tu conocimiento disponible — Curso Automatiza</title>
+<meta name="description" content="RAG sin jerga: embeddings, chunking, vector stores y respuestas con citas. Construye el asistente de Vereda sobre tus propios documentos y mide su precisión.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="5" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 05 · Semana 5</p>
+      <h1>Tu conocimiento disponible</h1>
+      <p class="lead">Tu catálogo, tus políticas y tus preguntas frecuentes existen, pero casi nadie los lee. RAG los convierte en la memoria de un asistente que responde con tus datos y cita la fuente.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel intermedio</li>
+        <li class="chip">🛠 n8n + Supabase pgvector</li>
+        <li class="chip chip--salvia">📚 Tarea: 10 documentos y 20 preguntas</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li><strong>RAG</strong> no entrena al modelo: le pasa fragmentos de tus documentos antes de responder. Es un examen a libro abierto.</li>
+          <li>El pipeline: <strong>cargar, cortar en chunks, embeddings, vector store, recuperar y responder citando</strong>.</li>
+          <li>La calidad se decide en los documentos y el chunking, no en el modelo.</li>
+          <li>Indexar cuesta centavos; la generación es el gasto. Un índice viejo es peor que ninguno.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Explicar qué hace RAG frente a un prompt gigante.</li>
+        <li>Armar el pipeline en n8n con Drive, embeddings y Supabase.</li>
+        <li>Diseñar chunks que se entiendan solos.</li>
+        <li>Forzar respuestas con cita y el caso “no está en mis documentos”.</li>
+        <li>Medir precisión con 20 preguntas y decidir cuándo reindexar.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Diagnóstico</b><span>Tres preguntas que tu negocio responde a diario.</span></div></li>
+        <li><span class="t">20′</span><div><b>Pipeline y embeddings</b><span>De documento a respuesta.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo: Vereda Responde</b><span>Indexamos y preguntamos.</span></div></li>
+        <li><span class="t">20′</span><div><b>Taller de chunking</b><span>Cortas un documento y comparas.</span></div></li>
+        <li><span class="t">10′</span><div><b>Cierre y tarea</b><span>Cómo se mide y qué se entrega.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="por-que">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>La IA no leyó tu catálogo</h2>
+      <p class="dropcap">Un modelo sabe escribir, no sabe de tu negocio. Redacta una disculpa impecable, pero no sabe qué formatos vendes, cuánto tarda un envío a tu ciudad ni tu política de devoluciones. Si le preguntas, improvisa con seguridad.</p>
+      <p>Eso es una alucinación: una respuesta inventada que suena bien. No se arregla pidiendo “no inventes”: se arregla con el dato. RAG (generación aumentada por recuperación) busca los fragmentos del tema y los pasa como contexto; la respuesta sale de tus archivos, no de su memoria.</p>
+      <p>Sin RAG, contesta con un plazo genérico. Con RAG, cita tu política y tu plazo real. Si el dato no está, lo dice: ese “no está” evita una promesa falsa.</p>
+
+      <div class="callout callout--warn">
+        <p class="callout__title">Fine-tuning no es la salida</p>
+        <p>Entrenar con tus datos es caro y no sirve para información que cambia cada semana. Si mañana subes los precios, tendrías que reentrenar; con RAG cambias el documento y reindexas.</p>
+      </div>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Camila recibe unas doce consultas diarias: molienda, envíos, suscripción, stock. Todas están respondidas en tres documentos enterrados en Drive. El asistente no necesita aprender el negocio: necesita encontrar la página correcta.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pipeline">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>El pipeline, paso a paso</h2>
+      <p>RAG tiene dos momentos. La <strong>ingesta</strong> corre una vez por documento: cargas, cortas, conviertes y guardas. La <strong>consulta</strong> corre en cada pregunta: conviertes la pregunta, buscas fragmentos parecidos y respondes con ese contexto.</p>
+
+      <div class="wf" aria-label="Pipeline de ingesta de documentos">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Documentos<small>Drive, PDF, FAQ</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Chunks<small>600 tokens, 60 de solape</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Embeddings<small>significado en números</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Vector store<small>Supabase pgvector</small></div>
+        </div>
+        <p class="wf__caption">La ingesta se dispara cuando cambia un documento, no cuando llega una pregunta.</p>
+      </div>
+
+      <h3>Qué es un embedding, sin matemática</h3>
+      <p>Un embedding es una lista de números que representa el significado de un texto. El modelo traduce “¿hacen envíos a Rosario?” y “despachos al interior” a dos puntos cercanos en un mapa de cientos de dimensiones. No guarda palabras: guarda la dirección del significado. Por eso encuentra la política de envíos aunque el cliente nunca haya escrito “política”.</p>
+      <p>Usa el mismo modelo para indexar y preguntar; si lo cambias, reindexa. El vector store guarda el número y el texto original, y el retrieval devuelve el texto al modelo.</p>
+
+      <h3>Chunking: si el chunk se entiende solo, sirve</h3>
+      <p>Un chunk es un pedazo de documento. Empieza con <strong>600 tokens y 60 de solape</strong> para FAQ y políticas; más grande si el texto es narrativo, más chico si es una tabla de productos. El solape evita que una frase quede partida.</p>
+      <ul class="clean">
+        <li><strong>Mal chunk:</strong> media tabla de precios sin el nombre del producto.</li>
+        <li><strong>Buen chunk:</strong> un producto con nombre, formato, precio y stock; una política con su plazo y su excepción.</li>
+        <li><strong>Regla de oro:</strong> si una persona lo lee aislado y no entiende de qué habla, el modelo tampoco.</li>
+      </ul>
+      <div class="code">
+        <div class="code__bar"><span>Configuración de partida</span><button class="copy" data-copy="#config-rag">Copiar</button></div>
+        <pre><code id="config-rag">chunk_size: 600 tokens
+chunk_overlap: 60 tokens
+top_k: 4 fragmentos
+embedding: text-embedding-3-small</code></pre>
+      </div>
+      <p>Ordena el documento antes de tocar el modelo: títulos claros y una idea por sección.</p>
+    </section>
+
+    <section class="section" id="vector-stores">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Dónde viven los vectores</h2>
+      <p>El vector store guarda los embeddings y devuelve los fragmentos más parecidos. La decisión no es técnica, es operativa: quién lo mantiene, cuánto cuesta y qué pasa cuando se cae.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Opción</th><th>Punto de partida</th><th>Cuándo y qué vigilar</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Supabase (pgvector)</b></td>
+              <td>Gratis hasta 500 MB; planes pagos con precio de referencia a dic-2026.</td>
+              <td>Default del curso. El proyecto gratuito se pausa tras una semana sin actividad.</td>
+            </tr>
+            <tr>
+              <td><b>Qdrant</b></td>
+              <td>Free forever con 0,5 vCPU y 1 GB; también open source.</td>
+              <td>Buen free tier si no quieres administrar Postgres.</td>
+            </tr>
+            <tr>
+              <td><b>Pinecone</b></td>
+              <td>Free tier y planes pagos aparte.</td>
+              <td>Producción gestionada; pagas lo que al inicio resuelves gratis.</td>
+            </tr>
+            <tr>
+              <td><b>Simple Vector Store</b></td>
+              <td>En memoria, incluido en n8n.</td>
+              <td>Solo demo: se borra al reiniciar. Nunca con clientes reales.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Para empezar, <strong>Supabase</strong>: lo usarás para memoria en el módulo 7 y puedes mirar los datos con SQL. Si no quieres pagar nunca, Qdrant; Pinecone se justifica cuando el volumen lo pide.</p>
+    </section>
+
+    <section class="section" id="frescura">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Un documento viejo miente con seguridad</h2>
+      <p>El índice es una foto. Si el documento cambia y no reindexas, el asistente responde con la foto anterior, con total confianza. Los precios suben y el bot repite la versión de marzo.</p>
+      <p>La solución es un <strong>Schedule Trigger</strong> semanal que revisa Drive, borra los vectores viejos y los vuelve a insertar. Necesitas un identificador estable y un registro de cuándo se indexó.</p>
+      <ul class="clean clean--arrow">
+        <li>Guarda en metadata <code class="inline">source</code>, <code class="inline">version</code> y <code class="inline">updated_at</code>.</li>
+        <li>Elimina los chunks viejos de ese <code class="inline">source</code> antes de insertar. Si no, el retrieval devuelve las dos versiones.</li>
+        <li>Lleva una hoja <em>Documentos indexados</em> con dueño. Si nadie es dueño, nadie lo actualiza.</li>
+      </ul>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Las políticas de devolución pasaron de 30 a 15 días. El asistente prometió 30 durante dos semanas porque el índice no se actualizó. No falló el modelo: falló un documento viejo servido con seguridad.</p>
+      </div>
+    </section>
+
+    <section class="section" id="citas">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Responder con cita o no responder</h2>
+      <p>Una respuesta sin fuente no se puede auditar. Si dice “el envío tarda 48 horas” y no sabes de dónde salió, no puedes corregirlo. La cita le da confianza al cliente y te dice si el retrieval trajo el documento correcto. Si la cita está mal, el problema suele ser la búsqueda.</p>
+      <p>El system prompt debe exigir: responder solo con el contexto, citar el archivo, no estimar datos ausentes y decir una frase exacta cuando no alcanza.</p>
+
+      <div class="prompt">
+        <div class="code__bar"><span>System prompt del asistente</span><button class="copy" data-copy="#prompt-rag">Copiar</button></div>
+        <pre><code id="prompt-rag">Eres el asistente de Vereda Café. Respondes sobre productos, envíos,
+suscripciones y políticas.
+
+Reglas:
+1. Responde solo con el contexto recuperado. Si no alcanza, escribe:
+   "No está en mis documentos. Te derivo con una persona."
+2. Cita el archivo de cada dato: [catalogo-vereda.md].
+3. No inventes precios, plazos ni stock. Si el precio no aparece, no lo estimes.
+4. No compartas datos de otros clientes ni información interna.
+5. Tono cálido, máximo 120 palabras, sin emojis.</code></pre>
+      </div>
+
+      <p>Correcta: “Sí, enviamos a Rosario. Tardan 48 horas hábiles [politicas-vereda.md]”. Honesta: “No está en mis documentos”. Las dos sirven; la única inaceptable es la que inventa.</p>
+      <div class="callout callout--warn">
+        <p class="callout__title">El “no está” también se prueba</p>
+        <p>Si nunca preguntas algo que no está en la base, no sabes si el asistente sabe callarse. Incluye tres o cuatro preguntas fuera de alcance.</p>
+      </div>
+    </section>
+
+    <section class="section" id="costos">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>Costos y seguridad del índice</h2>
+      <p>Los embeddings son baratos: <code class="inline">text-embedding-3-small</code> cuesta del orden de <strong>USD 0,02 por millón de tokens</strong> (precio de referencia a dic-2026, <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">lista oficial</a>). Indexar cientos de documentos cuesta centavos; el gasto real está en la generación.</p>
+      <p>Elige un modelo económico, limita el contexto a tres o cinco fragmentos y no mandes el documento completo. Un modelo caro con mal retrieval gasta más y responde peor.</p>
+      <p>La seguridad es la otra mitad: un índice es una copia de tus documentos con los permisos del peor de tus canales. Pregúntate <strong>si pondrías eso en la puerta de tu local</strong>. Si la respuesta es no, no va en un asistente público.</p>
+      <ul class="clean clean--x">
+        <li>Nóminas, contratos, tarjetas y listas de clientes no se indexan en un bot abierto.</li>
+        <li>Si atiendes varios clientes, usa índices separados o filtros por <code class="inline">client_id</code>.</li>
+        <li><a href="../datos/pedidos-ejemplo.csv">pedidos-ejemplo.csv</a> tiene datos de clientes: úsalo en el agente interno, nunca en el asistente público.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>Vereda Responde: de documentos a respuestas con fuente</h2>
+      <p>Vas a indexar tres documentos y hacer cinco preguntas. El objetivo no es un chatbot bonito: que encuentre el dato, lo cite y se calle cuando no lo tiene.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Reúne los documentos</strong>
+          <p>Descarga <a href="../datos/faq-vereda.md">faq-vereda.md</a>, <a href="../datos/catalogo-vereda.md">catalogo-vereda.md</a> y <a href="../datos/politicas-vereda.md">politicas-vereda.md</a>. Súbelos a Drive en <code class="inline">Vereda · Asistente</code>.</p>
+        </li>
+        <li>
+          <strong>Prepara Supabase</strong>
+          <p>Crea el proyecto, habilita <code class="inline">vector</code>, la tabla <code class="inline">documents</code> y la función <code class="inline">match_documents</code> (el SQL está en la documentación del nodo). Conecta la credencial.</p>
+        </li>
+        <li>
+          <strong>Arma la ingesta</strong>
+          <p><strong>Manual Trigger</strong> → <strong>Google Drive</strong> → <strong>Download file</strong> → <strong>Default Data Loader</strong> → <strong>Recursive Character Text Splitter</strong> (600 y 60) → <strong>Embeddings OpenAI</strong> → <strong>Supabase Vector Store</strong> (Insert Documents). Agrega metadata con el nombre del archivo.</p>
+        </li>
+        <li>
+          <strong>Ejecuta y verifica</strong>
+          <p>Debe haber filas con <code class="inline">content</code>, <code class="inline">metadata</code> y <code class="inline">embedding</code>. Si hay cero, revisa permisos y que el PDF tenga texto.</p>
+        </li>
+        <li>
+          <strong>Arma la consulta</strong>
+          <p><strong>Chat Trigger</strong> → <strong>AI Agent</strong> (Tools Agent) con el prompt de este módulo, un chat model económico y el <strong>Supabase Vector Store</strong> como tool de recuperación. Llámala <code class="inline">buscar_en_documentos</code>, pide 4 resultados y describe su uso.</p>
+        </li>
+        <li>
+          <strong>Haz las cinco preguntas</strong>
+          <p>Anota respuesta, fuente y utilidad. La tabla da el esperado según tus documentos.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Pregunta</th><th>Respuesta esperada</th><th>Fuente</th></tr></thead>
+              <tbody>
+                <tr><td>¿Qué formatos tiene el café de origen?</td><td>Los del catálogo, con su precio.</td><td>catalogo-vereda.md</td></tr>
+                <tr><td>¿Cuánto tarda un envío al interior?</td><td>El plazo de la política, sin estimar.</td><td>politicas-vereda.md</td></tr>
+                <tr><td>¿Puedo cambiar la molienda?</td><td>Sí, con la condición de la FAQ.</td><td>faq-vereda.md</td></tr>
+                <tr><td>¿Cómo se hace una devolución?</td><td>El procedimiento vigente.</td><td>politicas-vereda.md</td></tr>
+                <tr><td>¿Venden cafeteras?</td><td>“No está en mis documentos.”</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>
+          <strong>Ajusta una sola cosa</strong>
+          <p>Si falta contexto, sube a 800 tokens. Si trae otro producto, baja a 400 o mejora los títulos. Si el “no está” no aparece, revisa el prompt antes de cambiar el modelo.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Atajo (y una aclaración)</p>
+        <p>Importa <a href="../workflows/m05-asistente-rag.json">m05-asistente-rag.json</a> para ver el circuito funcionando. Ese archivo usa un <strong>Simple Vector Store en memoria</strong> con la FAQ embebida, para que no tengas que montar Supabase el primer día. La versión de producción es la de la demo: Drive + Supabase pgvector. Cambia el vector store y la ingesta cuando quieras pasar de la práctica al negocio.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: el asistente que contesta lo repetido</h2>
+      <p>Camila y Bruno responden las mismas preguntas todos los días: no son difíciles, son repetidas. “Vereda Responde” se instaló en la web con un aviso: es un asistente y puede derivar a una persona.</p>
+      <p>La primera semana resolvió cerca de la mitad de las consultas. La otra mitad llegó con la conversación y la fuente citadas, así que Camila respondió en menos de la mitad del tiempo.</p>
+      <div class="kpis">
+        <div class="kpi"><b>3</b><span>documentos indexados: FAQ, catálogo y políticas.</span></div>
+        <div class="kpi"><b>0</b><span>precios inventados en el primer mes.</span></div>
+      </div>
+      <p>El trabajo pesado no fue técnico: la FAQ se reescribió en secciones cortas. Eso mejoró más que cambiar de modelo.</p>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Clínica o consultorio</h3>
+          <p>Preparación de estudios, horarios y coberturas. Nunca diagnósticos ni historias clínicas.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Preguntas frecuentes y vencimientos. Deja fuera los datos de cada contribuyente.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Fichas, requisitos y expensas. Reindexa cuando una propiedad se vende.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Envíos, cambios y talles. La mayoría de las consultas precompra ya están escritas.</p>
+        </article>
+        <article class="card">
+          <h3>Agencia o estudio</h3>
+          <p>Tono, procesos y plantillas. Separa los documentos de cada cliente con filtros.</p>
+        </article>
+        <article class="card">
+          <h3>Gastronomía</h3>
+          <p>Menú, alérgenos, horarios y reservas. Verifica alérgenos con cada receta nueva.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">10 documentos y 20 preguntas para medir precisión</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> índice con 10 documentos + planilla de 20 preguntas con precisión</span>
+        <span><b>Tiempo:</b> 90–120 min</span>
+        <span><b>Se entrega:</b> antes de la clase 6</span>
+      </div>
+      <p>El objetivo no es el asistente más completo: es saber <strong>cuánto acierta</strong> y por qué falla. Sin medición es una demo; con medición, un sistema que puedes mejorar.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Elige diez documentos</strong>: tres de preguntas frecuentes, tres de catálogo, dos de políticas y dos de procesos.</li>
+        <li><strong>Límpialos</strong>: un tema por sección, títulos claros, tablas con encabezado. Si son PDF escaneados, pásalos a texto.</li>
+        <li><strong>Indexa con una configuración fija</strong> (600 y 60) y anota el modelo. No cambies nada durante la medición.</li>
+        <li><strong>Escribe 20 preguntas</strong>: 12 directas, 4 que crucen dos documentos y 4 que no estén en la base.</li>
+        <li><strong>Registra cada respuesta</strong>: fuente citada, correcta sí o no y tipo de error (no encontró, encontró mal, inventó, incompleta).</li>
+        <li><strong>Calcula y ajusta</strong>: precisión = correctas ÷ 20. Si es menor al 70%, limpia los documentos o cambia el chunking y repite.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m5-t1"><span>Diez documentos limpios y con dueño.</span></label></li>
+        <li><label><input type="checkbox" data-task="m5-t2"><span>Índice en Supabase con metadata.</span></label></li>
+        <li><label><input type="checkbox" data-task="m5-t3"><span>Planilla con las 20 preguntas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m5-t4"><span>Fuente citada en cada respuesta.</span></label></li>
+        <li><label><input type="checkbox" data-task="m5-t5"><span>Precisión y fallas por causa.</span></label></li>
+        <li><label><input type="checkbox" data-task="m5-t6"><span>Configuración final anotada.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Cómo elegir.</strong> Los temas que aparecen tres veces en tus últimos 30 mensajes van al índice.</p>
+          <p><strong>2. Cómo limpiar.</strong> Un título por sección, una tabla por producto y cero capturas: 20 páginas pueden quedar en 6.</p>
+          <p><strong>3. Cómo calificar.</strong> Correcta = responde lo que dice el documento y cita. Incompleta o inventada = error, aunque suene bien.</p>
+          <p><strong>4. Ejemplo.</strong> 14 correctas, 3 incompletas, 1 inventada y 2 derivaciones mal resueltas: 14 ÷ 20 = 70%. La meta es cero inventadas.</p>
+          <p><strong>5. Qué ajustar.</strong> No encuentra → cortes o títulos. Trae otro producto → chunks grandes. Inventa → prompt débil.</p>
+          <p><strong>6. Aprobación.</strong> 16 o más correctas, cero inventadas y las cuatro preguntas fuera de alcance derivadas bien.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">No uses datos reales de clientes todavía</p>
+        <p>Indexa documentos de ejemplo o versiones sin datos personales. La seguridad se trabaja en el módulo 9.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes con RAG</h2>
+      <details class="acc" open>
+        <summary>Meter todo el documento en un solo chunk</summary>
+        <div class="acc__body"><p>El retrieval devuelve un bloque enorme y el modelo se pierde. Corta por sección y prueba entre 400 y 800 tokens.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No citar la fuente</summary>
+        <div class="acc__body"><p>Sin cita no puedes auditar ni corregir, y el cliente no puede verificar. La cita separa un asistente confiable de una caja negra.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No actualizar el índice</summary>
+        <div class="acc__body"><p>El documento cambió, el vector no, y el asistente responde la versión vieja con seguridad. Programa el reindexado y borra los chunks anteriores.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Mezclar documentos de distintos clientes</summary>
+        <div class="acc__body"><p>Un índice compartido devuelve la política de otra marca. Usa índices separados o un filtro por <code class="inline">client_id</code>.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Preguntar cosas que no están y culpar al modelo</summary>
+        <div class="acc__body"><p>Si el dato no existe, ninguna configuración lo inventa bien. La respuesta correcta es “no está” y derivar. Prueba ese camino a propósito.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar; el objetivo es entender.</p>
+
+      <div class="quiz" data-quiz="m5">
+        <article class="quiz-q" data-correct="b" data-explain="RAG recupera fragmentos de tus documentos y los envía como contexto. No modifica los pesos del modelo ni lo entrena.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué hace RAG exactamente?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Entrena el modelo con tus documentos para que los memorice.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Busca fragmentos relevantes y los pasa como contexto antes de responder.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Traduce la pregunta para mejorar la búsqueda.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Comprime el prompt para gastar menos tokens.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="c" data-explain="Un embedding representa el significado como una posición numérica. Los textos que hablan de lo mismo quedan cerca aunque no compartan palabras.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué es un embedding?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Un resumen del documento en tres frases.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Una copia comprimida del texto original.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Una representación numérica del significado: textos parecidos quedan cerca.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Una etiqueta que clasifica el documento por tema.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="La prueba es la comprensión aislada: si el fragmento no se entiende sin el resto, el modelo tampoco puede usarlo bien.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Cuál es la mejor señal de un chunk bien cortado?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Se entiende solo y conserva el contexto, como producto y precio.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Tiene exactamente 1.000 tokens.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Empieza siempre con “Introducción”.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">No incluye títulos para ahorrar tokens.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="El índice es una foto. Si no reindexas, el asistente responde con el dato anterior aunque el archivo nuevo esté en Drive.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> Actualizas precios en Drive pero no reindexas. ¿Qué pasa?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">El asistente detecta el cambio y responde con el precio nuevo.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">El asistente se apaga hasta la próxima indexación.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Supabase actualiza los vectores al abrir el archivo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Sigue respondiendo con el precio viejo, con seguridad.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="Admitir que no está y derivar es lo correcto. Inventar para no decepcionar rompe la confianza y puede generar una promesa incumplible.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> Preguntan por un servicio que no está en tus documentos. ¿Qué debería hacer?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Inventar una respuesta plausible para no perder la venta.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Decir que no está en sus documentos y derivar a una persona.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Responder con lo que sabe de un servicio parecido.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Cambiar de tema y ofrecer un descuento.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m05-asistente-rag.json">m05-asistente-rag.json</a></p>
+          <p>Ingesta y consulta con citas.</p>
+        </article>
+        <article class="card">
+          <h3>Documentos de práctica</h3>
+          <p><a href="../datos/faq-vereda.md">faq-vereda.md</a> · <a href="../datos/catalogo-vereda.md">catalogo-vereda.md</a> · <a href="../datos/politicas-vereda.md">politicas-vereda.md</a></p>
+          <p>Los tres documentos del asistente.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/build/integrate-ai/langchain-in-n8n" target="_blank" rel="noopener">nodos de IA en n8n</a> · <a href="https://supabase.com/pricing" target="_blank" rel="noopener">precios de Supabase</a></p>
+          <p>Sub-nodos y planes.</p>
+        </article>
+        <article class="card">
+          <h3>Chunking y costos</h3>
+          <p><a href="https://www.pinecone.io/learn/chunking-strategies/" target="_blank" rel="noopener">Estrategias de chunking</a> · <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">precios de OpenAI</a></p>
+          <p>Tamaño, solape y costos.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>RAG</b></td><td>Buscar en tus documentos y pasar fragmentos al modelo antes de responder.</td></tr>
+            <tr><td><b>Chunk</b></td><td>Pedazo de documento que se indexa y se recupera por separado.</td></tr>
+            <tr><td><b>Embedding</b></td><td>Representación numérica del significado de un texto.</td></tr>
+            <tr><td><b>Alucinación</b></td><td>Respuesta inventada que suena segura y no está respaldada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 05</h2>
+      <p>Ya tienes un asistente que responde con tus documentos y sabe callarse. La semana que viene deja de solo responder: decide qué herramienta usar, busca un pedido y escala a una persona.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

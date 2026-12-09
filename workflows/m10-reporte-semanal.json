@@ -1,0 +1,232 @@
+{
+  "name": "M10 · Reporte ejecutivo semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000001",
+      "name": "Cada lunes a las 8",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000002",
+      "name": "Leer pedidos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        60,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Gastos",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000003",
+      "name": "Leer gastos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pedidos = $('Leer pedidos').all().map((i) => i.json);\nconst gastos = $input.all().map((i) => i.json);\n\nconst validos = pedidos.filter((p) => p.estado !== 'cancelado' && p.estado !== 'devolucion_pendiente');\nconst ingresos = validos.reduce((s, p) => s + Number(p.total || 0), 0);\nconst egresos = gastos.reduce((s, g) => s + Number(g.monto || 0), 0);\nconst ticket = pedidos.length ? Math.round(ingresos / pedidos.length) : 0;\nconst porEstado = {};\nfor (const p of pedidos) porEstado[p.estado || 'sin estado'] = (porEstado[p.estado || 'sin estado'] || 0) + 1;\n\nconst hace30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);\nconst clientesRepetidos = new Set(pedidos.filter((p) => p.fecha >= hace30).map((p) => p.email)).size;\n\nreturn [{\n  json: {\n    fecha: new Date().toISOString().slice(0, 10),\n    semana: new Date().toISOString().slice(0, 10),\n    pedidos: pedidos.length,\n    ingresos: ingresos,\n    egresos: egresos,\n    margen: ingresos - egresos,\n    ticket_promedio: ticket,\n    clientes_ultimos_30_dias: clientesRepetidos,\n    pedidos_por_estado: JSON.stringify(porEstado)\n  }\n}];"
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000004",
+      "name": "Calcular las métricas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres analista de Vereda Café. Escribe el reporte ejecutivo semanal para Camila, la dueña.\n\nDatos de la semana:\n- Pedidos: {{ $json.pedidos }}\n- Ingresos: ${{ $json.ingresos }}\n- Gastos: ${{ $json.egresos }}\n- Margen: ${{ $json.margen }}\n- Ticket promedio: ${{ $json.ticket_promedio }}\n- Clientes distintos en 30 días: {{ $json.clientes_ultimos_30_dias }}\n- Pedidos por estado: {{ $json.pedidos_por_estado }}\n\nFormato: 5 bullets máximo. Tono directo, sin jerga.\n1. El número más importante de la semana y por qué.\n2. Un riesgo o algo que empeoró.\n3. Una oportunidad concreta.\n4. Una decisión para la semana que viene (una sola).\n5. Una métrica que conviene empezar a medir.\n\nNo inventes datos que no estén en la lista. Si falta algo, di \"sin datos\".",
+        "options": {}
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000005",
+      "name": "Redactar el resumen",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000006",
+      "name": "Gemini para el resumen",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        720,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "tu@email.com",
+        "subject": "=Reporte semanal Vereda · {{ $json.text.slice(0, 40) }}...",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Hola Camila:</p>\n<p>{{ $json.text }}</p>\n<hr style=\"border:none;border-top:1px solid #E8DDCE;margin:18px 0\">\n<p style=\"font-size:13px;color:#625244\">Generado automáticamente el domingo por la noche a partir de las pestañas <em>Pedidos</em> y <em>Gastos</em>. Los números salen de la planilla; el resumen, de un modelo de lenguaje. Si algo no coincide, la planilla gana.</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000007",
+      "name": "Enviar reporte ejecutivo",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M10 · Reporte ejecutivo\n\n**Qué hace**\n1. Lunes 8 h: lee `Pedidos` y `Gastos`.\n2. Code calcula ingresos, egresos, margen, ticket promedio y pedidos por estado.\n3. Un LLM (Basic LLM Chain) convierte los números en 5 bullets para la dueña.\n4. Gmail manda el reporte.\n\n**Credenciales**\n- Google Sheets OAuth2.\n- Google Gemini API (o cambia el modelo por OpenAI).\n- Gmail OAuth2.\n\n**Qué reemplazar**\n- `PEGA_AQUI_EL_ID_DE_TU_PLANILLA`, `tu@email.com`.\n- El modelo: `models/gemini-3.1-flash-lite` es un ejemplo barato; elige el vigente en el desplegable (los IDs cambian seguido).\n\n**Cómo se arma el dato**\n- Los pedidos salen de `$('Leer pedidos').all()`; los gastos, del input del Code (el nodo *Leer gastos* está encadenado). Por eso no hace falta un Merge.\n- Si quieres separar por semana calendario, agrega un filtro de fechas en el Code.\n\n**Cuidado con la confianza**\nEl LLM redacta, no calcula. Todos los números los produce el Code; el prompt le prohíbe inventar. Aun así, revisa el primer mes: es la costumbre que separa un reporte útil de uno decorativo.\n\n**Para tu negocio**\nCambiá las dos hojas por tus fuentes (ventas, gastos, turnos) y el prompt por las 5 preguntas que te importan. El resto es igual.\n\n**Datos**\nPracticá con `datos/pedidos-ejemplo.csv` y `datos/gastos-ejemplo.csv`, nunca con la planilla real del negocio.",
+        "height": 560,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b1a1c010-0000-4000-8000-000000000008",
+      "name": "Cómo usar el reporte",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -100
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cada lunes a las 8": {
+      "main": [
+        [
+          {
+            "node": "Leer pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer pedidos": {
+      "main": [
+        [
+          {
+            "node": "Leer gastos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer gastos": {
+      "main": [
+        [
+          {
+            "node": "Calcular las métricas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular las métricas": {
+      "main": [
+        [
+          {
+            "node": "Redactar el resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini para el resumen": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Redactar el resumen",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redactar el resumen": {
+      "main": [
+        [
+          {
+            "node": "Enviar reporte ejecutivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c010-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

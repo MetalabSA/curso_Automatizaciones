@@ -1,0 +1,9 @@
+sku,producto,categoria,precio,stock,descripcion
+VER-ESP-250,Etiopía Guji 250 g,Café de especialidad,12900,34,"Lote lavado de altura. Notas de jazmín, durazno y miel. Tueste claro, ideal para filtro."
+VER-ESP-500,Etiopía Guji 500 g,Café de especialidad,23900,18,"Mismo lote que la bolsa de 250 g, con precio por gramo más conveniente."
+VER-COL-250,Colombia Huila 250 g,Café de especialidad,10500,52,"Cuerpo redondo y acidez cítrica. Notas de panela, naranja y cacao. Tueste medio."
+VER-COL-500,Colombia Huila 500 g,Café de especialidad,19500,27,El más pedido para espresso y leche. Estable y dulce.
+VER-BLEND-500,Blend Vereda 500 g,Blend,15500,41,"Base Brasil y Colombia. Chocolate, avellana y final limpio. Pensado para espresso diario."
+VER-DEC-250,Descafeinado 250 g,Café de especialidad,13500,12,"Proceso suizo con agua, sin solventes. Tueste medio, notas de almendra y cacao."
+VER-SUB-MENSUAL,Suscripción mensual 500 g,Suscripción,18500,999,"Un café distinto por mes, 500 g, con ficha de cata. Se puede pausar o cancelar cuando quieras."
+VER-KIT-CATA,Kit de cata Vereda,Accesorios,24000,9,"Tres bolsas de 100 g, ficha de cata y guía de preparación. Regalo favorito de fin de año."

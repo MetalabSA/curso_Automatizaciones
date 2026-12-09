@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto final · El gemelo digital de Vereda — Curso Automatiza</title>
+<meta name="description" content="Proyecto final del curso: construye el sistema completo de Vereda Café, de lead a soporte, con IA y automatizaciones. Rúbrica de 100 puntos.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="proyecto" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Semanas 11 y 12 · Proyecto final</p>
+      <h1>El gemelo digital de Vereda</h1>
+      <p class="lead">Todo lo que construiste en diez semanas, junto en un solo sistema: un lead entra por un formulario y sale atendido, con propuesta enviada, pedido registrado y un agente que responde por ti. Esta es la pieza que te llevas para mostrar.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">🏁 100 puntos</li>
+        <li class="chip">🗓 2 semanas</li>
+        <li class="chip">🎤 Demo de 5 minutos</li>
+        <li class="chip chip--salvia">Individual o en parejas</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--case">
+        <p class="callout__title">El encargo de Camila</p>
+        <p>“Necesito dejar de ser el cuello de botella. Cuando alguien pide precio, tardo dos días en responder. Cuando pregunta por su pedido, lo hago yo. Cuando quiere comprar de nuevo, nadie le escribe. Quiero un sistema que reciba, ordene, responda lo simple y me avise solo cuando haga falta que decida yo.”</p>
+        <p style="margin-bottom:0"><strong>— Camila, fundadora de Vereda Café</strong></p>
+      </div>
+      <p>El proyecto no es “hacer un chatbot”. Es construir el <strong>circuito completo</strong> de un negocio chico: captar, calificar, responder, registrar, hacer seguimiento y medir. La IA es una parte del sistema, no el sistema entero.</p>
+    </section>
+
+    <section class="section" id="arquitectura">
+      <span class="section__kicker">Punto de partida</span>
+      <h2>La arquitectura de referencia</h2>
+      <p>No copies esta arquitectura tal cual: úsala como mapa. Puedes simplificarla si tu negocio no tiene alguna parte, pero no puedes saltearte el manejo de errores, la aprobación humana y la medición.</p>
+
+      <div class="wf" aria-label="Arquitectura del proyecto final">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Formulario / WhatsApp<small>entrada</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Clasificación IA<small>tipo, urgencia, intención</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">CRM en Sheets<small>ID, estado, dueño</small></div>
+        </div>
+        <div class="wf__row"><span class="wf__arrow">↓</span></div>
+        <div class="wf__row">
+          <div class="wf__box">Propuesta en PDF<small>Docs + Drive</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Email + seguimiento<small>Gmail + Wait</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Agente de soporte<small>pedidos + FAQ + escalado</small></div>
+        </div>
+        <div class="wf__row"><span class="wf__arrow">↓</span></div>
+        <div class="wf__row">
+          <div class="wf__box wf__box--out">Aprobación humana<small>casos sensibles</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Reporte semanal<small>métricas + decisiones</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Tablero de costos<small>ROI real</small></div>
+        </div>
+        <p class="wf__caption">El “gemelo digital”: una copia operativa del negocio que corre sola y te avisa cuando necesita criterio humano.</p>
+      </div>
+
+      <div class="callout callout--warn">
+        <p class="callout__title">Regla de oro del proyecto</p>
+        <p>Ningún flujo puede mandar mensajes a clientes reales ni modificar datos reales hasta que hayas hecho tres corridas con datos ficticios y tengas una forma de apagarlo en menos de un minuto. La demo se hace con datos de ejemplo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="entregables">
+      <span class="section__kicker">Qué se entrega</span>
+      <h2>Cinco piezas, no una</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card__num">01</div>
+          <h3>El sistema funcionando</h3>
+          <p>Workflow(s) en n8n con el circuito lead → propuesta → soporte → reporte. Exportados en JSON y con credenciales documentadas.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">02</div>
+          <h3>Documento de arquitectura</h3>
+          <p>Una página: problema, flujo, datos, IA, puntos de control humano, errores y costos. Plantilla incluida.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">03</div>
+          <h3>Tablero de métricas</h3>
+          <p>Horas ahorradas, ejecuciones, tasa de error, costo por corrida y ROI. En Sheets alcanza; no hace falta una herramienta nueva.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">04</div>
+          <h3>Manual de operación</h3>
+          <p>Cómo se usa, qué hacer si falla, a quién avisar, cómo se apaga y qué revisar cada semana. Para que otra persona pueda operarlo.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">05</div>
+          <h3>Presentación de 5 minutos</h3>
+          <p>Problema, demo en vivo con tres escenarios, números y próximos pasos. Sin diapositivas llenas de texto.</p>
+        </article>
+        <article class="card" style="background:var(--crema-2)">
+          <div class="card__num">🎁</div>
+          <h3>Bonus: tu caso real</h3>
+          <p>Si adaptas el circuito a tu propio negocio en lugar de Vereda, sumas 5 puntos extra y te llevas algo que ya queda funcionando.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cronograma">
+      <span class="section__kicker">Cómo se organiza</span>
+      <h2>Dos semanas, cuatro checkpoints</h2>
+      <ul class="agenda">
+        <li><span class="t">Semana 11</span><div><b>Checkpoint 1 · Entrada y CRM (30′)</b><span>Formulario, clasificación IA y fila en el CRM con estado. Si esto no funciona, no sigas.</span></div></li>
+        <li><span class="t">Semana 11</span><div><b>Checkpoint 2 · Propuesta y seguimiento (60′)</b><span>PDF desde plantilla, email y recordatorio programado.</span></div></li>
+        <li><span class="t">Semana 12</span><div><b>Checkpoint 3 · Agente y aprobación (60′)</b><span>Agente con dos herramientas, derivación a humano y caso de aprobación.</span></div></li>
+        <li><span class="t">Semana 12</span><div><b>Checkpoint 4 · Métricas y demo (30′)</b><span>Reporte semanal, tablero y ensayo de la presentación.</span></div></li>
+      </ul>
+      <p>En clase hay una hora de trabajo guiado por semana. El resto se completa entre clases: calcula <strong>4 a 6 horas totales</strong> de trabajo autónomo. Si te trabas más de 30 minutos en un nodo, escribe en el grupo y sigue con otra parte.</p>
+    </section>
+
+    <section class="section" id="requisitos">
+      <h2>Requisitos mínimos para aprobar</h2>
+      <ul class="clean">
+        <li><strong>Circuito completo:</strong> un lead entra, se clasifica, se registra, recibe una propuesta y puede consultar por su pedido.</li>
+        <li><strong>IA con criterio:</strong> al menos una clasificación o extracción con salida estructurada y casos de prueba documentados.</li>
+        <li><strong>Humano en el medio:</strong> un punto de aprobación antes de una acción sensible (descuento, reembolso, promesa de fecha).</li>
+        <li><strong>Errores:</strong> reintentos, alerta y un workflow de error. Sabes qué pasa si se cae una credencial.</li>
+        <li><strong>Seguridad:</strong> sin datos reales, permisos mínimos, secretos fuera de las planillas y prompt injection considerada.</li>
+        <li><strong>Métricas:</strong> puedes decir cuánto ahorra, cuánto cuesta y cómo lo mediste.</li>
+        <li><strong>Documentación:</strong> arquitectura + manual de operación + workflows exportados con nombres claros.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="rubrica">
+      <span class="section__kicker">Evaluación</span>
+      <h2>Rúbrica de 100 puntos</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Criterio</th><th>Puntos</th><th>Qué se mira</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Automatización end-to-end</b></td><td><b>30</b></td><td>El circuito funciona con datos ficticios, tres corridas seguidas, sin intervención manual. Se entiende qué dispara cada paso.</td></tr>
+            <tr><td><b>Uso de IA con criterio</b></td><td><b>20</b></td><td>La IA resuelve una parte real, con salida estructurada, prompt versionado y casos de prueba. Sabe cuándo no responder.</td></tr>
+            <tr><td><b>Robustez y seguridad</b></td><td><b>20</b></td><td>Errores manejados, alertas, aprobación humana, permisos mínimos, sin datos reales, plan de apagado.</td></tr>
+            <tr><td><b>Medición y ROI</b></td><td><b>15</b></td><td>Tablero con horas ahorradas, costo por ejecución y retorno. Los números se sostienen con supuestos claros.</td></tr>
+            <tr><td><b>Documentación y handover</b></td><td><b>10</b></td><td>Otra persona puede operar el sistema leyendo el manual. Nombres, notas y versiones en orden.</td></tr>
+            <tr><td><b>Presentación</b></td><td><b>5</b></td><td>5 minutos, demo en vivo, problema → solución → números → próximo paso. Claridad, no espectáculo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Aprobación: 70/100.</strong> Los 5 puntos extra por adaptar el proyecto a tu negocio se suman sobre 100 y pueden compensar un criterio flojo, nunca la falta de un requisito mínimo.</p>
+
+      <h3>Niveles de logro</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <thead><tr><th>Nivel</th><th>Puntos</th><th>Qué significa</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sobresaliente</b></td><td>90–105</td><td>Funciona, se explica solo, mide y tiene un plan de escala. Lo podrías vender.</td></tr>
+            <tr><td><b>Sólido</b></td><td>80–89</td><td>Circuito completo y estable; documentación y métricas claras.</td></tr>
+            <tr><td><b>Aceptable</b></td><td>70–79</td><td>Funciona con supervisión; faltan detalles de robustez o medición.</td></tr>
+            <tr><td><b>En proceso</b></td><td>&lt; 70</td><td>El circuito no cierra o depende de pasos manuales no documentados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <h2>Los tres escenarios de la demo</h2>
+      <p>La presentación no es un recorrido por nodos: es una historia con tres casos. Preparalos antes y ten los datos a mano.</p>
+      <ol class="steps">
+        <li>
+          <strong>Escenario 1 · Llega un lead nuevo</strong>
+          <p>Completas el formulario con un contacto ficticio. Muestras cómo se clasifica, aparece en el CRM y sale la propuesta en PDF. Tiempo objetivo: 90 segundos.</p>
+        </li>
+        <li>
+          <strong>Escenario 2 · El cliente pregunta por su pedido</strong>
+          <p>Le escribes al agente. Busca el pedido, responde con el estado y, si el caso es sensible, pide aprobación. Muestras la conversación y el registro. Tiempo: 90 segundos.</p>
+        </li>
+        <li>
+          <strong>Escenario 3 · Algo falla</strong>
+          <p>Desconectas una credencial o fuerzas un error. Muestras la alerta, el reintento y cómo lo detectas. Este es el escenario que separa un juguete de un sistema. Tiempo: 60 segundos.</p>
+        </li>
+      </ol>
+      <div class="callout callout--tip">
+        <p class="callout__title">El cierre que importa</p>
+        <p>Termina con tres números: horas ahorradas por mes, costo mensual del sistema y payback. Y con una frase: “esto es lo que automatizaría después y por qué”.</p>
+      </div>
+    </section>
+
+    <section class="section task-box" id="checklist">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Checklist de entrega</span>
+          <h2 style="margin-top:10px">Antes de presentar</h2>
+        </div>
+        <span class="task-progress">0 de 8 pasos marcados</span>
+      </div>
+      <p>Marca cada punto solo cuando puedas mostrarlo en vivo, no cuando “debería funcionar”.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="proy-t1"><span>Formulario → clasificación IA → fila en CRM, con 3 corridas exitosas.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t2"><span>Propuesta en PDF generada desde plantilla y enviada por email.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t3"><span>Agente con dos herramientas y derivación a humano.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t4"><span>Punto de aprobación humana probado con un caso real.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t5"><span>Workflow de error y alerta configurados; probaste forzar una falla.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t6"><span>Tablero con horas ahorradas, costo y ROI.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t7"><span>Documento de arquitectura (1 página) y manual de operación.</span></label></li>
+        <li><label><input type="checkbox" data-task="proy-t8"><span>Workflows exportados en JSON y presentación ensayada en 5 minutos.</span></label></li>
+      </ul>
+    </section>
+
+    <section class="section" id="entregables-descarga">
+      <h2>Plantillas y punto de partida</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow esqueleto</h3>
+          <p><a href="workflows/proyecto-gemelo-digital.json">proyecto-gemelo-digital.json</a></p>
+          <p>Trae el circuito base y notas de qué completar en cada semana.</p>
+        </article>
+        <article class="card">
+          <h3>Arquitectura en 1 página</h3>
+          <p><a href="datos/plantilla-arquitectura.md">plantilla-arquitectura.md</a></p>
+          <p>Problema, datos, errores, costos y límites. Completala antes de construir.</p>
+        </article>
+        <article class="card">
+          <h3>Plan de 90 días</h3>
+          <p><a href="datos/plantilla-plan-90.md">plantilla-plan-90.md</a></p>
+          <p>Para el módulo 10, pero también para el próximo paso después del curso.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="datos/leads-ejemplo.csv">leads</a> · <a href="datos/pedidos-ejemplo.csv">pedidos</a> · <a href="datos/faq-vereda.md">FAQ</a></p>
+          <p>Todo el material para armar el circuito sin tocar datos reales.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq-proyecto">
+      <h2>Preguntas frecuentes del proyecto</h2>
+      <details class="acc">
+        <summary>¿Puedo hacerlo sobre mi propio negocio en vez de Vereda?</summary>
+        <div class="acc__body"><p>Sí, y es lo recomendado si tienes acceso a los datos. Usa la misma arquitectura y adapta los nombres. Sumas 5 puntos extra y te queda un sistema usable.</p></div>
+      </details>
+      <details class="acc">
+        <summary>¿Puedo usar Make o Zapier en lugar de n8n?</summary>
+        <div class="acc__body"><p>Para el proyecto, no: la evaluación incluye el manejo de errores, las herramientas del agente y los subflujos tal como los enseña el curso. Si ya usas otra herramienta, puedes hacer una demo paralela, pero el entregable principal va en n8n.</p></div>
+      </details>
+      <details class="acc">
+        <summary>¿Necesito WhatsApp API?</summary>
+        <div class="acc__body"><p>No. Para la demo alcanza con Telegram o el chat web de n8n. Si tu negocio ya tiene WhatsApp Cloud API, mejor; si no, no agregues burocracia en la última semana.</p></div>
+      </details>
+      <details class="acc">
+        <summary>¿Qué pasa si no llego con todo?</summary>
+        <div class="acc__body"><p>Entrega lo que funcione y documenta lo que falta. Un circuito más chico y estable vale más que uno ambicioso que se cae en la demo. La rúbrica premia el cierre, no la cantidad de nodos.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="cierre">
+      <div class="callout callout--info">
+        <p class="callout__title">El certificado</p>
+        <p>El certificado del sitio se habilita al completar los 10 módulos y sus quizzes. El proyecto final es la evaluación integradora del curso: no bloquea el certificado, pero es la pieza que te llevas para mostrar y la que te va a dar confianza para vender una implementación.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn-arrow" href="modulos/01-fundamentos.html">Volver a la ruta</a>
+        <a class="btn btn--ghost" href="certificado.html">Ver mi certificado</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

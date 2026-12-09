@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 8 · Orquesta — Curso Automatiza</title>
+<meta name="description" content="Sub-workflows reutilizables, MCP para conectar cualquier IA con tus datos y equipos de agentes con supervisor, evaluación y costos bajo control.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="8" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 08 · Semana 8</p>
+      <h1>Orquesta</h1>
+      <p class="lead">Cuando el negocio crece, un workflow enorme deja de ser una solución y se vuelve un riesgo. Hoy aprendes a construir con piezas reutilizables, a conectar tus datos con cualquier IA mediante MCP y a coordinar varios agentes sin multiplicar el costo ni el caos.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel avanzado</li>
+        <li class="chip">🛠 n8n 3.x + MCP + Google Sheets</li>
+        <li class="chip chip--salvia">Tarea: equipo de contenido</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li>Un <strong>sub-workflow</strong> es un flujo que otro llama, con contrato de entrada y salida. Se prueba solo y se reutiliza.</li>
+          <li><strong>MCP</strong> es el estándar para exponer datos y herramientas a cualquier IA. En n8n usas <strong>MCP Server Trigger</strong> y <strong>MCP Client Tool</strong>.</li>
+          <li><strong>Multiagente</strong> solo se justifica cuando hay dominios, permisos o evaluaciones distintas; si no, un agente con pocas tools gana.</li>
+          <li>La calidad se mide con un set de prueba y una rúbrica, no con la sensación de que “quedó bien”.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Diseñar sub-workflows con contrato y llamarlos desde un flujo principal.</li>
+        <li>Exponer y consumir workflows como herramientas mediante MCP.</li>
+        <li>Elegir con criterio entre un agente y un equipo supervisor + especialistas.</li>
+
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Arranque: el flujo que nadie se anima a tocar</b><span>Qué automatización ya te da miedo modificar.</span></div></li>
+        <li><span class="t">20′</span><div><b>Sub-workflows y contratos</b><span>Partir sin duplicar lógica.</span></div></li>
+        <li><span class="t">15′</span><div><b>Herramientas y MCP</b><span>Servidor, cliente y conexión con otras IA.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo: la mesa de contenido de Vereda</b><span>Investigador, redactor, editor y aprobación.</span></div></li>
+        <li><span class="t">15′</span><div><b>Cierre, evaluación y tarea</b><span>Qué medir y cómo evitar el bucle infinito.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="subflujos">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>Subflujos: del flujo Frankenstein al taller ordenado</h2>
+      <p class="dropcap">Todo negocio tiene un workflow que empezó con cuatro nodos y hoy tiene cuarenta y siete. Funciona, pero nadie se anima a cambiarlo: una expresión mal editada puede romper tres procesos. No se arregla agregando nodos; se parte.</p>
+      <p>Un <strong>sub-workflow</strong> es un workflow que otro invoca. Lo construyes con un <strong>Execute Sub-workflow Trigger</strong>, que define qué recibe, y lo llamas con <strong>Execute Workflow</strong>. Devuelve el resultado de su último nodo, como una función. La clave es el <strong>contrato</strong>: qué entra, qué sale y qué garantiza.</p>
+
+      <div class="wf" aria-label="Orquestación con sub-workflows">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Lunes 9 AM<small>Schedule</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Elegir tema<small>Sheets</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Investigar<small>subflujo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Redactar<small>subflujo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Editar<small>subflujo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Aprobar<small>humano</small></div>
+        </div>
+        <p class="wf__caption">El flujo principal orquesta; cada subflujo resuelve una sola cosa y se prueba por separado.</p>
+      </div>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Contrato de entrada del investigador</span><button type="button" class="copy" data-copy="#m8-contrato">Copiar</button></div>
+        <pre><code id="m8-contrato">{
+  "tema": "métodos de extracción",
+  "publico": "suscriptores del club",
+  "fuentes_max": 5,
+  "salida_esperada": {
+    "angulo": "string",
+    "datos": ["string"],
+    "fuentes": ["url"]
+  }
+}</code></pre>
+      </div>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Regla de oro</p>
+        <p>Si el flujo principal necesita saber cómo está armado el subflujo por dentro, el contrato está mal. Documenta entradas, salidas, credenciales y fallas.</p>
+      </div>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Sofía tenía tres flujos casi iguales para el correo, el post y la ficha de producto. Al unificar la redacción en un subflujo con el parámetro <code class="inline">formato</code>, los tres canales empezaron a sonar igual.</p>
+      </div>
+    </section>
+
+    <section class="section" id="mcp">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>Un workflow es una herramienta; MCP lo conecta con cualquier IA</h2>
+      <p>Un agente no necesita doce nodos de HTTP: puede llamar a un workflow completo con sus propias credenciales y su lógica verificada. El <strong>AI Agent</strong> actual es un <strong>Tools Agent</strong>: recibe un objetivo, lee la descripción de sus herramientas y elige. Por eso la descripción importa tanto como el prompt: dice cuándo usarla, qué entradas necesita, qué devuelve y qué no debe hacer.</p>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Descripción de una tool de workflow</span><button type="button" class="copy" data-copy="#m8-tool">Copiar</button></div>
+        <pre><code id="m8-tool">Nombre: consultar_stock
+Cuándo usarla: cuando el cliente pregunta si hay un producto.
+Entrada: sku (texto, obligatorio). Ejemplo: VER-ETIOPIA-250.
+Devuelve: cantidad disponible, próximo ingreso y estado.
+Límites: solo lectura. No modifica stock, precios ni pedidos.</code></pre>
+      </div>
+
+      <p>Los parámetros pueden completarse con <code class="inline">$fromAI()</code>, pero el subflujo debe validar: el modelo puede inventar un SKU o dejar un campo vacío. También puedes agregar aprobación humana a nivel de tool desde la conexión agente→herramienta; aplica a tools normales, al <strong>MCP Client Tool</strong> y a subflujos usados como tool.</p>
+      <p><strong>MCP</strong> (<em>Model Context Protocol</em>) es un estándar abierto cliente-servidor para que una IA descubra y use datos y herramientas. El <strong>MCP Server Trigger</strong> convierte tus workflows en un servidor MCP; el <strong>MCP Client Tool</strong> permite que un agente consuma servidores externos. Así conectas Claude, ChatGPT o Cursor a tus pedidos o tu documentación sin una integración para cada uno.</p>
+      <p>Lo que MCP no hace es volverte inmune a los permisos. Si expones un workflow que borra filas, cualquier cliente conectado puede borrarlas. Empieza por solo lectura, token propio, alcance mínimo y registro de llamadas.</p>
+
+      <div class="callout callout--danger">
+        <p class="callout__title">Prueba de humo</p>
+        <p>Si el token se filtra mañana, ¿qué puede hacer un atacante? Si puede leer todos los clientes o cambiar precios, reduce el alcance.</p>
+      </div>
+    </section>
+
+    <section class="section" id="multiagente">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Supervisor y especialistas: cuándo vale la pena</h2>
+      <p>Multiagente suena a equipo de expertos. En la práctica, muchas veces es un agente caro hablando con otro para hacer lo que un solo prompt resolvía. La separación se justifica cuando hay una razón concreta: especialistas con herramientas, permisos o criterios de evaluación distintos.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Criterio</th><th>Un agente con muchas tools</th><th>Supervisor + especialistas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Conviene</b></td><td>Tareas parecidas, un dominio y menos de 6–8 herramientas.</td><td>Dominios, permisos o evaluaciones separadas.</td></tr>
+            <tr><td><b>Costo</b></td><td>Una llamada por paso, contexto compartido.</td><td>Una llamada extra por delegación e integración.</td></tr>
+            <tr><td><b>Latencia</b></td><td>Baja y predecible.</td><td>Más alta: cada salto suma segundos.</td></tr>
+            <tr><td><b>Riesgo</b></td><td>Confunde herramientas y elige la equivocada.</td><td>Se pasan contexto gigante y se repiten.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Un buen supervisor hace tres cosas: <strong>rutea</strong> al especialista correcto, <strong>entrega</strong> solo el contexto necesario y <strong>verifica</strong> el resultado. Los especialistas devuelven JSON estructurado, y el sistema impone máximo de iteraciones, presupuesto de tokens y tiempo límite.</p>
+      <p>En un estudio contable, un agente recibe la consulta, otro revisa la normativa y un tercero redacta, cada uno con fuentes y permisos distintos. Ese caso es legítimo. En cambio, un agente que escribe y otro que corrige viven en un pipeline secuencial sin supervisor. Las funciones <strong>Agents (Preview)</strong> permiten prototipar, pero no son requisito.</p>
+
+      <div class="callout callout--info">
+        <p class="callout__title">La cuenta que nadie hace</p>
+        <p>Tres agentes pasándose 20.000 tokens por ronda cuestan más que uno con cuatro herramientas bien descriptas. Antes de agregar uno, define qué problema resuelve.</p>
+      </div>
+    </section>
+
+    <section class="section" id="datos">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Investigar y enriquecer sin romper nada</h2>
+      <p>La materia prima más confiable viene de una API o un feed RSS; el scraping con <strong>HTTP Request</strong> + <strong>HTML Extract</strong> queda para cuando no hay otra opción. HTML Extract devuelve campos con selectores CSS: título, autor, fecha y enlace. Respeta <code class="inline">robots.txt</code>, identifica tu user agent y no satures el servidor.</p>
+
+      <div class="code">
+        <div class="code__bar"><span>Enriquecimiento por lotes</span><button type="button" class="copy" data-copy="#m8-lotes">Copiar</button></div>
+        <pre><code id="m8-lotes">1. HTTP Request  → feed o API, con timeout y reintento
+2. HTML Extract  → titulo, fecha, url, resumen
+3. Filter        → descartar duplicados y fuera de fecha
+4. Loop Over Items, batch = 5
+5. Dentro del lote: Wait 2–5 s entre llamadas
+6. Aggregate     → un solo array para el investigador
+7. Si un item falla: registrar y seguir, no abortar todo</code></pre>
+      </div>
+
+      <p>El lote de cinco con pausas evita la llamada única que agota el tiempo y el loop que satura la API. Los sub-workflows no suman una ejecución aparte al límite mensual, pero sí consumen tiempo. Para enriquecer leads, usa fuentes lícitas y guarda la fecha de consulta.</p>
+    </section>
+
+    <section class="section" id="evaluacion">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Medir el equipo: calidad, costo y latencia</h2>
+      <p>La pregunta útil no es “¿funciona?”, sino “¿cuántas piezas pasan sin cambios, a qué costo y en cuánto tiempo?”. Necesitas diez briefs y una rúbrica: tono, precisión, originalidad, llamado a la acción y formato (1–5). Un evaluador LLM puntúa y una persona revisa el 20%; sin esa calibración, el evaluador aprende a aprobar todo.</p>
+
+      <div class="kpis">
+        <div class="kpi"><b>≥ 75%</b><span>piezas aprobadas sin edición mayor, objetivo para empezar.</span></div>
+        <div class="kpi"><b>6</b><span>iteraciones máximas por pieza: después, gasta sin mejorar.</span></div>
+        <div class="kpi"><b>1</b><span>métrica que importa al dueño: costo por pieza aprobada.</span></div>
+      </div>
+
+      <p>n8n tiene evaluaciones <em>light</em> con datasets en todos los planes Cloud y la Community registrada; las métricas están en Pro/Enterprise. Para empezar, una planilla con diez piezas, puntaje humano y costo alcanza.</p>
+      <p>Calcula el costo por pieza con tokens de entrada y salida, más herramientas. Los precios de referencia a dic-2026 están en la <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">página oficial de n8n</a> y en la de cada proveedor. Un modelo económico para investigar y uno mejor para editar rinde más que el caro en todo el pipeline; el descuento por lote del 50% ayuda cuando no necesitas respuesta inmediata. Mide el percentil 95: si el 5% tarda el triple, bloquea la publicación del lunes.</p>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>La mesa de contenido de Vereda</h2>
+      <p>Vamos a reemplazar la tarde de los domingos de Sofía. Agregas un tema, ejecutas y recibes un borrador editado; si Camila aprueba, queda registrado; si rechaza, vuelve con observaciones. El flujo principal no escribe: coordina.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Prepara la hoja de contenido</strong>
+          <p>Hoja <code class="inline">Contenido</code> con <code class="inline">id</code>, <code class="inline">tema</code>, <code class="inline">publico</code>, <code class="inline">estado</code>, <code class="inline">borrador</code>, <code class="inline">version_final</code>, <code class="inline">aprobado_por</code> y <code class="inline">costo_usd</code>. Importa <a href="../datos/contenido.csv">contenido.csv</a>.</p>
+        </li>
+        <li>
+          <strong>Construye el investigador</strong>
+          <p>Subflujo con <strong>Execute Sub-workflow Trigger</strong> y entradas <code class="inline">tema</code>, <code class="inline">publico</code> y <code class="inline">fuentes_max</code>. HTTP Request al feed, HTML Extract y un nodo de IA con salida JSON: ángulo, datos, fuentes y riesgos.</p>
+        </li>
+        <li>
+          <strong>Construye el redactor</strong>
+          <p>Entrada: el brief y <code class="inline">formato</code> (email, post o ficha). El prompt de sistema fija el tono de Vereda: cercano, concreto, sin promesas exageradas. Salida: <code class="inline">titulo</code>, <code class="inline">cuerpo</code> y <code class="inline">cta</code>. Si faltan fuentes, falla.</p>
+        </li>
+        <li>
+          <strong>Construye el editor</strong>
+          <p>Recibe el borrador y devuelve <code class="inline">aprobado</code>, <code class="inline">problemas</code> y <code class="inline">version_final</code>. Verifica cada dato y elimina afirmaciones absolutas. Si no aprueba, devuelve observaciones; no se llama en bucle.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Prompt del editor</span><button type="button" class="copy" data-copy="#m8-editor">Copiar</button></div>
+            <pre><code id="m8-editor">Eres el editor de contenido de Vereda Café.
+Recibes un borrador y el brief con las fuentes.
+Devuelve SOLO JSON válido:
+{ "aprobado": true, "problemas": [], "version_final": "..." }
+
+Criterios:
+1. Cada dato numérico tiene fuente en el brief.
+2. El tono es cercano y concreto; nada de "revolucionario".
+3. No hay promesas de resultados ni afirmaciones médicas.
+4. El CTA es una sola acción clara.
+5. El largo está entre 500 y 800 palabras.
+
+Si falta una fuente, aprobado = false y explica cuál falta.</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Arma el flujo principal</strong>
+          <p>Schedule semanal → Sheets (pendientes) → Loop Over Items (batch 1) → los tres subflujos → <strong>Send and Wait</strong> a Camila por Gmail o Slack, con resumen y botones de aprobar o pedir cambios.</p>
+        </li>
+        <li>
+          <strong>Decide según la respuesta</strong>
+          <p>Si aprueba: estado <code class="inline">aprobado</code>, versión final, <code class="inline">aprobado_por</code> y borrador en Gmail. Si pide cambios: observaciones y estado <code class="inline">ajustes</code>. Nada se publica solo.</p>
+        </li>
+        <li>
+          <strong>Prueba y mide</strong>
+          <p>Prueba un tema técnico, uno de temporada y uno comercial. Anota tiempo, costo, cambios y si aprobó a la primera. Ajusta un prompt por vez.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Atajo</p>
+        <p>El workflow está en <a href="../workflows/m08-equipo-contenido.json">m08-equipo-contenido.json</a>. Impórtalo, conectá OpenAI y Gmail y ejecutalo: no necesita planilla. Es una versión <strong>lineal</strong> (tres agentes en serie) para que se pueda importar sin subflujos previos; la Sticky Note explica cómo partirlo en sub-workflows y exponerlo por MCP.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: cuatro piezas por semana sin domingos perdidos</h2>
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Antes, Sofía investigaba el lunes, escribía el miércoles y corregía el viernes. Camila revisaba cuando podía, a veces después de publicar. La mesa movió la revisión al momento de aprobar y dejó registro de quién autorizó cada pieza. El primer mes produjeron cuatro piezas semanales con hora y media de trabajo humano.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>4</b><span>piezas por semana con el mismo equipo.</span></div>
+        <div class="kpi"><b>90 min</b><span>de trabajo humano semanal, revisión incluida.</span></div>
+        <div class="kpi"><b>1</b><span>punto de aprobación antes de publicar.</span></div>
+        <div class="kpi"><b>100%</b><span>de las piezas con fuente y responsable.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Agencia</h3>
+          <p>Research por cliente y redacción con la voz de cada marca. La aprobación queda en el portal del cliente.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Investigar tendencias, redactar fichas y validar medidas. La tool de stock se consulta por MCP.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Investigador de normativa, redactor y revisor que exige cita legal. El supervisor deriva y nunca firma por el contador.</p>
+        </article>        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Descripciones a partir de fotos y datos, con verificación de metros y expensas. El dueño de la propiedad aprueba.</p>
+        </article>      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">Un equipo de 2–3 agentes y un subflujo reutilizable</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> workflows + planilla + informe de 3 pruebas</span>
+        <span><b>Tiempo:</b> 90–120 min</span>
+        <span><b>Se entrega:</b> antes de la clase 9</span>
+      </div>
+      <p>Elige un proceso con dos pasos especializados y córtalo en piezas con contrato. Si un solo agente lo resuelve, justifícalo.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Escribe el contrato</strong> del subflujo principal: qué entra, qué sale, quién aprueba y qué pasa si falla.</li>
+        <li><strong>Construye un subflujo reutilizable</strong> que uses al menos dos veces en el flujo principal.</li>
+        <li><strong>Agrega 2–3 agentes o pasos de IA</strong> con herramientas distintas y un máximo de iteraciones.</li>
+        <li><strong>Incluye una aprobación humana</strong> antes de enviar, publicar, cobrar o modificar datos.</li>
+        <li><strong>Prueba con tres casos</strong> (fácil, ambiguo y con datos faltantes) y registra resultado, tiempo y costo.</li>
+        <li><strong>Documenta</strong> contrato, credenciales y criterio de calidad en una Sticky Note o pestaña.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m8-t1"><span>Contrato escrito del subflujo: entradas, salidas, errores.</span></label></li>
+        <li><label><input type="checkbox" data-task="m8-t2"><span>Subflujo reutilizado al menos dos veces.</span></label></li>
+        <li><label><input type="checkbox" data-task="m8-t3"><span>2–3 agentes o pasos de IA con tools bien descriptas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m8-t4"><span>Aprobación humana antes de la acción irreversible.</span></label></li>
+        <li><label><input type="checkbox" data-task="m8-t5"><span>Tres casos probados con resultado, tiempo y costo.</span></label></li>
+        <li><label><input type="checkbox" data-task="m8-t6"><span>Límites de iteraciones y documentación visibles.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Proceso de ejemplo.</strong> “Aprobar un presupuesto mayorista”: verificar stock, calcular precio, redactar la propuesta y pedir aprobación. Dos especialistas y una decisión humana.</p>
+          <p><strong>2. Subflujo.</strong> “Calcular propuesta” recibe <code class="inline">cliente</code>, <code class="inline">items</code> y <code class="inline">descuento_max</code>; devuelve <code class="inline">subtotal</code>, <code class="inline">descuento_aplicado</code>, <code class="inline">total</code> y <code class="inline">advertencias</code>. Se usa en presupuestos y en reposición de stock.</p>
+          <p><strong>3. Agentes.</strong> El verificador usa una tool de lectura; el redactor, una de plantillas. El supervisor llama a uno y luego al otro. Límite: 5 iteraciones, 20.000 tokens, 90 segundos.</p>
+          <p><strong>4. Aprobación.</strong> Send and Wait por Gmail con monto, cliente y resumen. Si no hay respuesta en 24 horas, queda <code class="inline">pendiente</code> y avisa por Telegram.</p>
+          <p><strong>5. Pruebas.</strong> Pedido estándar, descuento fuera de política y falta de dirección. Los tres deben terminar en un estado visible, no en un error silencioso.</p>
+          <p><strong>6. Criterio.</strong> Corre tres veces sin intervención, deja log y nada irreversible ocurre sin aprobación registrada.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">No empieces por el supervisor</p>
+        <p>La tentación es dibujar cinco agentes. Empieza por un pipeline secuencial y agrega supervisor solo si el orden cambia según el caso.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes al orquestar</h2>
+      <details class="acc" open>
+        <summary>Usar multiagente porque suena más avanzado</summary>
+        <div class="acc__body"><p>Más agentes significa más llamadas, latencia y errores. Si un agente con cuatro herramientas resuelve el caso, esa es la respuesta correcta.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Pasarle a cada agente todo el contexto</summary>
+        <div class="acc__body"><p>Copiar el brief, la conversación y los documentos en cada salto multiplica el costo y confunde. Cada especialista recibe solo lo suyo, con contrato explícito.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Duplicar herramientas con nombres parecidos</summary>
+        <div class="acc__body"><p>“Buscar pedido”, “consultar pedido” y “ver estado” pueden ser lo mismo; el agente elige mal. Una capacidad, una tool, una descripción clara.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No poner límite de iteraciones ni presupuesto</summary>
+        <div class="acc__body"><p>Un agente sin tope puede gastar diez veces lo previsto. Define máximo de iteraciones, tokens, tiempo y salida.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No medir la calidad del resultado</summary>
+        <div class="acc__body"><p>“Se ve bien” no es una métrica. Sin diez casos, una rúbrica y una muestra humana, no sabes si mejoró o solo se volvió más caro.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas sobre orquestación, MCP y equipos de agentes. Puedes reintentar sin límite.</p>
+
+      <div class="quiz" data-quiz="m8">
+        <article class="quiz-q" data-correct="c" data-explain="El subflujo encapsula una capacidad con entradas y salidas definidas. Se prueba solo, se reutiliza y se cambia sin tocar el flujo principal.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Cuál es la ventaja principal de un sub-workflow?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Hace que el flujo principal tenga más nodos.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Reemplaza la necesidad de aprobación humana.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Encapsula una capacidad con contrato y permite reutilizarla sin duplicar lógica.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Evita tener que probar el flujo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="El MCP Server Trigger expone workflows de n8n como herramientas que cualquier cliente MCP compatible puede descubrir y usar, con autenticación y alcance definidos.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué hace el MCP Server Trigger en n8n?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Descarga modelos de IA automáticamente.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Expone workflows como herramientas para clientes MCP.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Reemplaza a Google Sheets como base de datos.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Solo sirve para conectar Telegram.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="La separación se justifica cuando hay dominios, permisos o evaluaciones distintas. Si el problema es uno solo, un agente con pocas tools suele ser más barato y fácil de depurar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Cuándo conviene un supervisor con especialistas?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Siempre que haya más de dos pasos.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Cuando quieres impresionar con el diagrama.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Cuando el presupuesto es bajo y necesitas velocidad.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Cuando los especialistas tienen herramientas, permisos o criterios distintos.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="El Execute Sub-workflow Trigger declara las entradas y el nodo Execute Workflow las mapea explícitamente. Pasar todo el objeto sin contrato genera errores difíciles de rastrear.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Cómo se pasan datos a un sub-workflow de forma confiable?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Definiendo entradas en el trigger y mapeándolas explícitamente.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Copiando todos los campos del flujo anterior sin revisar.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Escribiéndolos en una Sticky Note.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Usando siempre el mismo nombre de workflow.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="c" data-explain="El costo relevante es por resultado aprobado, no por token aislado. Limitar iteraciones, recortar contexto y medir con una rúbrica evita que el equipo se vuelva caro sin mejorar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Cuál es la forma más útil de controlar el costo?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Usar siempre el modelo más caro.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Bajar la temperatura a cero y no medir nada más.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Limitar iteraciones y contexto, y medir costo por pieza aprobada.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Duplicar agentes para que cada uno haga menos.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m08-equipo-contenido.json">m08-equipo-contenido.json</a></p>
+          <p>Flujo principal, subflujos y notas para importar en n8n 3.x.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/contenido.csv">contenido.csv</a> · <a href="../datos/resenas.csv">resenas.csv</a></p>
+          <p>Temas y reseñas para alimentar la mesa de contenido.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/build/flow-logic/break-workflows-into-smaller-parts" target="_blank" rel="noopener">Sub-workflows</a> · <a href="https://docs.n8n.io/build/integrate-ai/mcp-servers" target="_blank" rel="noopener">MCP en n8n</a></p>
+          <p>Entradas, salidas y servidores MCP con autenticación.</p>
+        </article>
+        <article class="card">
+          <h3>Estándar y evaluación</h3>
+          <p><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a> · <a href="https://docs.n8n.io/build/integrate-ai/test-and-improve-ai-workflows/run-quick-evaluations" target="_blank" rel="noopener">evaluaciones</a></p>
+          <p>Especificación MCP y datasets para medir calidad.</p>
+        </article>
+        <article class="card">
+          <h3>Precios</h3>
+          <p><a href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n.io/pricing</a></p>
+          <p>Precios de referencia a dic-2026 y límites de ejecución.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 08</h2>
+      <p>Ya puedes partir un flujo, exponerlo por MCP y coordinar especialistas con límites. La semana que viene pasamos a cuidar: auditar lo hecho, medir su costo y preparar un plan para cuando algo falle.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

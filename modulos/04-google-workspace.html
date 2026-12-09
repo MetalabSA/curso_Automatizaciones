@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 4 · Tu negocio conectado — Curso Automatiza</title>
+<meta name="description" content="Google Sheets como base, Gmail, Drive, Docs y Calendar conectados. Arma un CRM mínimo que genera propuestas en PDF y recordatorios automáticos.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="4" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 04 · Semana 4</p>
+      <h1>Tu negocio conectado</h1>
+      <p class="lead">Google Workspace ya es el sistema operativo de tu PyME. Vas a convertir Sheets, Gmail, Drive, Docs y Calendar en un CRM que arma propuestas en PDF y no se olvida de hacer seguimiento.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel inicial</li>
+        <li class="chip">🛠 Google Workspace + n8n</li>
+        <li class="chip chip--salvia">Tarea: CRM mínimo + propuesta PDF</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li><strong>Sheets</strong> alcanza si hay una tabla por pestaña, encabezados claros y un ID por registro.</li>
+          <li><strong>Append</strong> agrega, <strong>update</strong> modifica una fila y <strong>upsert</strong> hace las dos. Sin ID, el update pisa al cliente equivocado.</li>
+          <li><strong>Docs</strong> no se arma desde cero: se copia una plantilla, se reemplazan los marcadores y se exporta a PDF.</li>
+          <li>Los permisos se olvidan mal: OAuth con scopes mínimos y una app publicada, no en modo prueba.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Diseñar una planilla que se comporte como una base de datos chica.</li>
+        <li>Elegir entre append, update y upsert sin pisar registros.</li>
+        <li>Conectar Gmail, Drive, Docs y Calendar y generar una propuesta en PDF con adjunto.</li>
+        <li>Programar un recordatorio que sobreviva al reinicio del servidor.</li>
+        <li>Decidir cuándo Sheets deja de alcanzar y conviene una base real.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Diagnóstico</b><span>Dónde vive hoy la información de tus clientes.</span></div></li>
+        <li><span class="t">20′</span><div><b>Sheets como base</b><span>Tablas, IDs y las tres operaciones de escritura.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo en vivo</b><span>Lead, cliente, propuesta, PDF, correo y recordatorio.</span></div></li>
+        <li><span class="t">15′</span><div><b>Taller</b><span>Tu plantilla y tu CRM de tres estados.</span></div></li>
+        <li><span class="t">10′</span><div><b>Permisos y límites</b><span>OAuth, cuotas y cuándo cambiar de base.</span></div></li>
+        <li><span class="t">5′</span><div><b>Cierre y tarea</b><span>Qué se entrega y qué viene en la semana 5.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="sheets">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>Una planilla no es una base de datos (pero se le parece)</h2>
+      <p class="dropcap">Una tabla por pestaña. Fila 1 con encabezados, una fila por registro y una columna por campo. Sin celdas combinadas, filas vacías ni colores con significado oculto. Fechas ISO, números sin moneda, emails en minúsculas.</p>
+      <p>La clave es el <strong>ID</strong>: <code class="inline">CLI-0001</code>, <code class="inline">PROP-2026-014</code>. No uses el nombre ni el email como identificador único. El email cambia, el nombre se repite y el teléfono se escribe distinto cada vez.</p>
+      <p>Sheets aguanta mucho, pero no todo: techo de celdas, cuotas y ninguna transacción. Si dos flujos escriben la misma fila, gana el último.</p>
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>El CRM de Camila era una pestaña con clientes, pedidos y notas mezclados, y celdas combinadas “para que se vea lindo”. Separarlo en <code class="inline">Clientes</code>, <code class="inline">Propuestas</code> y <code class="inline">Seguimiento</code> fue la primera hora: sin eso, ningún flujo podía escribir.</p>
+      </div>
+    </section>
+
+    <section class="section" id="escritura">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>Append, update y upsert: no pises filas</h2>
+      <p><strong>Append</strong> agrega una fila al final. <strong>Update</strong> modifica la fila que coincide con una columna clave. <strong>Append or Update</strong> (upsert) busca y, si no encuentra, crea. En un CRM, casi todas las escrituras son upsert por ID.</p>
+      <div class="wf" aria-label="Decisión entre crear o actualizar un cliente">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Lead nuevo<small>formulario</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">¿Existe el email?<small>Get Row(s)</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Sí: update<small>mismo ID</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Ficha única<small>sin duplicados</small></div>
+        </div>
+        <div class="wf__row">
+          <div class="wf__box">No: append<small>ID nuevo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Ficha única<small>sin duplicados</small></div>
+        </div>
+        <p class="wf__caption">La decisión se toma leyendo primero. Escribir a ciegas es cómo se duplican los clientes.</p>
+      </div>
+      <p>Antes de escribir, lee: <em>Get Row(s)</em> con filtro por email. Si aparecen dos coincidencias, detente y revisa. No elijas la primera: eso convierte un dato duplicado en un error silencioso.</p>
+      <div class="callout callout--warn">
+        <p class="callout__title">Update sin columna de coincidencia</p>
+        <p>Si no defines contra qué columna comparar, el nodo puede actualizar la fila equivocada o fallar. Define siempre una clave única y estable: el ID, no el nombre.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gmail">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Gmail: etiquetas, borradores e hilos</h2>
+      <p>Las <strong>etiquetas</strong> clasifican sin mover el correo. Un flujo puede agregar o quitar etiquetas y el cliente no nota nada; ganas una bandeja ordenada. Las <strong>etiquetas</strong> no son carpetas: un correo puede tener varias.</p>
+      <p><strong>Create Draft</strong> deja el mensaje listo pero no lo envía. <strong>Send</strong> envía. <strong>Reply</strong> responde dentro del hilo, si conservas el <code class="inline">threadId</code>. En la primera semana de cualquier automatización, usa borrador: una persona revisa y envía.</p>
+      <p>El trigger de Gmail consulta cada minuto; no hay webhook nativo en n8n para Gmail. Agrega latencia y consume cuota, pero no necesitas Pub/Sub ni un dominio propio.</p>
+      <div class="callout callout--tip">
+        <p class="callout__title">El patrón que no falla</p>
+        <p>Etiqueta primero, borrador después, envío manual. Cuando el flujo tenga 100 casos medidos y cero errores caros, recién ahí evalúa enviar solo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="drive">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Drive y Docs: plantilla, copia y PDF</h2>
+      <p>El documento no se arma desde cero: se copia una <strong>plantilla</strong>. El Doc tiene marcadores como <code class="inline">{{cliente}}</code> o <code class="inline">{{monto}}</code>, y el flujo los reemplaza con los datos del CRM. La plantilla original nunca se toca.</p>
+      <p>En n8n, Google Docs → <em>Update</em> → <em>Find and Replace Text</em> reemplaza un marcador por valor. Una acción por marcador, todas en el mismo nodo. Después, Google Drive → <em>Download</em> con conversión a PDF, y <em>Upload</em> a la carpeta del año. El PDF es el entregable; el Doc queda como registro editable.</p>
+      <p>Nombra los archivos con una convención: <code class="inline">PROP-2026-014 · Cliente.pdf</code>. Sin espacios raros ni acentos si compartes por link. La carpeta importa: <code class="inline">Propuestas/2026/</code> se entiende sin explicación. Para encontrar la plantilla o un PDF, usa Drive <em>Search</em> con nombre y carpeta; no listes todo el Drive en cada corrida.</p>
+      <div class="callout callout--danger">
+        <p class="callout__title">Nunca edites la plantilla original</p>
+        <p>Copia, llena la copia y deja la plantilla intacta. Un flujo que reemplaza texto sobre la plantilla original convierte el próximo presupuesto en un documento con datos del cliente anterior.</p>
+      </div>
+    </section>
+
+    <section class="section" id="calendar">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Calendar y Wait: recordar sin depender de la memoria</h2>
+      <p><strong>Calendar</strong> es la agenda visible: un evento con fecha, invitado y recordatorio. <strong>Wait</strong> es una pausa dentro del flujo. Para un seguimiento a tres días, Wait funciona; para plazos largos, conviene un Schedule diario que lea la pestaña <code class="inline">Seguimiento</code> y mande lo vencido.</p>
+      <p>La diferencia no es teórica: una ejecución en Wait queda abierta durante días y es difícil de auditar. Un Schedule a las 9:00 que lee “recordatorios pendientes con fecha de hoy” es más aburrido y más fácil de mantener.</p>
+      <p>Guarda las fechas en ISO con offset y crea el evento en la zona de la cuenta. Un recordatorio útil dice quién, qué propuesta, cuánto y cuál es el próximo paso. “Seguimiento” a secas no le sirve a nadie.</p>
+      <div class="callout callout--info">
+        <p class="callout__title">Regla práctica</p>
+        <p>Wait para horas. Schedule para días. Calendar para que la persona vea el compromiso en su agenda.</p>
+      </div>
+    </section>
+
+    <section class="section" id="permisos">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>OAuth, permisos y cuándo cambiar de base</h2>
+      <p><strong>OAuth</strong> es el permiso: no compartes tu contraseña, autorizas una app con <em>scopes</em>. Sheets, Gmail, Drive y Calendar tienen los suyos. Pide lo mínimo y usa una cuenta dedicada.</p>
+      <p>Si la app de Google queda en modo <em>Prueba</em>, el token de actualización vence a los 7 días y el flujo se rompe sin avisar. Publica la app o usa una cuenta interna de Workspace.</p>
+      <p><strong>Webhook</strong> es instantáneo y necesita URL pública. <strong>Polling</strong> consulta cada minuto y no expone nada. Workspace casi siempre va por polling; los webhooks aparecen con Tiendanube, WhatsApp o tu web.</p>
+      <p>¿Cuándo Sheets deja de alcanzar? Con miles de filas, varios escritores, relaciones, permisos por registro o auditoría. Ahí conviene Supabase o Airtable. Para un CRM de tres estados y dos personas, Sheets sobra.</p>
+      <div class="callout callout--warn">
+        <p class="callout__title">Datos sensibles, fuera de la planilla compartida</p>
+        <p>Salud, tarjetas, documentos de identidad y datos de menores no van en un Sheet compartido por link. Si el flujo los necesita, trátalos en un sistema con permisos por registro.</p>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>De lead a propuesta enviada</h2>
+      <p>Entra una solicitud interna: el flujo busca o crea el cliente, copia la plantilla, genera el PDF, lo envía, actualiza el estado y agenda el seguimiento. Camila solo carga la solicitud.</p>
+      <p><strong>Resultado esperado:</strong> un cliente en la pestaña <code class="inline">Clientes</code>, una propuesta en PDF en Drive y un correo con el adjunto.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Arma las tres pestañas</strong>
+          <p>En <code class="inline">Vereda · CRM</code>, crea estas tablas. Una pestaña por tabla y encabezados en la fila 1.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Encabezados del CRM</span><button type="button" class="copy" data-copy="#m4-headers">Copiar</button></div>
+            <pre><code id="m4-headers">Clientes:    id_cliente | nombre | empresa | email | telefono | estado | fecha_alta | ultima_accion
+Propuestas:  numero | id_cliente | fecha | monto | estado | link_pdf | enviada_at
+Seguimiento: id_cliente | numero | fecha_recordatorio | estado | notas</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Crea la plantilla en Docs</strong>
+          <p>Un documento con los marcadores exactos, sin formato raro. El flujo reemplaza texto, no interpreta estilos.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Plantilla de propuesta</span><button type="button" class="copy" data-copy="#m4-plantilla">Copiar</button></div>
+            <pre><code id="m4-plantilla">Hola {{cliente}}:
+
+Gracias por tu interés en Vereda Café.
+Propuesta {{numero}} para {{empresa}}.
+
+Alcance: {{alcance}}
+Monto: {{monto}}
+Validez: {{validez}}
+
+Quedo atenta a tus comentarios.
+Camila · Vereda Café</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Conecta la entrada</strong>
+          <p>Form Trigger con nombre, empresa, email, teléfono, alcance y monto. En producción será el final del capturador del módulo 2 o un webhook; el resto no cambia.</p>
+        </li>
+        <li>
+          <strong>Busca o crea el cliente</strong>
+          <p>Google Sheets <em>Get Row(s)</em> con filtro por email. Si existe, <em>Update Row</em> con el <code class="inline">id_cliente</code>; si no, <em>Append</em> con un ID nuevo. Une las ramas para que el resto reciba siempre los mismos campos. Antes de copiar, arma <code class="inline">numero</code> con <code class="inline">{{ 'PROP-' + $now.toFormat('yyyyMMdd-HHmm') }}</code> y <code class="inline">validez</code> con “15 días”.</p>
+          <div class="code">
+            <div class="code__bar"><span>ID nuevo</span><button type="button" class="copy" data-copy="#m4-id">Copiar</button></div>
+            <pre><code id="m4-id">{{ 'CLI-' + $now.toFormat('yyyyMMddHHmmss') }}</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Copia la plantilla y reemplaza</strong>
+          <p>Drive <em>Copy</em> de la plantilla a <code class="inline">Propuestas/2026</code>, con el nombre <code class="inline">{{numero}} · {{empresa}}</code>. Después Docs <em>Update</em> con una acción de <em>Find and Replace Text</em> por cada marcador: <code class="inline">{{cliente}}</code>, <code class="inline">{{empresa}}</code>, <code class="inline">{{numero}}</code>, <code class="inline">{{alcance}}</code>, <code class="inline">{{monto}}</code> y <code class="inline">{{validez}}</code>.</p>
+        </li>
+        <li>
+          <strong>Genera el PDF y guárdalo</strong>
+          <p>Drive <em>Download</em> del Doc copiado, con <em>Google File Conversion</em> a PDF. De ese nodo salen dos conexiones: una a <em>Upload</em>, que guarda el archivo y devuelve el link; otra a Gmail <em>Send</em>, que adjunta el binario. El upload no conserva el binario: el correo sale de la descarga.</p>
+        </li>
+        <li>
+          <strong>Actualiza y agenda</strong>
+          <p>Gmail <em>Send</em> al cliente con el PDF adjunto y copia a Camila. Desde <em>Upload</em>, y con el id del cliente que buscaste, actualiza <code class="inline">Clientes.estado</code>, agrega la fila en <code class="inline">Propuestas</code> con el link y crea el evento a tres días.</p>
+        </li>
+        <li>
+          <strong>Agenda el seguimiento</strong>
+          <p>Wait de tres días y Gmail de seguimiento al cliente, o un Schedule diario que lea <code class="inline">Seguimiento</code>. Prueba con un cliente existente, uno con email repetido y uno que no esté en <code class="inline">Clientes</code> (debe detenerse: el flujo no inventa propuestas para desconocidos). Documenta y exporta.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Atajo</p>
+        <p>El flujo está en <a href="../workflows/m04-crm-propuesta.json">m04-crm-propuesta.json</a>. Impórtalo, conecta tu credencial de Google y reemplaza los IDs de la planilla, la plantilla y la carpeta.</p>
+      </div>
+
+      <div class="callout callout--info">
+        <p class="callout__title">El workflow descargable es el esqueleto</p>
+        <p>Hace el camino mínimo: busca al cliente en <code class="inline">Clientes</code>, copia la plantilla, completa el PDF, lo envía y marca el estado. No crea las filas de <code class="inline">Propuestas</code> ni el evento de <code class="inline">Seguimiento</code>: esos dos pasos los agregas en la demo o en la tarea. Si el email no existe en <code class="inline">Clientes</code>, el flujo se detiene: es intencional para que no crees propuestas a desconocidos.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: la propuesta que salía a mano</h2>
+      <p>Tomás armaba cada propuesta copiando un documento viejo, cambiando nombre y monto, y exportando a PDF. Cuarenta y cinco minutos por propuesta, doce por semana, con errores de precio y nombre.</p>
+      <p>Con el flujo, la propuesta sale en cuatro minutos, el PDF queda en Drive con un nombre consistente y el seguimiento aparece en Calendar. Camila revisa el monto antes de cargar la solicitud; nadie revisa la ortografía del nombre del cliente.</p>
+      <div class="kpis">
+        <div class="kpi"><b>45 → 4</b><span>minutos por propuesta, con menos errores.</span></div>
+        <div class="kpi"><b>12</b><span>propuestas por semana con el mismo formato.</span></div>
+        <div class="kpi"><b>100%</b><span>de los envíos con seguimiento agendado.</span></div>
+      </div>
+      <p>Lo importante no es la velocidad: el proceso dejó de depender de la memoria de alguien.</p>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Agencia</h3>
+          <p>Brief → propuesta con alcance y precio → PDF → seguimiento a 5 días. El alcance sale de una plantilla, no de cero.</p>
+        </article>
+        <article class="card">
+          <h3>Consultora</h3>
+          <p>Diagnóstico → propuesta por fases → contrato en Drive → recordatorio de reunión. Un ID por oportunidad.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Consulta → ficha del inmueble en PDF → visita en Calendar → seguimiento. La propiedad es la tabla principal.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Onboarding → carpeta por cliente → checklist de documentos → recordatorio mensual. Sin datos fiscales sensibles en el correo.</p>
+        </article>
+        <article class="card">
+          <h3>Clínica</h3>
+          <p>Presupuesto de tratamiento → PDF → turno → recordatorio. Los datos clínicos no van en la planilla del flujo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">CRM de tres estados + propuesta PDF</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> planilla + plantilla + PDF + correo + recordatorio</span>
+        <span><b>Tiempo:</b> 90–120 min</span>
+        <span><b>Se entrega:</b> antes de la clase 5</span>
+      </div>
+      <p>El CRM tiene que responder una pregunta: ¿en qué estado está cada oportunidad? Tres estados alcanzan: <code class="inline">nuevo</code>, <code class="inline">propuesta_enviada</code> y <code class="inline">ganado</code> o <code class="inline">perdido</code>.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Crea las pestañas</strong> <code class="inline">Clientes</code>, <code class="inline">Propuestas</code> y <code class="inline">Seguimiento</code> con los encabezados de la demo.</li>
+        <li><strong>Diseña la plantilla</strong> en Docs con seis marcadores y un texto que puedas enviar sin editar.</li>
+        <li><strong>Construye el flujo</strong>: trigger, búsqueda por email, alta o actualización, copia, reemplazo y PDF.</li>
+        <li><strong>Envía la propuesta</strong> por Gmail con el PDF adjunto y copia a ti mismo.</li>
+        <li><strong>Actualiza el estado</strong> a <code class="inline">propuesta_enviada</code> y agenda el recordatorio a tres días.</li>
+        <li><strong>Prueba tres casos</strong> (nuevo, existente, email repetido) y documenta con Sticky Note y JSON exportado.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m4-t1"><span>Tres pestañas con encabezados exactos y sin celdas combinadas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m4-t2"><span>Plantilla con los seis marcadores y texto revisado.</span></label></li>
+        <li><label><input type="checkbox" data-task="m4-t3"><span>Búsqueda por email y alta con ID funcionando.</span></label></li>
+        <li><label><input type="checkbox" data-task="m4-t4"><span>PDF en Drive con nombre consistente y link en la fila.</span></label></li>
+        <li><label><input type="checkbox" data-task="m4-t5"><span>Correo enviado con adjunto y estado actualizado.</span></label></li>
+        <li><label><input type="checkbox" data-task="m4-t6"><span>Recordatorio agendado y tres pruebas documentadas.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Planilla.</strong> Carga tres clientes, uno con el mismo email en mayúsculas y con espacios. El flujo debe normalizar antes de buscar.</p>
+          <p><strong>2. Plantilla.</strong> Usa los marcadores tal cual, sin partirlos en dos líneas ni cambiar mayúsculas. Si el Doc dice <code class="inline">{{ cliente }}</code> (con espacio) y el flujo busca <code class="inline">{{cliente}}</code>, no reemplaza nada.</p>
+          <p><strong>3. Búsqueda.</strong> Normaliza el email con <code class="inline">toLowerCase().trim()</code> antes del <em>Get Row(s)</em>. Si hay dos filas, no sigas: registra el caso y avisa.</p>
+          <p><strong>4. PDF.</strong> Verifica que la conversión esté en PDF y que el nombre no tenga barras. Si el upload falla, revisa la carpeta y el scope de Drive.</p>
+          <p><strong>5. Seguimiento.</strong> Si usas Wait, prueba con un minuto antes de poner tres días. Si usas Schedule, filtra por <code class="inline">fecha_recordatorio &lt;= hoy</code> y <code class="inline">estado = pendiente</code>.</p>
+          <p><strong>6. Aprobación.</strong> Los tres casos generan un PDF distinto, el estado queda correcto y no hay clientes duplicados. Con eso, está.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">Prueba con tu propio correo</p>
+        <p>No envíes pruebas a clientes reales. Usa tu cuenta, un cliente inventado y un monto simbólico hasta que el flujo esté estable.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes en Google Workspace</h2>
+      <details class="acc" open>
+        <summary>Usar Sheets como base transaccional de alto volumen</summary>
+        <div class="acc__body"><p>Con miles de escrituras por hora, las filas se pisan y las cuotas frenan todo. Sheets es para cientos de operaciones diarias, no para reservas.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No usar IDs</summary>
+        <div class="acc__body"><p>Actualizar por nombre o email duplica clientes y pisa fichas. Un ID estable por registro resuelve el 90% de los errores de escritura.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Pisar filas con Update</summary>
+        <div class="acc__body"><p>Un update sin columna de coincidencia puede cambiar la fila equivocada. Lee primero, verifica que haya una sola coincidencia y recién ahí escribe.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Permisos excesivos</summary>
+        <div class="acc__body"><p>No necesitas acceso total a Drive para copiar una plantilla. Pide scopes mínimos y revisa quién ve la planilla.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Plantillas con marcadores mal nombrados</summary>
+        <div class="acc__body"><p>Un espacio de más o una mayúscula distinta y el reemplazo no ocurre. El PDF sale con <code class="inline">{{cliente}}</code> escrito y nadie lo nota hasta que el cliente lo recibe.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar las veces que quieras; el objetivo es entender, no acertar de casualidad.</p>
+
+      <div class="quiz" data-quiz="m4">
+        <article class="quiz-q" data-correct="c" data-explain="Update modifica la fila que coincide con la clave; Append duplicaría al cliente.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> El cliente ya existe y cambió de teléfono. ¿Qué operación usas?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Append Row, para no perder el historial.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Borrar la pestaña y volver a cargar todo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Update Row, con coincidencia por ID.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Crear una pestaña nueva con el teléfono.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="El ID es estable y único; el email cambia, el nombre se repite y el teléfono varía.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Por qué conviene un ID por cliente?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Porque ocupa menos lugar en la planilla.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Porque es estable y evita pisar al cliente equivocado.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Porque lo exige Google Sheets.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Porque reemplaza a la columna de email.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="Pide solo los scopes necesarios. Un permiso de más es un riesgo más si la credencial se filtra.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Qué criterio usas para los permisos de Google?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">El mínimo necesario para la tarea.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Acceso total, para no volver a configurar.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Los que pida cualquier tutorial.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Los de la cuenta personal del dueño.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="Varios escritores, relaciones, permisos por registro o auditoría: Sheets ya no alcanza. Conviene Supabase o Airtable.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Cuándo conviene pasar de Sheets a una base real?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Cuando la planilla tiene más de diez filas.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Cuando necesitas compartirla con el equipo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Cuando quieres usar fórmulas.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Cuando hay muchos escritores, relaciones o permisos por registro.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="El webhook es inmediato y necesita URL pública; el polling consulta cada minuto. Para Gmail, n8n usa polling.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Cuál es la diferencia entre webhook y polling?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">El webhook consulta cada minuto; el polling es inmediato.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">El webhook recibe el aviso; el polling pregunta cada tanto.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Son dos nombres para lo mismo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">El polling solo funciona con Gmail.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m04-crm-propuesta.json">m04-crm-propuesta.json</a></p>
+          <p>Cliente, propuesta, PDF, correo y recordatorio.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/pedidos-ejemplo.csv">pedidos-ejemplo.csv</a></p>
+          <p>Pedidos de Vereda con datos de cliente.</p>
+        </article>
+        <article class="card">
+          <h3>Condiciones</h3>
+          <p><a href="../datos/politicas-vereda.md">politicas-vereda.md</a></p>
+          <p>Condiciones mayoristas, facturación y plazos.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/integrations/builtin/credentials/google/" target="_blank" rel="noopener">Credenciales de Google en n8n</a></p>
+          <p>OAuth paso a paso y scopes por servicio.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>Upsert</b></td><td>Buscar y actualizar si existe; crear si no existe.</td></tr>
+            <tr><td><b>Scope</b></td><td>Permiso concreto que autorizas para una aplicación.</td></tr>
+            <tr><td><b>Hilo</b></td><td>Conversación de correos agrupada por un identificador.</td></tr>
+            <tr><td><b>Polling</b></td><td>Consultar cada cierto tiempo si hay novedades.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 04</h2>
+      <p>Ya tienes un CRM que genera propuestas y agenda seguimiento. La semana que viene ese sistema aprende a responder con tus documentos: RAG, embeddings y un asistente que cita la política correcta.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

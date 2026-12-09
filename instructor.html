@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del instructor — Curso Automatiza</title>
+<meta name="description" content="Guía de trabajo para dictar el curso Automatiza: preparación, fórmula de clase, plan de los 10 módulos, evaluación, preguntas incómodas y logística técnica.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="instructor" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <p class="print-only">Guía del instructor · Curso Automatiza · diciembre de 2026</p>
+
+    <section class="module-hero">
+      <p class="eyebrow">Material para Leonardo Esperon · Documento de trabajo</p>
+      <h1>Guía del instructor</h1>
+      <p class="lead">La guía de Leonardo Esperon para dictar las 10 clases sin improvisar: qué preparar, cómo usar los 90 minutos, qué demo mostrar, qué evaluar y qué responder cuando aparece la pregunta incómoda. Está pensada para imprimirse y tenerla al lado de la computadora.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">📄 10 clases · 15 horas</li>
+        <li class="chip">👥 Cohortes de 8 a 15</li>
+        <li class="chip">🖨 Documento imprimible</li>
+        <li class="chip chip--salvia">No hace falta ser experto en IA</li>
+      </ul>
+    </section>
+
+    <section class="section" id="como-usar">
+      <div class="callout callout--info">
+        <p class="callout__title">Qué es y qué no es esta guía</p>
+        <p>Es un guion de trabajo, no un libro de teoría. Necesitas haber hecho las demos, saber qué va a fallar y tener un plan B. El grupo ya leyó el módulo; la clase lo pone en movimiento.</p>
+      </div>
+
+      <div class="callout callout--case">
+        <p class="callout__title">Modalidad: presencial, semanal y acumulativa</p>
+        <p>Cada clase abre un módulo y deja el anterior disponible para practicar. La semana siguiente se habilita el próximo, y así hasta el proyecto final. La tarea se entrega antes de la clase siguiente; el módulo queda abierto para siempre.</p>
+        <p style="margin-bottom:0">El sitio ya trae el <strong>modo cohorte</strong>: se activa en <code class="inline">assets/js/curso.js</code> (<code class="inline">COHORTE.activo = true</code>) y se le pone la fecha de la clase 1. Desbloquea un módulo cada 7 días a la misma hora. Para revisar un módulo antes de la clase, agrega <code class="inline">?preview=1</code> a la URL.</p>
+      </div>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Semana 0 opcional (60–90 min)</p>
+        <p>Si el grupo nunca usó IA para trabajar, arranca con la <a href="quick-wins.html">Semana 0 · Quick wins con ChatGPT</a>. Tres ejercicios chicos, con tiempo medido, que bajan el miedo y muestran por qué un asistente no es una automatización. Se puede dictar como taller previo o dejar como tarea de arranque.</p>
+      </div>
+      <h2>Qué incluye</h2>
+      <p>Preparación, plan de las 10 clases, evaluación, logística técnica, textos para comunicar y dinámicas de grupo.</p>
+    </section>
+
+    <section class="section" id="preparacion">
+      <span class="section__kicker">Checklist previo</span>
+      <h2>Antes de arrancar</h2>
+      <p>La primera clase se gana o se pierde en la preparación. Dos semanas antes, recorre esta lista. No delegues la prueba de la demo: si falla en vivo, cuesta recuperar la confianza.</p>
+
+      <div class="task-box">
+        <div class="task-box__head">
+          <div>
+            <span class="task-box__label">Preparación de la cohorte</span>
+            <h3 style="margin-top:10px">Lista de arranque</h3>
+          </div>
+          <span class="task-progress">0 de 12 pasos marcados</span>
+        </div>
+        <div class="task-box__meta">
+          <span><b>Cuándo:</b> 14 días antes</span>
+          <span><b>Tiempo:</b> 3 a 4 horas</span>
+          <span><b>Dueño:</b> instructor</span>
+        </div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-task="inst-prep-01"><span>Cuenta de n8n operativa: trial de 14 días o self-hosted con Docker. Verifica el login.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-02"><span>Cuenta de Google de prueba con Sheets, Gmail, Drive, Docs y Calendar.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-03"><span>API key de OpenAI o Gemini con límite de gasto. La del instructor no se comparte.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-04"><span>Bot de Telegram creado con BotFather y chat ID anotado para la clase 7.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-05"><span>Workflows descargados y probados en la versión estable del día.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-06"><span>Datos de práctica en una carpeta local y en un Sheet maestro.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-07"><span>Grupo de WhatsApp con nombre, normas y calendario fijado.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-08"><span>Demo ensayada dos veces, con cronómetro y un error provocado.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-09"><span>Video de respaldo (4 a 6 minutos) y capturas de pasos críticos.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-10"><span>Backup: JSON, copia del Sheet, capturas y lista de credenciales.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-11"><span>Proyector, audio y notificaciones apagadas; pestañas ordenadas.</span></label></li>
+          <li><label><input type="checkbox" data-task="inst-prep-12"><span>Plan B de internet: hotspot, video y datos cargados para taller.</span></label></li>
+        </ul>
+      </div>
+
+      <div class="callout callout--warn">
+        <p class="callout__title">Plan B si falla internet</p>
+        <p>Comparte hotspot; si no alcanza, reproduce el video y narra lo que pasa; después pasa al taller con los datos cargados. No improvises con la API caída: una explicación tranquila enseña más que un error.</p>
+      </div>
+    </section>
+
+    <section class="section" id="formula">
+      <span class="section__kicker">El ritmo</span>
+      <h2>La fórmula de cada clase: 90 minutos</h2>
+      <p>La estructura fija libera atención. Estos son los bloques, tu rol y el error a evitar.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Bloque</th><th>Tu rol</th><th>Qué no hacer</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>10′ Repaso</b></td>
+              <td>Preguntar, escuchar y conectar. Revisa la tarea con dos ejemplos, no con diez. Celebra una victoria concreta.</td>
+              <td>Recapitular todo el módulo. Si hablas 8 de los 10 minutos, el grupo no llegó.</td>
+            </tr>
+            <tr>
+              <td><b>25′ Concepto</b></td>
+              <td>Una idea, aterrizada tres veces: Vereda, otro rubro y una acción. Pregunta antes de explicar.</td>
+              <td>Leer las diapositivas o el módulo. Tu valor es la síntesis y el ejemplo.</td>
+            </tr>
+            <tr>
+              <td><b>30′ Demo</b></td>
+              <td>Construir en vivo, pensar en voz alta, mostrar una falla y arreglarla.</td>
+              <td>Improvisar. Una demo no ensayada es una apuesta.</td>
+            </tr>
+            <tr>
+              <td><b>15′ Taller</b></td>
+              <td>Circular, mirar pantallas y hacer una pregunta por persona. Arranca la tarea en clase.</td>
+              <td>Quedarte en tu computadora o resolverle el ejercicio.</td>
+            </tr>
+            <tr>
+              <td><b>10′ Cierre</b></td>
+              <td>Resumir en tres bullets, explicar la tarea y abrir una última ronda de dudas.</td>
+              <td>Terminar con “¿alguna pregunta?” y salir corriendo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--danger">
+        <p class="callout__title">Las tres prohibiciones</p>
+        <p><strong>No leas slides:</strong> si el texto está en pantalla, el grupo lo lee solo; tú explicas el porqué. <strong>No improvises la demo:</strong> si no la ensayaste, no sabes cuánto tarda ni dónde falla. <strong>No avances sin preguntas:</strong> el silencio no es comprensión. Pregunta “¿quién no lo ve?” y espera cinco segundos.</p>
+      </div>
+    </section>
+
+    <section class="section" id="plan-clases">
+      <span class="section__kicker">Plan completo</span>
+      <h2>Plan de las 10 clases</h2>
+      <p>Cada clase asume 90 minutos y sigue la fórmula anterior. Las tareas coinciden con el módulo. La demo va en orden: si cambias el orden, cambia el tiempo.</p>
+
+      <div class="timeline-doc">
+
+        <section>
+          <h3>Clase 1 · Automatizar sin humo</h3>
+          <p><strong>Objetivo.</strong> Elegir una tarea y calcular su retorno antes de tocar n8n. <strong>Concepto clave.</strong> Trigger, regla y acción; el espectro regla → IA → agente y cuándo no automatizar.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>Presentación de 60 segundos y encuesta de expectativas.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Mapa 0-100, mitos y las cinco señales de “no automatizar”.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>De un gasto en papel a una fila en Google Sheets.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Listar cinco tareas, puntuarlas y elegir una.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea, grupo de WhatsApp y próxima clase.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Muestra el Sheet vacío y la libreta de gastos.</li>
+                <li>Manual Trigger y Edit Fields con fecha y monto.</li>
+                <li>Google Sheets, Append Row y auto-map.</li>
+                <li>Ejecuta; rompe una columna y arréglala en vivo.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Google conectado con otra cuenta.</li>
+                <li>Encabezados con mayúsculas o espacios.</li>
+                <li>Querer empezar por un agente.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Auditoría de 5 horas (5 tareas) + flujo de gastos + cálculo de ROI. <strong>Debate.</strong> “¿Qué tarea no automatizarías aunque pudieras?”. <strong>Señal.</strong> Cada alumno nombra su tarea y su payback en una frase.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Deja el Sheet y la pestaña listos antes de compartir pantalla. No borres la fila de prueba en vivo: ver el resultado es la mitad de la clase.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 2 · n8n de cero</h3>
+          <p><strong>Objetivo.</strong> Entender items, JSON y expresiones construyendo el capturador de leads. <strong>Concepto clave.</strong> Cada nodo recibe y devuelve listas de items; trigger, validación, guardado y aviso.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>Un voluntario muestra su flujo de gastos y qué falló.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Canvas, items, JSON, expresiones, IF, Merge y errores.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Formulario, validación, Sheets y Gmail.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Replicar el flujo con un formulario propio.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Las tres variantes de la tarea y dudas.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Form Trigger con cinco campos.</li>
+                <li>IF de email válido y ruta falsa.</li>
+                <li>Append Row y Gmail de bienvenida.</li>
+                <li>Dos envíos: uno válido y uno roto.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Expresión escrita como texto plano.</li>
+                <li>Campos con tilde o espacio.</li>
+                <li>Probar solo el camino feliz.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Capturador de leads con tres variantes: email inválido, lead duplicado y aviso interno. <strong>Debate.</strong> “¿Qué pasa si entran 200 leads en una hora?”. <strong>Señal.</strong> Muestran el JSON de salida y nombran tres campos sin mirar.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Prepara un email roto a propósito. El IF falso y su mensaje de error enseñan más que el camino feliz.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 3 · IA que trabaja</h3>
+          <p><strong>Objetivo.</strong> Escribir un prompt medible y obtener salida JSON confiable. <strong>Concepto clave.</strong> Tokens, temperatura, system/user, few-shot y salida estructurada; la alucinación se mide, no se niega.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>¿Qué emails de tu bandeja clasificarías a mano?</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Anatomía del prompt y costo por 1.000 emails.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Clasificador y extracción de un pedido.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Etiquetar 10 emails y comparar con el modelo.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Métrica, errores y tarea de 20 emails.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Prompt v1 sin formato; muestra una respuesta floja.</li>
+                <li>Agrega rol, formato JSON y dos ejemplos.</li>
+                <li>Information Extractor sobre un pedido real.</li>
+                <li>Valida el JSON con IF y cuenta aciertos.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>JSON roto por comas o comillas.</li>
+                <li>Modelo caro para clasificar todo.</li>
+                <li>Temperature alta en una tarea estable.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Triaje de 20 emails, medir aciertos y documentar tres fallos. <strong>Debate.</strong> “¿Qué error cuesta más: clasificar mal un reclamo o no responderlo?”. <strong>Señal.</strong> Presentan una tabla con aciertos, fallos y una causa explicada.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Usa Gemini Flash-Lite o gpt-6-luna para la práctica. El modelo caro se reserva para una comparación de 2 minutos, no para el taller.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 4 · Tu negocio conectado</h3>
+          <p><strong>Objetivo.</strong> Construir un CRM mínimo con propuesta en PDF y recordatorio. <strong>Concepto clave.</strong> Sheets como base de datos: ID, upsert y límites; Docs, Drive, Gmail y Calendar con OAuth.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>¿Quién midió sus aciertos? Pide un número concreto.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Estructura del CRM, ID único y upsert.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Lead, PDF, email y recordatorio.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Definir tres estados y los campos mínimos.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Permisos, tarea y dudas de OAuth.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Fila nueva con ID legible.</li>
+                <li>Docs plantilla y PDF en Drive.</li>
+                <li>Gmail con enlace y evento en Calendar.</li>
+                <li>Reejecuta y muestra que no duplica.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>OAuth mal configurado o con otra cuenta.</li>
+                <li>Placeholders sin reemplazar en Docs.</li>
+                <li>Duplicados por no usar el ID.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> CRM mínimo de tres estados, con propuesta en PDF y recordatorio. <strong>Debate.</strong> “¿Cuándo un CRM en Sheets deja de alcanzar?”. <strong>Señal.</strong> El flujo crea una fila y no duplica al repetir la ejecución.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Prueba el upsert dos veces seguidas antes de la clase. Es el error que más tiempo consume en vivo y el más fácil de prevenir.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 5 · Tu conocimiento disponible</h3>
+          <p><strong>Objetivo.</strong> Cargar 10 documentos y medir la precisión del asistente con 20 preguntas. <strong>Concepto clave.</strong> Loader, chunking, embeddings, vector store, retrieval y respuesta con citas.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>Una pregunta que el soporte debería responder sin inventar.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Embeddings sin matemática y por qué RAG.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Indexar FAQ, catálogo y políticas; preguntar.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Escribir 10 preguntas con su respuesta esperada.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea y criterio de precisión.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Sube tres documentos a Drive.</li>
+                <li>Loader, splitter y embeddings.</li>
+                <li>Indexa en Simple Vector Store o Pinecone.</li>
+                <li>Pregunta tres veces; muestra citas y un fallo.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>PDF escaneado sin OCR.</li>
+                <li>Chunks gigantes o índices duplicados.</li>
+                <li>Preguntar algo que no está en los documentos.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Cargar 10 documentos, hacer 20 preguntas y medir precisión. <strong>Debate.</strong> “¿Qué documento nunca pondrías en la base de conocimiento?”. <strong>Señal.</strong> Tres respuestas con cita verificable y un “no está en los documentos”.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Empieza con Simple Vector Store para la demo y pasa a Pinecone o Supabase solo si el caso necesita persistencia. Menos piezas, menos fallas.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 6 · Agentes: la IA que decide y actúa</h3>
+          <p><strong>Objetivo.</strong> Armar un agente de soporte con tres herramientas y diez conversaciones de prueba. <strong>Concepto clave.</strong> Objetivo, tools, memoria y loop; tool calling, guardrails y human-in-the-loop.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>¿Qué preguntas falló el RAG de la semana pasada?</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Del prompt al agente; ReAct y errores típicos.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Pedido, FAQ y escalado con tres tools.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Escribir las tools y los diez casos de prueba.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea y advertencia de loops.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Prompt de sistema con alcance y tono.</li>
+                <li>Tool “buscar pedido” sobre Sheets.</li>
+                <li>Tool FAQ con RAG y tool “escalar”.</li>
+                <li>Tres casos: existe, no existe y reclamo.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Tool mal descrita o sin límites.</li>
+                <li>El agente inventa un número de pedido.</li>
+                <li>Loop por una tool que devuelve error.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Agente con tres tools y diez conversaciones de prueba; mínimo 7/10 correctas. <strong>Debate.</strong> “¿Qué decisión no debería tomar aunque tenga la herramienta?”. <strong>Señal.</strong> Pide el número de pedido cuando falta y escala cuando no encuentra.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Describe cada tool como si se la explicaras a un compañero nuevo: qué hace, cuándo usarla y qué devuelve. La descripción es la mitad del comportamiento.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 7 · Agentes en el mundo real</h3>
+          <p><strong>Objetivo.</strong> Publicar un agente en Telegram con memoria, dos aprobaciones y métricas. <strong>Concepto clave.</strong> Canales, sesión, memoria, Wait y Send and Wait, rate limits, logs y derivación a humano.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>Diagnostica en grupo una conversación fallida.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Sesión vs. workflow; aprobaciones y observabilidad.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Telegram, memoria, aprobación y log.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Configurar el bot y dos aprobaciones.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea y regla de no publicar sin logs.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Bot con BotFather y Telegram Trigger.</li>
+                <li>Sesión por chat y memoria.</li>
+                <li>Tool de pedido y Send and Wait para reembolso.</li>
+                <li>Segunda conversación: recuerda el caso.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Token o chat ID incorrecto.</li>
+                <li>Webhook que no llega en localhost.</li>
+                <li>Memoria compartida entre clientes.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Agente 24/7 en Telegram con memoria y escalado, dos aprobaciones y métricas. <strong>Debate.</strong> “¿Cuánto puede tardar una aprobación antes de que el cliente se enoje?”. <strong>Señal.</strong> Recuerda el pedido en el segundo mensaje y pide aprobación antes de actuar.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Abre el bot y el chat antes de empezar. El webhook tarda unos segundos y esa pausa, sin explicación, mata el ritmo de la demo.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 8 · Orquesta</h3>
+          <p><strong>Objetivo.</strong> Construir un subflujo reutilizable y un equipo de dos o tres agentes. <strong>Concepto clave.</strong> Sub-workflows, MCP cliente y servidor, supervisor y especialistas, batch y costos.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>El costo por conversación de la clase anterior.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Orquestación, MCP y contratos de tools.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Investigador, redactor y editor con aprobación.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Diseñar el equipo en papel antes de construir.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea y criterio de evaluación.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Subflujo “investigar” con entrada y salida claras.</li>
+                <li>Investigador, redactor y editor.</li>
+                <li>Handoff con contexto mínimo.</li>
+                <li>Un tema completo y aprobación final.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Subflujo sin contrato de entrada.</li>
+                <li>Contexto gigante entre agentes.</li>
+                <li>Costo sin control por corrida.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Equipo de contenido semanal (investiga → escribe → revisa), un subflujo reutilizable y evaluación de cinco casos. <strong>Debate.</strong> “¿Más agentes es mejor o solo más caro?”. <strong>Señal.</strong> Explican qué hace cada agente y qué devuelve el subflujo.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Haz el diagrama en papel antes de arrastrar nodos. El 80% de los errores de orquestación son de contrato, no de herramienta.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 9 · Producción sin sustos</h3>
+          <p><strong>Objetivo.</strong> Auditar un flujo, montar un tablero de costos y escribir un plan de incidentes. <strong>Concepto clave.</strong> Secretos, permisos mínimos, PII, prompt injection, backups, alertas y ROI.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>Un incidente real o inventado del grupo.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Superficie de riesgo y costos ocultos.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Auditar Vereda, tablero y alerta.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Auditar el flujo propio con la lista.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Tarea y simulacro de apagado.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Checklist de 30 puntos sobre un flujo real.</li>
+                <li>Logs y Error Trigger.</li>
+                <li>Tablero de costo por ejecución y ahorro.</li>
+                <li>Fuerza un error y muestra la alerta.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>API key dentro del Sheet.</li>
+                <li>Permisos de más y sin backups.</li>
+                <li>Alertas que nadie mira.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Auditoría de 30 puntos + tablero de ahorro + plan de incidentes. <strong>Debate.</strong> “Si se filtra una API key, ¿qué haces en la primera hora?”. <strong>Señal.</strong> Apagan el flujo en menos de un minuto y saben a quién avisar.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>La auditoría no se aprueba con “lo revisé”: se aprueba mostrando el ítem y su evidencia. Pide captura o pantalla, no promesa.</p></div>
+        </section>
+
+        <section>
+          <h3>Clase 10 · Escalar</h3>
+          <p><strong>Objetivo.</strong> Salir con un plan de 90 días, una oferta vendible y un pitch de una página. <strong>Concepto clave.</strong> Productizar, precios, SOP, gobernanza y ética; de automatización suelta a ventaja competitiva.</p>
+          <ul class="agenda">
+            <li><span class="t">10′</span><div><b>Repaso</b><span>El mejor número que logró cada alumno.</span></div></li>
+            <li><span class="t">25′</span><div><b>Concepto</b><span>Qué se vende, cómo se cobra y qué no prometer.</span></div></li>
+            <li><span class="t">30′</span><div><b>Demo</b><span>Reporte semanal, plan de 90 días y oferta.</span></div></li>
+            <li><span class="t">15′</span><div><b>Taller</b><span>Armar el pitch de una página.</span></div></li>
+            <li><span class="t">10′</span><div><b>Cierre</b><span>Entrega, proyecto final y certificado.</span></div></li>
+          </ul>
+          <div class="doc-grid">
+            <div class="card">
+              <p class="card__kicker">Demo</p>
+              <ol>
+                <li>Reporte semanal con tres métricas.</li>
+                <li>Plan de 90 días en la plantilla.</li>
+                <li>Oferta con alcance, precio y mantenimiento.</li>
+                <li>Pitch de 60 segundos.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <p class="card__kicker">Errores</p>
+              <ul>
+                <li>Plan con veinte iniciativas.</li>
+                <li>Precio por hora y sin mantenimiento.</li>
+                <li>Prometer que la IA reemplaza personal.</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Tarea.</strong> Plan de 90 días + una oferta vendible + pitch de una página. <strong>Debate.</strong> “¿Qué parte de tu negocio no automatizarías aunque pudieras?”. <strong>Señal.</strong> Pitch de un minuto con problema, solución, precio y próximo paso.</p>
+          <div class="callout callout--tip"><p class="callout__title">Tip</p><p>Haz que cada alumno diga su precio en voz alta. El silencio incómodo es parte del aprendizaje: cobrar también se entrena.</p></div>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="section" id="evaluacion">
+      <span class="section__kicker">Evaluación</span>
+      <h2>Cómo evaluar</h2>
+      <p>El curso no califica por asistencia, sino por evidencia: un flujo que corre, una decisión que se explica y documentación que otra persona puede seguir.</p>
+
+      <h3>Quiz: cinco preguntas, 100% para cerrar</h3>
+      <p>El quiz es una puerta de comprensión, no una nota. Cinco preguntas con explicación y reintentos ilimitados; el módulo se cierra solo con las cinco correctas. Si alguien falla, no le des la respuesta: pídele que explique por qué descartó las otras.</p>
+
+      <h3>Tarea semanal: cuatro criterios de aprobación</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <thead><tr><th>Criterio</th><th>Aprueba si…</th><th>Revisar si…</th></tr></thead>
+          <tbody>
+            <tr><td><b>Se ejecuta</b></td><td>Corre tres veces con datos de práctica.</td><td>Funciona una vez o depende de un paso manual.</td></tr>
+            <tr><td><b>Se explica</b></td><td>Nombra trigger, entrada y salida sin leer.</td><td>Copió el workflow y no sabe qué hace un nodo.</td></tr>
+            <tr><td><b>Se documenta</b></td><td>Tiene nombre, Sticky Note y credenciales.</td><td>Nadie podría mantenerlo en un mes.</td></tr>
+            <tr><td><b>Se decide</b></td><td>Justifica costo, riesgo y cuándo no automatizar.</td><td>Solo muestra el resultado, sin criterio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Proyecto final: rúbrica de 100 puntos</h3>
+      <p>La rúbrica completa está en <a href="proyecto.html">proyecto.html</a>. Pesos: automatización 30, IA con criterio 20, robustez 20, medición y ROI 15, documentación 10 y presentación 5. Se aprueba con 70/100. No bloquea el certificado, pero es la pieza que el alumno se lleva.</p>
+
+      <h3>Certificado</h3>
+      <p>Se habilita al completar los 10 módulos y sus quizzes. Se genera en <a href="certificado.html">certificado.html</a> con nombre, fecha y código. Acredita la finalización, no una certificación oficial.</p>
+    </section>
+
+    <section class="section" id="preguntas">
+      <span class="section__kicker">Preguntas difíciles</span>
+      <h2>Preguntas incómodas y cómo responderlas</h2>
+
+      <details class="acc" open>
+        <summary>“¿Esto me va a reemplazar a mí o a mi equipo?”</summary>
+        <div class="acc__body">
+          <p>Reemplaza tareas, no personas. El equipo pasa de lo repetitivo a revisar excepciones, vender y decidir. Si un puesto es 100% repetitivo, hay una conversación honesta.</p>
+          <p><strong>Qué no decir:</strong> “la IA nunca reemplaza a nadie”.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Es seguro conectar mis cuentas y mis datos?”</summary>
+        <div class="acc__body">
+          <p>Depende de los datos, los permisos y dónde corren los flujos. No hay seguridad absoluta: mínimo dato, doble factor, backups y aprobación humana.</p>
+          <p><strong>Qué no decir:</strong> “es seguro” sin contexto.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Cuánto cuesta esto de verdad?”</summary>
+        <div class="acc__body">
+          <p>El trial dura 14 días; self-hosted es gratis y pagas el servidor; Starter ronda 20 €/mes anual (dic-2026). La API se paga por uso: centavos por práctica.</p>
+          <p><strong>Qué no decir:</strong> un precio final sin alcance.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Por qué no usar ChatGPT directamente?”</summary>
+        <div class="acc__body">
+          <p>ChatGPT es para pensar con una persona al frente. La API permite que un flujo se dispare, consulte datos y deje registro. Necesitas ambas cosas.</p>
+          <p><strong>Qué no decir:</strong> “ChatGPT es malo”.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Qué pasa si la IA alucina?”</summary>
+        <div class="acc__body">
+          <p>Va a pasar. Por eso hay salida estructurada, validación, citas, pruebas y aprobación humana. No debe inventar precios, fechas ni condiciones legales.</p>
+          <p><strong>Qué no decir:</strong> “con un buen prompt no falla”.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Necesito programar?”</summary>
+        <div class="acc__body">
+          <p>No para el 90% del curso: nodos, expresiones y JSON. Si quieres código, el módulo 8 abre la puerta. Lo esencial es entender qué dato entra y qué sale.</p>
+          <p><strong>Qué no decir:</strong> “es cero código” mientras muestras JSON.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Mi negocio es demasiado chico para esto?”</summary>
+        <div class="acc__body">
+          <p>Los negocios chicos ganan más: cinco horas duelen más que cincuenta. Si el volumen es muy bajo, empieza por una tarea frecuente y mide antes de sumar la segunda.</p>
+          <p><strong>Qué no decir:</strong> “esto es para todos”.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Y la privacidad de mis clientes?”</summary>
+        <div class="acc__body">
+          <p>Minimiza datos, define retención, revisa los términos del proveedor y considera self-hosted si el dato es sensible. En salud o finanzas, consulta a un abogado: el curso no da asesoría legal.</p>
+          <p><strong>Qué no decir:</strong> “no pasa nada”.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>“¿Esto no es una moda que va a pasar?”</summary>
+        <div class="acc__body">
+          <p>Las herramientas cambian; los patrones no: trigger, dato, regla, evaluación y límite humano. Invierte en criterio y documentación, no en un solo producto.</p>
+          <p><strong>Qué no decir:</strong> predecir qué producto ganará.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="logistica">
+      <span class="section__kicker">Logística técnica</span>
+      <h2>Logística técnica</h2>
+      <p>Decide la infraestructura antes de la clase 1: el trial dura 14 días y el curso, 10 semanas.</p>
+
+      <h3>n8n Cloud o self-hosted</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th></th><th>n8n Cloud</th><th>Self-hosted Community</th></tr></thead>
+          <tbody>
+            <tr><td><b>Costo</b></td><td>Trial de 14 días; Starter desde 20 €/mes anual (referencia dic-2026).</td><td>Gratis; pagas el servidor. Registered Community suma carpetas y debug.</td></tr>
+            <tr><td><b>Ejecuciones</b></td><td>1.000 trial; 2.500 Starter; 10.000 Pro. Los subflujos no cuentan.</td><td>Sin tope; el límite es tu servidor.</td></tr>
+            <tr><td><b>Instalación</b></td><td>Cero: creas la cuenta y trabajas.</td><td>Docker obligatorio desde 3.x; sin npm ni npx.</td></tr>
+            <tr><td><b>Mantenimiento</b></td><td>Lo hace el proveedor.</td><td>Actualizaciones, backups y seguridad son tuyos.</td></tr>
+            <tr><td><b>Ideal para</b></td><td>Quien no quiere administrar nada y puede pagar tras el trial.</td><td>Quien tiene Docker o VPS y quiere costo cero de licencia.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warn">
+        <p class="callout__title">El trial no cubre las 10 semanas</p>
+        <p>Con 14 días, el trial alcanza para las clases 1 y 2. Elige antes de empezar: self-hosted desde el día 1, Starter por dos o tres meses, o migración guiada antes del día 14. Si migras, hazlo en la clase 3.</p>
+      </div>
+
+      <h3>API keys de OpenAI y Gemini</h3>
+      <ul class="clean">
+        <li><strong>OpenAI:</strong> se genera en la plataforma, requiere pago y conviene un límite mensual bajo.</li>
+        <li><strong>Gemini:</strong> se genera en AI Studio; su free tier tiene límites por minuto y por día. Ideal sin tarjeta.</li>
+        <li><strong>No es ChatGPT Plus:</strong> la suscripción no incluye la API. Son productos y facturaciones distintas.</li>
+        <li><strong>Una key por alumno:</strong> la del instructor es solo para la demo y no se pega en el grupo.</li>
+      </ul>
+
+      <h3>Costos de práctica y cómo evitar que gasten de más</h3>
+      <p>Con modelos económicos y datasets chicos, las prácticas del curso suelen costar entre 1 y 5 dólares por alumno. Es una estimación, no una cotización: depende del modelo y de los reintentos.</p>
+      <ul class="clean clean--x">
+        <li>Sin límite de gasto configurado en el proveedor.</li>
+        <li>Modelo caro por defecto para clasificar o resumir volumen.</li>
+        <li>Loops de agente sin máximo de iteraciones.</li>
+        <li>Dejar workflows activos después de la clase.</li>
+      </ul>
+      <p>Regla práctica: límite duro, modelo barato por defecto y pruebas con pocos items. Sin tarjeta, usa Gemini free tier; el trial incluye Gateway credits, aunque no se recargan hasta pagar. Ollama local es otra salida.</p>
+
+      <h3>Cómo compartir workflows</h3>
+      <p>Exporta el JSON y compártelo por el repositorio o el grupo, nunca las credenciales. El archivo no viaja con las claves, pero sí con IDs de planillas: reemplázalos por placeholders. Nombra con convención <code class="inline">M04 · CRM propuesta · v1</code> y prueba la importación en una cuenta limpia.</p>
+    </section>
+
+    <section class="section" id="textos">
+      <span class="section__kicker">Comunicación</span>
+      <h2>Textos listos para usar</h2>
+      <p>Copia, reemplaza los corchetes y envía. Mensajes cortos y con una acción clara.</p>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Mail de bienvenida</span><button class="copy" data-copy="#txt-bienvenida">Copiar</button></div>
+        <pre><code id="txt-bienvenida">Asunto: Bienvenido al curso Automatiza · [FECHA]
+
+Hola [NOMBRE]:
+
+Empezamos el [FECHA] a las [HORA] por [LINK].
+Antes de la primera clase, haz tres cosas:
+1. Crea tu cuenta de n8n (trial de 14 días o self-hosted).
+2. Ten a mano una cuenta de Google y una tarea repetitiva de tu negocio.
+3. Entra al grupo de WhatsApp: [LINK].
+
+No necesitas tarjeta ni saber programar. Si te trabas, escribe en el grupo.
+[INSTRUCTOR]</code></pre>
+      </div>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Recordatorio 24 h antes</span><button class="copy" data-copy="#txt-recordatorio">Copiar</button></div>
+        <pre><code id="txt-recordatorio">Asunto: Mañana es la clase [N] · [TEMA]
+
+Hola [NOMBRE]:
+
+Mañana [FECHA] a las [HORA] nos vemos en [LINK].
+Trae tu tarea y una duda concreta. Si no pudiste terminarla, ven igual: los primeros 10 minutos son para destrabar.
+[INSTRUCTOR]</code></pre>
+      </div>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Cierre con tarea</span><button class="copy" data-copy="#txt-cierre">Copiar</button></div>
+        <pre><code id="txt-cierre">Asunto: Clase [N] cerrada · tarea para [FECHA]
+
+Hola [NOMBRE]:
+
+Hoy vimos [TEMA]. La tarea es [TAREA] y se entrega antes de la próxima clase.
+Criterio: que el flujo corra tres veces y puedas explicar cada nodo.
+Si algo falla, manda captura con el error exacto.
+
+[INSTRUCTOR]</code></pre>
+      </div>
+
+      <div class="prompt">
+        <div class="code__bar"><span>Encuesta final</span><button class="copy" data-copy="#txt-encuesta">Copiar</button></div>
+        <pre><code id="txt-encuesta">Asunto: 3 minutos para mejorar el curso
+
+Hola [NOMBRE]:
+
+Necesito tu opinión honesta. Encuesta anónima, 4 preguntas, 3 minutos: [LINK]
+
+1. ¿Qué te sirvió más?
+2. ¿Qué te costó más?
+3. ¿Qué faltó?
+4. ¿Lo recomendarías? ¿Por qué?
+
+Gracias.
+[INSTRUCTOR]</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="dinamicas">
+      <span class="section__kicker">Grupo</span>
+      <h2>Dinámicas para grupos de 8 a 15</h2>
+      <p>Con más de 15 se pierde la conversación; con menos de 8, la diversidad de rubros. Estas dinámicas caben en los bloques existentes.</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Ronda de dolor</h3>
+          <p><strong>Cuándo:</strong> clase 1, en el repaso. <strong>Cómo:</strong> cada persona tiene 60 a 90 segundos para nombrar una tarea que odia, cuántas veces pasa y cuánto cuesta. El instructor agrupa patrones en el pizarrón. <strong>Regla:</strong> nadie da consejos; primero se escucha.</p>
+        </article>
+        <article class="card">
+          <h3>Revisión entre pares</h3>
+          <p><strong>Cuándo:</strong> clases 4 a 8, en el taller. <strong>Cómo:</strong> parejas, cinco minutos por persona. Quien muestra comparte el trigger y una salida; el otro pregunta qué lo dispara, qué pasa si falta un dato y cómo sabe que falló. <strong>Regla:</strong> dos elogios y una pregunta.</p>
+        </article>
+        <article class="card">
+          <h3>Demo relámpago de 2 minutos</h3>
+          <p><strong>Cuándo:</strong> clases 9 y 10, al cierre. <strong>Cómo:</strong> un voluntario muestra una automatización en dos minutos, sin slides. El grupo adivina el costo por ejecución y el riesgo; el instructor cierra con una mejora. <strong>Regla:</strong> algo que corre, no una idea.</p>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="section" id="checklist-clase">
+      <span class="section__kicker">Antes y después</span>
+      <h2>Checklist de cada clase</h2>
+      <p>Imprime esta página y márcala con lápiz. Son los diez puntos que separan una clase tranquila de una improvisación.</p>
+
+      <div class="doc-grid">
+        <div class="card">
+          <h3>Antes de empezar</h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Demo probada en la versión actual de n8n.</span></label></li>
+            <li><label><input type="checkbox"><span>Workflow importado y credenciales conectadas.</span></label></li>
+            <li><label><input type="checkbox"><span>Datos de práctica cargados y a mano.</span></label></li>
+            <li><label><input type="checkbox"><span>Video de respaldo descargado.</span></label></li>
+            <li><label><input type="checkbox"><span>Audio, pantalla y notificaciones listos.</span></label></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Al terminar</h3>
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Tarea de la clase publicada con criterio de entrega.</span></label></li>
+            <li><label><input type="checkbox"><span>Preguntas de apertura y cierre elegidas.</span></label></li>
+            <li><label><input type="checkbox"><span>Workflows exportados y backup actualizado.</span></label></li>
+            <li><label><input type="checkbox"><span>Dudas y acuerdos publicados en el grupo.</span></label></li>
+            <li><label><input type="checkbox"><span>Notas de la clase y ajustes para la próxima.</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero__actions no-print">
+        <a class="btn btn--primary btn-arrow" href="recursos.html">Ver recursos y plantillas</a>
+        <a class="btn btn--ghost" href="proyecto.html">Rúbrica del proyecto</a>
+        <a class="btn btn--ghost" href="index.html#ruta">Volver a la ruta</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

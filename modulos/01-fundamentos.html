@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 1 · Automatizar sin humo — Curso Automatiza</title>
+<meta name="description" content="Qué es automatizar de verdad, el espectro regla → IA → agente, cuándo no conviene y cómo calcular el retorno. Tu primer workflow en n8n.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="1" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 01 · Semana 1</p>
+      <h1>Automatizar sin humo</h1>
+      <p class="lead">Antes de tocar una herramienta, necesitas un mapa. Qué es automatizar de verdad, qué niveles existen, cuándo <em>no</em> conviene y cómo decidir con números en lugar de entusiasmo.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel cero</li>
+        <li class="chip">🛠 n8n + Google Sheets</li>
+        <li class="chip chip--salvia">Tarea: auditoría + primer flujo</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--tip">
+        <p class="callout__title">¿Primera vez con IA?</p>
+        <p>Antes de este módulo puedes hacer la <a href="../quick-wins.html">Semana 0 · Quick wins con ChatGPT</a>: 60–90 minutos, tres ejercicios chicos y una medición simple. No es obligatoria, pero te va a hacer la primera clase mucho más fácil.</p>
+      </div>
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li><strong>Automatizar</strong> es que una máquina ejecute un trabajo repetitivo sin que lo empujes: algo lo dispara, una regla decide y una acción sucede.</li>
+          <li>Hay tres niveles: <strong>regla</strong> (camino fijo), <strong>IA</strong> (interpreta dentro de un paso) y <strong>agente</strong> (decide qué pasos dar y usa herramientas). Más autonomía = más riesgo y más costo.</li>
+          <li>No todo se automatiza. Frecuencia, volumen, costo del error y tiempo de implementación mandan.</li>
+          <li>Tu primera victoria de hoy: un flujo de tres nodos que registra gastos en Google Sheets. Chiquito, real y tuyo.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Distinguir automatización por reglas, IA y agentes, y saber cuál usar en cada caso.</li>
+        <li>Auditar cinco tareas repetitivas de tu negocio y priorizar una con criterio.</li>
+        <li>Calcular el retorno esperado en cuatro números, sin planillas complicadas.</li>
+        <li>Construir y ejecutar tu primer workflow en n8n.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Arranque y diagnóstico</b><span>Cada uno cuenta una tarea que odia hacer. Se anota en el pizarrón.</span></div></li>
+        <li><span class="t">25′</span><div><b>El mapa: regla, IA, agente</b><span>El espectro de autonomía con ejemplos de Vereda y de otros rubros.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo en vivo</b><span>De una planilla vacía a un gasto registrado solo, en n8n.</span></div></li>
+        <li><span class="t">15′</span><div><b>Taller de auditoría</b><span>Eliges tu primera automatización y calculas el ROI.</span></div></li>
+        <li><span class="t">10′</span><div><b>Cierre y tarea</b><span>Qué se entrega, cómo se evalúa y qué viene la semana 2.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="que-es">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>Automatizar no es magia: es una receta</h2>
+      <p class="dropcap">Una automatización es una receta que se ejecuta sola. Tiene tres partes: algo que la <strong>dispara</strong>, una <strong>regla</strong> que decide qué hacer y una <strong>acción</strong> que produce un resultado. Si falta una de las tres, tienes una tarea manual con pasos extra.</p>
+      <p>Piensa en cómo entra un pedido en Vereda Café. Alguien compra en la web, el sistema manda un correo, Tomás lo lee, copia los datos en una planilla, responde con el número de seguimiento y avisa al depósito. Cinco pasos, cuatro personas, un error esperando a pasar.</p>
+      <div class="wf" aria-label="Anatomía de una automatización">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Compra en la web<small>disparador</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">¿Pagó?<small>regla</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Registrar pedido<small>acción</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Avisar a Tomás<small>acción</small></div>
+        </div>
+        <p class="wf__caption">La misma receta, ejecutada en segundos y sin depender de que alguien se acuerde.</p>
+      </div>
+      <p>Eso es automatizar. No es “poner IA en todo”: es sacarle a una persona la parte mecánica para que dedique su atención a lo que sí requiere criterio.</p>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Camila calcula que entre responder consultas de stock, copiar pedidos y mandar recordatorios pierde <strong>22 horas por semana</strong>. No son tareas difíciles: son tareas repetitivas. Ahí empieza el curso.</p>
+      </div>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">La regla de las tres preguntas</p>
+        <p>Antes de automatizar cualquier cosa, responde: <strong>¿pasa seguido?</strong>, <strong>¿sigue siempre el mismo camino?</strong> y <strong>¿si sale mal, cuánto cuesta?</strong>. Si la tercera respuesta es “mucho”, automatiza solo la preparación y deja la decisión final en manos de una persona.</p>
+      </div>
+    </section>
+
+    <section class="section" id="espectro">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>El espectro: regla, IA y agente</h2>
+      <p>“Automatización” e “IA” no son sinónimos. Son dos herramientas distintas que se combinan. Entender la diferencia te evita dos errores caros: usar IA para algo que una regla resuelve mejor, y usar una regla para algo que necesita interpretación.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Nivel</th><th>Qué decide</th><th>Costo</th><th>Riesgo</th><th>Ejemplo en Vereda</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>0 · Manual</b></td>
+              <td>Todo lo decide la persona.</td>
+              <td>Tu tiempo.</td>
+              <td>Errores por cansancio.</td>
+              <td>Responder “¿llegó mi pedido?” uno por uno.</td>
+            </tr>
+            <tr>
+              <td><b>1 · Regla</b></td>
+              <td>Un camino fijo: <em>si pasa X, haz Y</em>.</td>
+              <td>Casi cero.</td>
+              <td>Bajo: si el caso no entra en la regla, falla visiblemente.</td>
+              <td>Si el pedido está “pagado”, mandar mail de confirmación con la plantilla.</td>
+            </tr>
+            <tr>
+              <td><b>2 · IA</b></td>
+              <td>Interpreta un texto o una imagen y devuelve una respuesta dentro de un paso.</td>
+              <td>Por uso (centavos a pocos dólares).</td>
+              <td>Medio: puede variar, inventar o equivocarse.</td>
+              <td>Leer el mail del cliente y clasificarlo como “envío”, “devolución” o “venta”.</td>
+            </tr>
+            <tr>
+              <td><b>3 · Agente</b></td>
+              <td>Recibe un objetivo y elige qué herramientas usar y en qué orden, varias veces.</td>
+              <td>Más alto y menos predecible.</td>
+              <td>Alto: un error puede encadenarse.</td>
+              <td>Resolver el reclamo completo: buscar el pedido, proponer solución, pedir aprobación y responder.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>La regla de oro del curso: <strong>empieza por el nivel más bajo que resuelva el problema</strong>. Una regla es más barata, más rápida y más fácil de auditar que un agente. La IA entra cuando hay lenguaje, ambigüedad o variación. El agente entra cuando hay que decidir varios pasos con herramientas distintas.</p>
+
+      <div class="compare">
+        <div class="compare__col compare__col--good">
+          <h4>Una regla es mejor cuando…</h4>
+          <ul>
+            <li>El criterio se puede escribir en una frase.</li>
+            <li>Los datos siempre vienen en el mismo formato.</li>
+            <li>Necesitas que sea 100% predecible y barato.</li>
+            <li>El error tiene que ser imposible o visible al instante.</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--bad">
+          <h4>La IA es mejor cuando…</h4>
+          <ul>
+            <li>Hay texto libre, audios, imágenes o documentos.</li>
+            <li>Las categorías son difusas (“enojo”, “urgencia”, “intención de compra”).</li>
+            <li>El volumen es alto y la revisión humana puede ser por muestreo.</li>
+            <li>Puedes medir la calidad con casos de prueba.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--warn">
+        <p class="callout__title">Cuidado con el salto de nivel</p>
+        <p>El error más común del principiante es empezar por el nivel 3. Un agente que decide sin reglas claras, sin datos ordenados y sin aprobación humana no es innovación: es un generador de incidentes. En este curso llegamos a los agentes en el módulo 6, con las bases ya construidas.</p>
+      </div>
+    </section>
+
+    <section class="section" id="mitos">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Los cuatro mitos que te frenan</h2>
+
+      <details class="acc" open>
+        <summary>“Para automatizar hay que programar.”</summary>
+        <div class="acc__body">
+          <p>Falso para el 80% de lo que necesita una PyME. n8n es visual: arrastras nodos, los conectas y completas campos. En los módulos avanzados vas a ver expresiones y algo de JSON, pero son instrucciones cortas, copiables y explicadas. No vas a escribir una aplicación.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“Automatizar es caro.”</summary>
+        <div class="acc__body">
+          <p>El software puede ser gratis o casi gratis; lo caro es seguir haciendo a mano lo que ya se repite. La cuenta del módulo lo va a mostrar: si una tarea de 3 horas semanales se reduce a 20 minutos, la inversión se paga sola en pocas semanas. Lo que sí cuesta es automatizar sin criterio.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“La IA lo hace todo sola.”</summary>
+        <div class="acc__body">
+          <p>La IA no conoce tu negocio, no ve tus planillas y no sabe cuándo callarse. Necesita datos, instrucciones, herramientas y límites. Cuando alguien te vende “IA que reemplaza a tu equipo”, está vendiendo una demo, no un sistema.</p>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>“Mi negocio es demasiado particular.”</summary>
+        <div class="acc__body">
+          <p>Todos los negocios tienen pedidos, clientes, proveedores, contenido, cobros y reclamos. Cambian los nombres y los formatos, no los patrones. Por eso el curso usa un caso de café y funciona para una clínica, un estudio contable o una agencia.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="cuando-no">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Cuándo NO automatizar</h2>
+      <p>Decir que no también es una habilidad. Estos son los casos en los que conviene esperar, documentar o directamente no hacerlo:</p>
+      <ul class="clean clean--x">
+        <li><strong>Pasa muy pocas veces.</strong> Si una tarea se hace dos veces al año, automatizarla cuesta más de lo que ahorra. Documentala y listo.</li>
+        <li><strong>El proceso no está definido.</strong> Si dos personas lo hacen distinto, primero hay que acordar el proceso. Automatizar el caos solo lo hace más rápido.</li>
+        <li><strong>Los datos están sucios.</strong> Un flujo que lee planillas con nombres de columna distintos cada mes se rompe todas las semanas.</li>
+        <li><strong>El error es caro o irreversible.</strong> Facturación fiscal, despidos, decisiones médicas o legales: la IA puede preparar, pero la decisión y la firma son humanas.</li>
+        <li><strong>Nadie lo va a mantener.</strong> Toda automatización tiene un dueño. Si nadie revisa errores ni actualiza credenciales, en tres meses está rota y nadie lo sabe.</li>
+      </ul>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Sofía quiere automatizar la respuesta a reseñas de Google. Camila frena: primero hay que definir el tono de marca y qué hacer con las reseñas de 1 estrella. Automatizar sin esa decisión habría producido respuestas genéricas justo en los momentos delicados. Dos semanas después, con el criterio escrito, el flujo se armó en una tarde.</p>
+      </div>
+    </section>
+
+    <section class="section" id="roi-concepto">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>La cuenta que decide: ROI en cuatro números</h2>
+      <p>No necesitas un CFO para decidir si una automatización vale la pena. Necesitas cuatro números:</p>
+      <div class="kpis">
+        <div class="kpi"><b>F</b><span>Frecuencia: cuántas veces por semana ocurre.</span></div>
+        <div class="kpi"><b>T</b><span>Tiempo: cuántos minutos lleva cada vez.</span></div>
+        <div class="kpi"><b>C</b><span>Costo de la hora de quien la hace.</span></div>
+        <div class="kpi"><b>I</b><span>Inversión: horas de implementación + herramientas.</span></div>
+      </div>
+      <p>Con eso calculas tres resultados: horas que recuperas por mes, ahorro mensual y en cuánto tiempo se paga. La fórmula base:</p>
+      <div class="prompt">
+        <div class="code__bar"><span>Fórmula base</span><button class="copy" data-copy="#roi-formula">Copiar</button></div>
+        <pre><code id="roi-formula">Horas ahorradas por mes = (frecuencia semanal × minutos / 60) × 4,33 × % automatizable
+Ahorro mensual         = horas ahorradas × costo por hora
+Payback (meses)        = inversión / ahorro mensual</code></pre>
+      </div>
+
+      <h3>Ejemplo con números de Vereda</h3>
+      <p>Responder “¿dónde está mi pedido?”: pasa <strong>25 veces por semana</strong>, lleva <strong>4 minutos</strong> cada vez y lo hace Tomás, cuya hora cuesta <strong>$8.000</strong>. Se puede automatizar el <strong>70%</strong> (las consultas simples; el resto requiere criterio).</p>
+      <ul>
+        <li>Horas mensuales: 25 × 4 ÷ 60 = <strong>1,67 h/semana</strong> → × 4,33 = <strong>7,2 h/mes</strong>.</li>
+        <li>Automatizable: 7,2 × 0,70 = <strong>5 h/mes</strong>.</li>
+        <li>Ahorro: 5 × $8.000 = <strong>$40.000/mes</strong> (unos $480.000 al año).</li>
+        <li>Inversión: 12 horas de implementación × $8.000 = <strong>$96.000</strong> → payback en <strong>2,4 meses</strong>.</li>
+      </ul>
+      <div class="callout callout--warn">
+        <p class="callout__title">Lo que la fórmula no dice</p>
+        <p>No incluye el costo de mantenimiento, el tiempo de revisión humana ni el riesgo de un error. Suma un 20% de colchón a la inversión y resta el tiempo de control si el flujo no es 100% confiable. Aun así, la decisión suele ser clara.</p>
+      </div>
+      <p>En la portada del curso tienes una <a href="../index.html#roi-section">calculadora interactiva</a> para jugar con tus propios números.</p>
+    </section>
+
+    <section class="section" id="anatomia">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>Anatomía de un workflow en n8n</h2>
+      <p>n8n es un lienzo donde cada <strong>nodo</strong> hace una cosa: recibir un dato, transformarlo, consultar una API o enviar algo. Los nodos se conectan y los datos viajan de izquierda a derecha como una fila de cajas.</p>
+      <div class="wf" aria-label="Partes de un workflow">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Trigger<small>cuándo empieza</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Transformar<small>ordenar el dato</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Decidir<small>regla o IA</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Acción<small>enviar, guardar, avisar</small></div>
+        </div>
+        <p class="wf__caption">Todo workflow tiene un disparador, al menos una transformación y una salida.</p>
+      </div>
+
+      <h3>Los cinco tipos de nodo que vas a usar el 90% del tiempo</h3>
+      <div class="card-grid">
+        <article class="card"><h3>Disparadores</h3><p><strong>Manual</strong>, <strong>Schedule</strong> (cada día a las 9), <strong>Webhook</strong> (algo externo lo llama) y <strong>Form</strong> (un formulario público).</p></article>
+        <article class="card"><h3>Transformadores</h3><p><strong>Edit Fields (Set)</strong> para armar datos, <strong>Code</strong> para cálculos, <strong>Merge</strong> para unir caminos.</p></article>
+        <article class="card"><h3>Lógica</h3><p><strong>IF</strong> para dos caminos, <strong>Switch</strong> para varios, <strong>Filter</strong> para descartar casos que no aplican.</p></article>
+        <article class="card"><h3>Acciones</h3><p><strong>Google Sheets</strong>, <strong>Gmail</strong>, <strong>Telegram</strong>, <strong>HTTP Request</strong> para cualquier API.</p></article>
+        <article class="card"><h3>IA</h3><p><strong>AI Agent</strong>, <strong>Basic LLM Chain</strong>, <strong>Text Classifier</strong>, <strong>Information Extractor</strong> y modelos de OpenAI o Gemini.</p></article>
+        <article class="card"><h3>Memoria y control</h3><p><strong>Wait</strong> para pausar, <strong>Error Trigger</strong> para avisar cuando algo falla, <strong>Sticky Note</strong> para documentar.</p></article>
+      </div>
+
+      <div class="callout callout--info">
+        <p class="callout__title">Dato clave: n8n trabaja con “items”</p>
+        <p>Cada nodo recibe una lista de items y devuelve otra. Aunque veas una fila en la pantalla, por debajo puede haber 200. Esa es la razón por la que un flujo puede procesar un pedido o diez mil sin cambiar de estructura.</p>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>Tu primer flujo: registrar un gasto en Google Sheets</h2>
+      <p>Vamos a construir algo que puedas usar esta misma semana: un formulario interno para cargar gastos y una planilla que se llena sola. Sin IA todavía. El objetivo es entender el mecanismo, no impresionar a nadie.</p>
+      <p><strong>Resultado esperado:</strong> ejecutas el flujo, completas cinco campos y aparece una fila nueva en la planilla, con fecha automática.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Prepara la planilla</strong>
+          <p>Crea un Google Sheet llamado <code class="inline">Vereda · Gastos</code> con una pestaña <code class="inline">Gastos</code> y estos encabezados exactos en la fila 1:</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Encabezados</span><button class="copy" data-copy="#headers-gastos">Copiar</button></div>
+            <pre><code id="headers-gastos">fecha | proveedor | categoria | monto | medio_pago | notas</code></pre>
+          </div>
+          <p>Los nombres importan: si después el nodo escribe <code class="inline">proveedor</code> y la columna se llama <code class="inline">Proveedor</code>, puede fallar o crear una columna nueva.</p>
+        </li>
+        <li>
+          <strong>Crea el workflow y agrega el disparador</strong>
+          <p>En n8n, <em>New workflow</em> → agrega un nodo <strong>Manual Trigger</strong>. Es el botón “ejecutar ahora” que usamos para probar. Más adelante lo cambias por un formulario o un horario.</p>
+        </li>
+        <li>
+          <strong>Arma los datos con Edit Fields (Set)</strong>
+          <p>Agrega un nodo <strong>Edit Fields</strong> y crea cinco campos. Este nodo no busca datos: los inventa o los normaliza. Para la fecha usamos una expresión de n8n:</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Expresiones en el nodo Set</span><button class="copy" data-copy="#expr-set">Copiar</button></div>
+            <pre><code id="expr-set">fecha       {{ $now.toFormat('yyyy-MM-dd') }}
+proveedor   Café de Origen S.A.
+categoria   Insumos
+monto       45000
+medio_pago  Transferencia
+notas       Compra mensual de granos</code></pre>
+          </div>
+          <p>El símbolo <code class="inline">{{ }}</code> le dice a n8n “esto no es texto, es una operación”. <code class="inline">$now</code> es la fecha y hora actuales.</p>
+        </li>
+        <li>
+          <strong>Conecta Google Sheets</strong>
+          <p>Agrega el nodo <strong>Google Sheets</strong>, operación <em>Append Row</em>. Elige la planilla y la pestaña. En <em>Column mapping</em> usa <strong>Auto-map input data</strong>: n8n toma los campos del nodo anterior y los pega en las columnas con el mismo nombre.</p>
+          <p>La primera vez te va a pedir conectar tu cuenta de Google. Es un permiso OAuth: n8n no ve tu contraseña, solo accede a los archivos que autorizas.</p>
+        </li>
+        <li>
+          <strong>Ejecuta y verifica</strong>
+          <p>Click en <em>Execute workflow</em>. Si todo salió bien, el nodo de Sheets muestra un tilde y la planilla tiene una fila nueva. Si falló, mira el panel de error del nodo: casi siempre es un nombre de columna, un permiso o una hoja mal seleccionada.</p>
+        </li>
+        <li>
+          <strong>Documenta y versiona</strong>
+          <p>Renombra el workflow como <code class="inline">M01 · Gastos a Sheets</code>, agrega una <strong>Sticky Note</strong> con qué hace y qué credenciales usa, y guárdalo. Un flujo sin nombre y sin notas es un flujo que nadie va a poder mantener, ni siquiera tú en tres meses.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Atajo</p>
+        <p>Descarga el workflow ya armado y importalo con <em>Import from file</em>. Después reemplaza el ID de la planilla y conecta tu cuenta. El archivo está en <a href="../workflows/m01-gastos-a-sheets.json">workflows/m01-gastos-a-sheets.json</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: la libreta de gastos que se escribe sola</h2>
+      <p>Camila lleva los gastos en una libreta y, cuando llega el contador, pasa todo a una planilla durante dos horas. El problema no es la planilla: es la traducción manual de un papel a una fila.</p>
+      <p>La primera automatización de Vereda es simple: un formulario en el celular donde Tomás carga proveedor, categoría, monto y una foto del ticket. El flujo guarda la fila en Sheets, sube la foto a Drive y avisa por mail si el gasto supera un umbral. Camila dejó de perseguir papeles y el contador recibe todo ordenado.</p>
+      <div class="kpis">
+        <div class="kpi"><b>2 h</b><span>por mes que se dejaban de perder en pasar datos.</span></div>
+        <div class="kpi"><b>3</b><span>nodos: formulario, planilla, aviso.</span></div>
+        <div class="kpi"><b>0</b><span>decisiones de IA necesarias.</span></div>
+      </div>
+      <p>Fijate en el orden: primero se resolvió el problema con una regla. La IA va a aparecer más adelante, cuando haya que leer el ticket o clasificar el gasto solo.</p>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Formulario para que el cliente suba comprobantes → carpeta de Drive ordenada por mes → planilla de control. Sin IA.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Pedido nuevo → validar pago → etiqueta de envío → mail al cliente. Empieza por la validación, que es donde se pierde plata.</p>
+        </article>
+        <article class="card">
+          <h3>Clínica o consultorio</h3>
+          <p>Turno reservado → registrar en agenda → recordatorio 24 h antes → confirmación. Cuidado con datos sensibles: mínimo necesario.</p>
+        </article>
+        <article class="card">
+          <h3>Agencia o servicio</h3>
+          <p>Lead desde la web → planilla → mail de bienvenida → tarea de seguimiento a los 3 días. Es el flujo del módulo 2.</p>
+        </article>
+        <article class="card">
+          <h3>Gastronomía</h3>
+          <p>Cierre de caja diario → planilla → resumen por WhatsApp al dueño. Regla pura, cero IA, impacto inmediato.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Consulta por propiedad → registrar en CRM → enviar ficha en PDF → recordatorio de visita. La IA puede redactar el mail.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">Auditoría de 5 horas + tu primer flujo</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> planilla de auditoría + captura del flujo funcionando</span>
+        <span><b>Tiempo:</b> 60–90 min</span>
+        <span><b>Se entrega:</b> antes de la clase 2</span>
+      </div>
+      <p>El objetivo no es automatizar todo: es elegir <strong>una</strong> tarea con evidencia y ejecutarla de punta a punta. La calidad de la elección vale más que la cantidad de nodos.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Lista cinco tareas repetitivas</strong> de tu semana. Anota cuántas veces pasan y cuántos minutos llevan. No filtres todavía.</li>
+        <li><strong>Puntualas del 1 al 5</strong> en cuatro criterios: frecuencia, tiempo, costo del error y facilidad de automatizar. Suma los puntajes.</li>
+        <li><strong>Elige la de mayor puntaje</strong> que no tenga un error caro asociado. Si la ganadora es riesgosa, elige la segunda.</li>
+        <li><strong>Calcula el ROI</strong> con la fórmula del módulo: horas/mes, ahorro mensual y payback.</li>
+        <li><strong>Construye el flujo de gastos</strong> de la demo, con tu propia planilla y tus propios datos. Ejecutalo al menos tres veces.</li>
+        <li><strong>Documenta</strong> el flujo con una Sticky Note y guarda una captura de la planilla con las filas nuevas.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m1-t1"><span>Planilla con las 5 tareas y sus puntajes.</span></label></li>
+        <li><label><input type="checkbox" data-task="m1-t2"><span>La tarea elegida y por qué (2 líneas).</span></label></li>
+        <li><label><input type="checkbox" data-task="m1-t3"><span>Cálculo de horas/mes, ahorro y payback.</span></label></li>
+        <li><label><input type="checkbox" data-task="m1-t4"><span>Google Sheet con los encabezados correctos.</span></label></li>
+        <li><label><input type="checkbox" data-task="m1-t5"><span>Workflow ejecutado 3 veces con filas nuevas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m1-t6"><span>Captura + Sticky Note con nombre y credenciales.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Planilla de auditoría.</strong> Crea cuatro columnas: tarea, veces por semana, minutos por vez, puntaje (1–5). Una forma rápida de puntuar:</p>
+          <ul>
+            <li><strong>Frecuencia:</strong> 5 = todos los días; 1 = una vez al mes.</li>
+            <li><strong>Tiempo:</strong> 5 = más de 30 min; 1 = menos de 2 min.</li>
+            <li><strong>Error:</strong> 5 = error barato y reversible; 1 = error caro o legal.</li>
+            <li><strong>Facilidad:</strong> 5 = datos ordenados y una sola herramienta; 1 = datos en papel y tres sistemas.</li>
+          </ul>
+          <p><strong>2. Ejemplo de selección.</strong> “Responder consultas de stock” (5+4+4+4 = 17) le gana a “armar el reporte mensual” (2+5+5+2 = 14): la primera pasa todos los días y se puede empezar con una regla.</p>
+          <p><strong>3. Cálculo.</strong> Si la tarea pasa 20 veces por semana, lleva 3 minutos y la hora cuesta $8.000: 20 × 3 ÷ 60 = 1 h/semana → 4,33 h/mes → al 60% automatizable, 2,6 h → $20.800/mes. Con 10 horas de implementación ($80.000), el payback es de 3,8 meses.</p>
+          <p><strong>4. Flujo.</strong> Importa <a href="../workflows/m01-gastos-a-sheets.json">m01-gastos-a-sheets.json</a>, abre el nodo de Google Sheets y reemplaza el documento por el tuyo. Verifica que la pestaña se llame <code class="inline">Gastos</code> y que los encabezados coincidan exactamente. Ejecuta con el botón <em>Execute workflow</em>.</p>
+          <p><strong>5. Si falla.</strong> Revisa en este orden: (a) la cuenta de Google está conectada; (b) el ID de la planilla es el correcto; (c) los nombres de las columnas coinciden; (d) el rango de la hoja no está protegido; (e) el nodo Set devuelve los campos que espera Sheets.</p>
+          <p><strong>6. Criterio de aprobación.</strong> El flujo corre tres veces seguidas sin error y las filas aparecen con fecha, proveedor y monto. Si además agregaste una Sticky Note explicando qué hace, está aprobado.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">No uses datos reales de clientes todavía</p>
+        <p>Para las prácticas usa datos de ejemplo o inventados. Recién en el módulo 9 vas a ver permisos, datos personales y qué se puede tocar en producción.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes en la primera semana</h2>
+      <details class="acc" open>
+        <summary>Automatizar un proceso que nadie definió</summary>
+        <div class="acc__body"><p>Si dos personas hacen la tarea distinto, el flujo va a reproducir una de las dos versiones y va a fallar con la otra. Antes de arrastrar nodos, escribe el proceso en cinco pasos y validalo con quien lo hace.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Cambiar el nombre de una columna y romper todo</summary>
+        <div class="acc__body"><p>Los nodos se conectan por nombre de campo. Si la planilla dice <code class="inline">Proveedor</code> y el flujo espera <code class="inline">proveedor</code>, el dato no aparece. Define una convención (minúsculas, sin espacios) y no la cambies sin avisar.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Probar con clientes reales</summary>
+        <div class="acc__body"><p>Nunca conectes un flujo nuevo a una casilla real o a un número de WhatsApp de clientes sin un modo de prueba. Usa tu propio mail, un Sheet de borrador y datos inventados hasta que el flujo esté estable.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No dejar registro de lo que pasó</summary>
+        <div class="acc__body"><p>Un flujo silencioso es un flujo que falla sin que nadie se entere. Desde el primer día, guarda una fila de log con fecha, resultado y error. En el módulo 9 lo convertimos en alertas.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Automatizar lo que se hace dos veces al año</summary>
+        <div class="acc__body"><p>La tentación es automatizar lo más molesto, no lo más frecuente. Empieza por lo que pasa todas las semanas: el retorno llega antes y el aprendizaje se consolida.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar las veces que quieras; el objetivo es entender, no acertar de casualidad.</p>
+
+      <div class="quiz" data-quiz="m1">
+        <article class="quiz-q" data-correct="c" data-explain="Un agente recibe un objetivo y decide qué herramientas usar y en qué orden. La regla sigue un camino fijo y no decide pasos nuevos.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Cuál es la diferencia principal entre una regla y un agente?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">La regla usa IA y el agente no.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">El agente es más barato y más predecible.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">El agente decide qué pasos dar y qué herramientas usar; la regla sigue un camino fijo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">No hay diferencia: son dos nombres para lo mismo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="Si el error es caro y la tarea es poco frecuente, automatizar no compensa. Primero se documenta y se define el criterio; la decisión sigue siendo humana.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> Una tarea se hace una vez al mes, lleva 5 minutos y un error puede costar una multa. ¿Qué conviene?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Automatizarla con un agente para no pensar más.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">No automatizarla todavía: documentarla y mantener la revisión humana.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Automatizarla con IA y revisar solo si falla.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Pasarla a otra persona del equipo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="Antes de elegir la herramienta hay que entender y medir el proceso. Sin frecuencia, tiempo y costo no hay forma de saber si la automatización rinde.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Cuál es el primer paso antes de automatizar una tarea?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Entender el proceso y medir cuánto tiempo y dinero consume.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Elegir el modelo de IA más potente.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Comprar la licencia de la herramienta.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Grabar un video explicando el flujo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="El trigger o disparador es lo que inicia el workflow: un botón, un horario, un formulario o una llamada externa.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> En un workflow, ¿qué función cumple el trigger?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Guardar los datos en una planilla.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Enviar el mail al cliente.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Validar que el dato esté bien.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Iniciar la ejecución del flujo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="La IA interpreta y por eso puede variar o inventar. Siempre necesita casos de prueba, validación y un camino de revisión humana.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Qué afirmación es correcta sobre usar IA dentro de un flujo?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Si el prompt está bien escrito, acierta siempre.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Puede variar o inventar, así que hay que medirla y revisar los casos sensibles.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">No hace falta probarla si el modelo es nuevo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Reemplaza al trigger del workflow.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m01-gastos-a-sheets.json">m01-gastos-a-sheets.json</a></p>
+          <p>Importalo en n8n y conecta tu planilla. Incluye notas de configuración.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/gastos-ejemplo.csv">gastos-ejemplo.csv</a></p>
+          <p>Diez gastos de Vereda para importar en Sheets y probar el flujo.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/" target="_blank" rel="noopener">docs.n8n.io</a> · <a href="https://n8n.io/workflows/" target="_blank" rel="noopener">biblioteca de workflows</a></p>
+          <p>Empieza por “Key concepts” y la referencia del nodo Google Sheets.</p>
+        </article>
+        <article class="card">
+          <h3>Calculadora</h3>
+          <p><a href="../index.html#roi-section">ROI interactivo</a></p>
+          <p>Cambia tus números y mira el payback antes de decidir.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>Trigger</b></td><td>Lo que inicia un workflow: un botón, un horario, un formulario o una llamada externa.</td></tr>
+            <tr><td><b>Nodo</b></td><td>Una pieza del flujo que hace una acción concreta.</td></tr>
+            <tr><td><b>Workflow</b></td><td>El conjunto de nodos conectados que resuelve un proceso.</td></tr>
+            <tr><td><b>Credencial</b></td><td>El permiso guardado para que n8n acceda a una cuenta (Google, OpenAI, Telegram).</td></tr>
+            <tr><td><b>API</b></td><td>La puerta que permite que dos sistemas hablen entre sí sin una persona en el medio.</td></tr>
+            <tr><td><b>JSON</b></td><td>El formato de datos que usan los flujos: pares de nombre y valor.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 01</h2>
+      <p>Ya tienes el mapa y tu primer flujo. La semana que viene entramos en n8n a fondo: triggers, expresiones, condiciones y errores. Vamos a construir el capturador de leads de Vereda, que va a ser la base de casi todo lo que viene.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

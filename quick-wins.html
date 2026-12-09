@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 0 · Quick wins con ChatGPT — Curso Automatiza</title>
+<meta name="description" content="Antes de n8n: tres victorias rápidas con ChatGPT para perder el miedo, medir el ahorro y entender por qué un asistente no es una automatización.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="quickwins" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Semana 0 · Antes del módulo 1</p>
+    <h1>Quick wins con ChatGPT</h1>
+    <p class="lead">Tres victorias rápidas con la herramienta que ya conoces, para perder el miedo, medir cuánto tiempo ahorras y entender por qué un asistente todavía no es una automatización.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">⏱ 60–90 minutos</li>
+      <li class="chip">🎯 Nivel cero</li>
+      <li class="chip">💬 ChatGPT o Gemini</li>
+      <li class="chip chip--salvia">Opcional pero recomendada</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">En 3 minutos</p>
+      <ul style="margin-bottom:0">
+        <li>ChatGPT es un <strong>asistente</strong>: vos disparas cada tarea, copias, pegas y revisas. No corre solo.</li>
+        <li>Sirve para <strong>perder el miedo</strong> y entrenar lo que después se transfiere a n8n: contexto, instrucciones, formato y evaluación.</li>
+        <li>Un buen punto de partida son las tareas chicas y comunes: responder consultas, resumir, ordenar la bandeja, preparar una propuesta.</li>
+        <li>El techo aparece rápido: cuando quieres que pase <strong>sin vos</strong>, con tus datos y todos los días. Ahí empieza el curso.</li>
+      </ul>
+    </div>
+
+    <h2>Por qué empezar por acá</h2>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card__num">01</div>
+        <h3>Ya tienes la herramienta</h3>
+        <p>No hay que instalar, conectar ni pagar una API. Abres ChatGPT y pruebas. La barrera de entrada es cero.</p>
+      </article>
+      <article class="card">
+        <div class="card__num">02</div>
+        <h3>El músculo es el mismo</h3>
+        <p>Un prompt con rol, contexto, tarea, formato y límites es la base de un nodo de IA en n8n. Lo que aprendes acá se reutiliza.</p>
+      </article>
+      <article class="card">
+        <div class="card__num">03</div>
+        <h3>Ves el techo con tus ojos</h3>
+        <p>Después de tres tareas vas a chocar con el copiar y pegar. Ese fastidio es el mejor argumento para automatizar.</p>
+      </article>
+    </div>
+
+    <div class="callout callout--warn">
+      <p class="callout__title">Esto no es el curso todavía</p>
+      <p>La Semana 0 es un puente, no un módulo de automatización. Si ya usas IA a diario, puedes saltearla y empezar por el <a href="modulos/01-fundamentos.html">módulo 1</a>. Si nunca la usaste para trabajar, hazla: te va a ahorrar la vergüenza de la primera demo.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contexto">
+    <span class="section__kicker">Ejercicio 1 · 20 minutos</span>
+    <h2>Tu contexto en un solo lugar</h2>
+    <p>La diferencia entre una respuesta genérica y una útil no es el modelo: es el contexto. Vas a crear un espacio de trabajo con la información de tu negocio, para no repetirla en cada chat.</p>
+    <ol class="steps">
+      <li><strong>Crea un Proyecto (o un espacio de trabajo)</strong><p>Si usas ChatGPT for Work o un plan de equipo, crea un proyecto compartido. Si no, un proyecto personal o las instrucciones personalizadas alcanzan. El objetivo es el mismo: que el contexto quede guardado.</p></li>
+      <li><strong>Pegá el contexto base</strong><p>Nombre del negocio, qué vende, a quién, precios o rangos, horarios, políticas de envío y devolución, tono de marca y tres cosas que nunca debe decir.</p></li>
+      <li><strong>Prueba una consulta real</strong><p>Copiá un mensaje de un cliente y pedile una respuesta. Después comparala con la que hubieras escrito vos.</p></li>
+    </ol>
+
+    <div class="prompt">
+      <div class="code__bar"><span>Contexto base · copiar y completar</span><button type="button" class="copy" data-copy="#qw-contexto">Copiar</button></div>
+      <pre><code id="qw-contexto">Actúa como asistente de [NOMBRE DEL NEGOCIO].
+
+QUÉ HACEMOS: [una frase].
+A QUIÉN LE VENDEMOS: [perfil del cliente].
+QUÉ VENDEMOS: [productos o servicios, con precios o rangos].
+CÓMO TRABAJAMOS: [horarios, envíos, plazos, formas de pago].
+POLÍTICAS CLAVE: [devoluciones, garantía, suscripción].
+TONO: [cercano y directo / formal / técnico]. Usa español LATAM.
+NUNCA: inventar precios, prometer fechas exactas, dar datos de otro cliente,
+pedir datos de tarjeta ni hablar de temas legales.
+
+Cuando no tengas un dato, di "no tengo ese dato" y ofrece derivar con una persona.</code></pre>
+    </div>
+  </section>
+
+  <section class="section" id="bandeja">
+    <span class="section__kicker">Ejercicio 2 · 25 minutos</span>
+    <h2>La bandeja de entrada, ordenada</h2>
+    <p>Elige cinco mensajes reales (anonimizados) de tu bandeja o de WhatsApp. Pedile a ChatGPT que los clasifique y que te deje un borrador para los que necesitan respuesta. No lo dejes enviar nada: revisa vos.</p>
+    <div class="prompt">
+      <div class="code__bar"><span>Prompt de triaje</span><button type="button" class="copy" data-copy="#qw-triaje">Copiar</button></div>
+      <pre><code id="qw-triaje">Eres el asistente de atención de [NEGOCIO]. Te paso cinco mensajes.
+Clasificá cada uno en: envío, devolución, venta, mayorista o spam.
+Para cada mensaje devuelve una tabla con:
+- remitente
+- categoría
+- urgencia (alta / media / baja) y por qué
+- borrador de respuesta de máximo 80 palabras
+- dato que falta para responder bien
+
+Reglas: no inventes estados de pedido; si falta el número, pedilo.
+No prometas reembolsos ni descuentos. No incluyas datos de otros clientes.
+
+Mensajes:
+1. [...]
+2. [...]
+3. [...]
+4. [...]
+5. [...]</code></pre>
+    </div>
+    <p><strong>Qué mirar:</strong> ¿acertó las categorías? ¿El borrador suena a tu negocio? ¿Pidió el dato que faltaba o lo inventó? Anotá los errores: son los mismos que vas a tener que prevenir en n8n.</p>
+  </section>
+
+  <section class="section" id="propuesta">
+    <span class="section__kicker">Ejercicio 3 · 20 minutos</span>
+    <h2>Una propuesta en diez minutos</h2>
+    <p>Agarrá una plantilla de propuesta que ya uses (o arma una de cinco secciones) y pedile a ChatGPT que la complete con los datos de un cliente ficticio. Después corrige precios, alcance y fechas a mano.</p>
+    <div class="prompt">
+      <div class="code__bar"><span>Prompt de propuesta</span><button type="button" class="copy" data-copy="#qw-propuesta">Copiar</button></div>
+      <pre><code id="qw-propuesta">Eres el asistente comercial de [NEGOCIO].
+Con estos datos del cliente: [nombre, empresa, necesidad, presupuesto],
+y esta lista de precios: [pegar],
+arma una propuesta de una página con:
+1. Entendimiento del problema (3 líneas).
+2. Solución propuesta (3 bullets).
+3. Alcance y entregables.
+4. Inversión (usa solo precios de la lista; si falta, escribe "a confirmar").
+5. Próximo paso concreto.
+
+Tono: claro, sin adjetivos vacíos. No inventes descuentos ni plazos.
+Marcá con [REVISAR] cualquier dato que hayas tenido que suponer.</code></pre>
+    </div>
+    <div class="callout callout--tip">
+      <p class="callout__title">El detalle que importa</p>
+      <p>Fijate cuántas veces aparece <code class="inline">[REVISAR]</code>. Ese marcador es oro: te muestra exactamente qué parte del proceso todavía necesita una persona. En n8n vas a convertir esa revisión en una aprobación humana.</p>
+    </div>
+  </section>
+
+  <section class="section" id="medir">
+    <span class="section__kicker">La cuenta</span>
+    <h2>Mide el antes y el después</h2>
+    <p>Sin números, la IA es una sensación. Antes de empezar, cronometra cuánto tardabas en cada tarea. Después, cuánto tardas con el asistente (incluido el tiempo de revisar y corregir).</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Tarea</th><th>Antes</th><th>Con ChatGPT</th><th>¿Qué faltó para que sea automático?</th></tr></thead>
+        <tbody>
+          <tr><td>Responder una consulta</td><td>4 min</td><td>1,5 min</td><td>Que entre sola y consulte el pedido.</td></tr>
+          <tr><td>Ordenar la bandeja</td><td>20 min</td><td>8 min</td><td>Que lea el correo y etiquete sin copiar.</td></tr>
+          <tr><td>Preparar una propuesta</td><td>45 min</td><td>15 min</td><td>Que tome los datos del CRM y genere el PDF.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Si el “con ChatGPT” te ahorra tiempo, bien. Si además te obliga a copiar y pegar tres veces, ahí está la oportunidad de la semana 1.</p>
+  </section>
+
+  <section class="section" id="techo">
+    <span class="section__kicker">El límite</span>
+    <h2>El techo de ChatGPT (y por qué n8n)</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th></th><th>ChatGPT</th><th>n8n + IA</th></tr></thead>
+        <tbody>
+          <tr><td><b>Quién lo dispara</b></td><td>Vos, cada vez.</td><td>Un horario, un formulario, un webhook o un mensaje.</td></tr>
+          <tr><td><b>Integración</b></td><td>Copiar y pegar entre pestañas.</td><td>Sheets, Gmail, Drive, CRM, WhatsApp, APIs.</td></tr>
+          <tr><td><b>Disponibilidad</b></td><td>Cuando estás frente a la pantalla.</td><td>24/7, aunque estés durmiendo.</td></tr>
+          <tr><td><b>Registro</b></td><td>No sabes qué pasó con cada caso.</td><td>Ejecuciones, errores, costos y auditoría.</td></tr>
+          <tr><td><b>Escala</b></td><td>Una conversación a la vez.</td><td>Cientos de items en una corrida.</td></tr>
+          <tr><td><b>Costo</b></td><td>Suscripción fija.</td><td>Por uso, con control y límites.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--case">
+      <p class="callout__title">La regla</p>
+      <p><strong>ChatGPT para pensar y redactar. n8n para repetir y conectar.</strong> No compiten: se complementan. La IA que redacta puede vivir dentro de un flujo de n8n; lo que cambia es quién aprieta el botón.</p>
+    </div>
+  </section>
+
+  <section class="section" id="transferencia">
+    <h2>Qué te llevas al módulo 1</h2>
+    <ul class="clean">
+      <li><strong>Contexto:</strong> tu negocio, tu tono, tus límites. Es la materia prima de cualquier prompt.</li>
+      <li><strong>Formato:</strong> pedir una tabla o un JSON es el primer paso para que una máquina lo procese.</li>
+      <li><strong>Evaluación:</strong> comparar 5 casos a mano te enseña a medir la IA, no a confiar.</li>
+      <li><strong>Revisión humana:</strong> los <code class="inline">[REVISAR]</code> son el germen de las aprobaciones del módulo 6.</li>
+      <li><strong>El fastidio:</strong> copiar y pegar tres veces es la motivación para automatizar.</li>
+    </ul>
+  </section>
+
+  <section class="section task-box" id="tarea">
+    <div class="task-box__head">
+      <div>
+        <span class="task-box__label">Tarea de la semana 0</span>
+        <h2 style="margin-top:10px">Tres quick wins medidos</h2>
+      </div>
+      <span class="task-progress">0 de 5 pasos marcados</span>
+    </div>
+    <div class="task-box__meta">
+      <span><b>Entregable:</b> tabla de 3 tareas con tiempos y prompts guardados</span>
+      <span><b>Tiempo:</b> 60–90 min</span>
+      <span><b>Se entrega:</b> antes de la clase 1</span>
+    </div>
+    <ol>
+      <li>Elige tres tareas chicas y repetitivas de tu semana.</li>
+      <li>Cronometrá cuánto tardas hoy en cada una.</li>
+      <li>Hacelas con ChatGPT usando contexto, formato y límites.</li>
+      <li>Medí el tiempo con revisión incluida y anota qué faltó para que fuera automático.</li>
+      <li>Guarda los prompts en un documento y trae una tarea para mostrar en clase.</li>
+    </ol>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-task="qw-t1"><span>Contexto del negocio escrito y guardado en un Proyecto.</span></label></li>
+      <li><label><input type="checkbox" data-task="qw-t2"><span>Tres tareas elegidas, con tiempo “antes”.</span></label></li>
+      <li><label><input type="checkbox" data-task="qw-t3"><span>Tres prompts probados y corregidos.</span></label></li>
+      <li><label><input type="checkbox" data-task="qw-t4"><span>Tiempo “después” y qué faltó para automatizar.</span></label></li>
+      <li><label><input type="checkbox" data-task="qw-t5"><span>Una captura o documento listo para mostrar.</span></label></li>
+    </ul>
+
+    <details class="solution">
+      <summary>Ver un ejemplo resuelto</summary>
+      <div class="solution__body">
+        <p><strong>Tarea:</strong> responder consultas de envío. <strong>Antes:</strong> 4 minutos por mensaje, 12 por día. <strong>Con ChatGPT:</strong> 1,5 minutos, pero copiando el mensaje y el estado del pedido a mano.</p>
+        <p><strong>Qué faltó:</strong> que el mensaje llegue solo, que consulte la planilla de pedidos y que responda sin que nadie copie nada. Eso es exactamente lo que automatiza el módulo 2 primero y el módulo 6 después.</p>
+        <p><strong>Conclusión:</strong> el quick win sirve para bajar el volumen y aprender el tono; no elimina el trabajo manual. Si no mides, vas a creer que la IA hizo más de lo que hizo.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="quiz">
+    <span class="section__kicker">Autoevaluación</span>
+    <h2>Mini quiz</h2>
+    <div class="quiz" data-quiz="m0">
+      <article class="quiz-q" data-correct="b" data-explain="ChatGPT ayuda a redactar y pensar, pero cada tarea la dispara una persona. Automatizar implica que el flujo arranque solo y se conecte con tus sistemas.">
+        <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Por qué ChatGPT, solo, no es una automatización?</p>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Porque no entiende el lenguaje natural.</button>
+          <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Porque una persona tiene que iniciar cada tarea y mover los datos a mano.</button>
+          <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Porque no puede redactar correos.</button>
+          <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Porque no tiene versión paga.</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </article>
+      <article class="quiz-q" data-correct="c" data-explain="La automatización aporta cuando la tarea se repite, tiene datos en otros sistemas y no puede depender de que alguien esté frente a la pantalla.">
+        <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Cuál de estas tareas pide n8n en lugar de ChatGPT?</p>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Escribir un mail complicado.</button>
+          <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Resumir un artículo que pegas a mano.</button>
+          <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Responder 24/7 consultas de pedidos consultando una planilla.</button>
+          <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Pensar el nombre de un producto.</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </article>
+      <article class="quiz-q" data-correct="a" data-explain="El contexto, el formato de salida, la evaluación con casos y la revisión humana son las habilidades que se transfieren tal cual de ChatGPT a n8n.">
+        <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Qué aprendizaje de la semana 0 se transfiere a n8n?</p>
+        <div class="quiz-opts">
+          <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Escribir contexto y formato, y evaluar con casos de prueba.</button>
+          <button type="button" class="quiz-opt" data-opt="b" data-letter="b">La interfaz de ChatGPT.</button>
+          <button type="button" class="quiz-opt" data-opt="c" data-letter="c">El precio de la suscripción.</button>
+          <button type="button" class="quiz-opt" data-opt="d" data-letter="d">La cantidad de chats que puedes abrir.</button>
+        </div>
+        <p class="quiz-feedback"></p>
+      </article>
+      <div class="quiz-footer">
+        <p class="quiz-progress"><b>0</b> de 3 correctas</p>
+        <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Ahora sí: el mapa</p>
+      <p>Ya sabes pedir, medir y ver el límite. En el módulo 1 vas a entender los tres niveles de automatización y vas a construir tu primer flujo en n8n. El quick win de hoy es el “antes” de esa historia.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn-arrow" href="modulos/01-fundamentos.html">Empezar el módulo 1</a>
+      <a class="btn btn--ghost" href="empezar.html">Volver a la puesta a punto</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,231 @@
+{
+  "name": "M09 · Tablero de gastos y ahorro",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 20,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000001",
+      "name": "Cierre diario a las 20",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "periodo",
+              "value": "={{ $now.toFormat('yyyy-MM') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "corrida",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000002",
+      "name": "Preparar el periodo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        60,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Gastos",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000003",
+      "name": "Leer los gastos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const gastos = $input.all().map((i) => i.json);\nconst total = gastos.reduce((s, g) => s + Number(g.monto || 0), 0);\nconst porCategoria = {};\nfor (const g of gastos) {\n  const c = g.categoria || 'sin categoria';\n  porCategoria[c] = (porCategoria[c] || 0) + Number(g.monto || 0);\n}\nconst ranking = Object.entries(porCategoria).sort((a, b) => b[1] - a[1]);\nconst hoy = new Date();\nreturn [{\n  json: {\n    fecha: hoy.toISOString().slice(0, 10),\n    periodo: hoy.toISOString().slice(0, 7),\n    cantidad_gastos: gastos.length,\n    total: total,\n    promedio_por_gasto: gastos.length ? Math.round(total / gastos.length) : 0,\n    categoria_top: ranking.length ? ranking[0][0] : 'sin datos',\n    monto_top: ranking.length ? ranking[0][1] : 0,\n    detalle: ranking.map(([c, m]) => c + ': ' + m).join(' | ')\n  }\n}];"
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000004",
+      "name": "Calcular el tablero",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Tablero",
+          "mode": "name"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000005",
+      "name": "Guardar el resumen",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "tu@email.com",
+        "subject": "=Tablero de gastos · {{ $json.periodo }}",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Cierre del día {{ $json.fecha }}.</p>\n<table cellpadding=\"6\" style=\"border-collapse:collapse;font-size:14px\">\n  <tr><td><strong>Gastos registrados</strong></td><td>{{ $json.cantidad_gastos }}</td></tr>\n  <tr><td><strong>Total del día</strong></td><td>${{ $json.total }}</td></tr>\n  <tr><td><strong>Promedio por gasto</strong></td><td>${{ $json.promedio_por_gasto }}</td></tr>\n  <tr><td><strong>Categoría más pesada</strong></td><td>{{ $json.categoria_top }} (${{ $json.monto_top }})</td></tr>\n</table>\n<p style=\"margin-top:14px\"><strong>Detalle por categoría:</strong><br>{{ $json.detalle }}</p>\n<p>Si un número no cierra, revisa la pestaña `Gastos`: casi siempre es una fila sin categoría o un monto con puntos.</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000006",
+      "name": "Enviar el tablero",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M09 · Tablero de gastos\n\n**Qué hace**\n1. Todos los días a las 20 h lee la pestaña `Gastos`.\n2. Un Code node suma totales, promedios y ranking por categoría.\n3. Guarda una fila en la pestaña `Tablero` (histórico) y manda el resumen por email.\n\n**Credenciales**\n- Google Sheets OAuth2.\n- Gmail OAuth2.\n\n**Qué reemplazar**\n- `PEGA_AQUI_EL_ID_DE_TU_PLANILLA`.\n- `tu@email.com`.\n- Encabezados de `Gastos`: `fecha | proveedor | categoria | monto | medio_pago | notas` (los mismos del M01).\n- Encabezados de `Tablero`: `fecha | periodo | cantidad_gastos | total | promedio_por_gasto | categoria_top | monto_top | detalle`.\n\n**Para que sea un tablero de ahorro de verdad**\n- Suma una columna `horas_ahorradas` por automatización y multiplicá por el costo hora del equipo (M01).\n- Guardá una fila por corrida: en tres semanas tienes la serie para graficar.\n- Ojo con los montos como texto: si Sheets devuelve `\"45.000\"` con punto, `Number()` lo toma como 45. Formateá la columna como número en la planilla.\n\n**Datos**\nProbá con `datos/gastos-ejemplo.csv` importado en una hoja `Gastos`.",
+        "height": 520,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b1a1c009-0000-4000-8000-000000000007",
+      "name": "Cómo usar el tablero",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -100
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cierre diario a las 20": {
+      "main": [
+        [
+          {
+            "node": "Preparar el periodo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar el periodo": {
+      "main": [
+        [
+          {
+            "node": "Leer los gastos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer los gastos": {
+      "main": [
+        [
+          {
+            "node": "Calcular el tablero",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular el tablero": {
+      "main": [
+        [
+          {
+            "node": "Guardar el resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar el resumen": {
+      "main": [
+        [
+          {
+            "node": "Enviar el tablero",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c009-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

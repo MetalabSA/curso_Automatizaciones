@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puesta a punto · Antes de la clase 1 — Curso Automatiza</title>
+<meta name="description" content="Módulo 0: crea tu cuenta de n8n, conecta Google, genera tu API key de IA y deja todo listo para la primera clase.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="empezar" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Módulo 0 · Antes de la clase 1</p>
+    <h1>Puesta a punto</h1>
+    <p class="lead">Treinta minutos ahora te ahorran una hora de tropiezo en la primera clase. Deja listas las cuentas, la conexión con Google y una API key con límite de gasto.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">⏱ 30–45 minutos</li>
+      <li class="chip">🎯 Nivel cero</li>
+      <li class="chip">🧰 n8n + Google + IA</li>
+      <li class="chip chip--salvia">No se entrega: se necesita</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">Qué necesitas al terminar</p>
+      <ul style="margin-bottom:0">
+        <li>Una cuenta de n8n funcionando (Cloud o local).</li>
+        <li>Google conectado para Sheets y Gmail.</li>
+        <li>Una API key de OpenAI o Gemini, con límite de gasto.</li>
+        <li>Una planilla de práctica y un workflow de prueba ejecutado.</li>
+      </ul>
+    </div>
+
+    <h2>1. Elige cómo vas a usar n8n</h2>
+    <p>Hay dos caminos y los dos sirven para el curso. Elige uno y no cambies a mitad de camino salvo que tengas un problema.</p>
+    <div class="compare">
+      <div class="compare__col compare__col--good">
+        <h4>n8n Cloud · recomendado para empezar</h4>
+        <ul>
+          <li>No instalas nada: entras por el navegador.</li>
+          <li>Prueba de 14 días con 1.000 ejecuciones y sin tarjeta.</li>
+          <li>Las credenciales de Google y las URLs públicas funcionan sin configurar nada.</li>
+          <li>Cuando termina la prueba, puedes pasar a self-hosted o a un plan pago.</li>
+        </ul>
+      </div>
+      <div class="compare__col">
+        <h4>Self-hosted · gratis para siempre</h4>
+        <ul>
+          <li>Corre en tu computadora o en un servidor con Docker.</li>
+          <li>Sin límite de ejecuciones; pagas el servidor si lo subes a la nube.</li>
+          <li>Más control y más mantenimiento: backups, actualizaciones, HTTPS.</li>
+          <li>En n8n 3.x la instalación es solo con Docker (ya no hay paquete npm).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout--warn">
+      <p class="callout__title">La decisión práctica</p>
+      <p>Si nunca usaste Docker, empieza con Cloud. Si ya tienes Docker y te gusta el control, self-hosted. El curso funciona igual en los dos; lo único que cambia es dónde vive tu instancia y cómo se conectan los webhooks.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Crea tu cuenta de n8n</h2>
+    <h3>Opción Cloud</h3>
+    <ol class="steps">
+      <li><strong>Entra a n8n.io y crea la cuenta</strong><p>Registrate con tu email. No hace falta tarjeta para la prueba. Guarda la URL de tu instancia: algo como <code class="inline">https://tu-nombre.app.n8n.cloud</code>.</p></li>
+      <li><strong>Crea tu primer workflow</strong><p>Click en <em>New workflow</em>. Vas a ver el lienzo vacío y el botón para agregar el primer nodo.</p></li>
+      <li><strong>Verifica que guarda</strong><p>Renombralo como <code class="inline">Prueba · mi primer workflow</code> y recarga la página. Si sigue ahí, todo bien.</p></li>
+    </ol>
+
+    <h3>Opción self-hosted con Docker</h3>
+    <p>Necesitas Docker Desktop (Mac/Windows) o Docker Engine (Linux). Con Docker corriendo, ejecuta en una terminal:</p>
+    <div class="prompt">
+      <div class="code__bar"><span>Terminal · n8n local</span><button class="copy" data-copy="#docker-cmd">Copiar</button></div>
+      <pre><code id="docker-cmd">docker volume create n8n_data
+
+docker run -it --rm --name n8n \
+  -p 5678:5678 \
+  -v n8n_data:/home/node/.n8n \
+  docker.n8n.io/n8nio/n8n</code></pre>
+    </div>
+    <p>Abre <code class="inline">http://localhost:5678</code> y crea tu usuario. Los datos quedan en el volumen <code class="inline">n8n_data</code>: si borras el contenedor, el volumen sigue ahí. Para actualizar, baja la imagen nueva y vuelve a correr el mismo comando.</p>
+    <div class="callout callout--danger">
+      <p class="callout__title">No expongas tu n8n local a internet sin protegerlo</p>
+      <p>Si necesitas que un servicio externo (WhatsApp, un formulario) llame a tu instancia, vas a tener que publicarla con HTTPS y autenticación. Para las primeras semanas, Cloud evita ese problema. Nunca abras el puerto 5678 directo a internet.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Conecta Google</h2>
+    <p>Vamos a usar Google Sheets para guardar datos y Gmail para enviar correos. n8n se conecta con OAuth: le das permiso a una aplicación, no tu contraseña.</p>
+    <ol class="steps">
+      <li><strong>Crea una planilla de práctica</strong><p>En Google Sheets, crea <code class="inline">Curso · Prácticas</code> y una pestaña llamada <code class="inline">Prueba</code> con dos columnas: <code class="inline">fecha</code> y <code class="inline">mensaje</code>.</p></li>
+      <li><strong>Agrega un nodo de Google Sheets</strong><p>En n8n, agrega el nodo y abre <em>Credential to connect with</em> → <em>Create new credential</em>. n8n te va a mostrar un botón para iniciar sesión con Google.</p></li>
+      <li><strong>Autoriza con la cuenta correcta</strong><p>Usa la cuenta del negocio, no una personal que después vas a abandonar. Si la pantalla dice “Google no verificó esta app”, es normal en proyectos propios: continúa con los permisos que correspondan.</p></li>
+      <li><strong>Prueba una lectura</strong><p>Selecciona la planilla y la pestaña. Ejecuta el nodo con un disparador manual: si devuelve las filas (aunque estén vacías), la conexión funciona.</p></li>
+    </ol>
+    <div class="callout callout--tip">
+      <p class="callout__title">Si la conexión falla</p>
+      <p>Revisa que estés logueado con una sola cuenta de Google en el navegador, que la planilla sea tuya o esté compartida, y que el ID de la planilla sea el correcto. En self-hosted, la URL de callback debe coincidir con la configuración de OAuth.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. Genera tu API key de IA (y pon un límite)</h2>
+    <p>Una cosa es ChatGPT, la aplicación donde conversas. Otra muy distinta es la <strong>API</strong>: la puerta para que tus flujos llamen al modelo sin una persona escribiendo. La API se paga por uso, no por mes, y en las prácticas del curso vas a gastar centavos o pocos dólares.</p>
+
+    <div class="compare">
+      <div class="compare__col compare__col--good">
+        <h4>OpenAI</h4>
+        <ul>
+          <li>Crea cuenta en <a href="https://platform.openai.com/" target="_blank" rel="noopener">platform.openai.com</a>.</li>
+          <li>API keys → <em>Create new secret key</em>. Copiala una sola vez y guardala en un lugar seguro.</li>
+          <li>Configura <em>Billing → Limits</em> con un tope mensual bajo (por ejemplo, USD 5) para empezar.</li>
+          <li>Modelo económico para practicar; el curso te indica cuál usar en cada módulo.</li>
+        </ul>
+      </div>
+      <div class="compare__col">
+        <h4>Google Gemini</h4>
+        <ul>
+          <li>Entra a <a href="https://aistudio.google.com/" target="_blank" rel="noopener">aistudio.google.com</a> con tu cuenta de Google.</li>
+          <li><em>Get API key</em> → crear clave en un proyecto.</li>
+          <li>Tiene capa gratuita con límites de uso; ideal si no quieres poner tarjeta.</li>
+          <li>Los límites y modelos cambian: revisalos en la documentación el día de la clase.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout--danger">
+      <p class="callout__title">Nunca pegues la API key en un workflow, un Sheet o un chat</p>
+      <p>Va siempre en <em>Credentials</em> de n8n. Si se filtra, revocala y genera otra. Tampoco la subas a GitHub: los repos públicos son escaneados por bots en minutos.</p>
+    </div>
+
+    <h3>Costos de referencia (diciembre 2026)</h3>
+    <p>Los precios cambian seguido. Estos valores sirven para dimensionar, no para memorizar:</p>
+    <div class="table-wrap">
+      <table class="table table--compact">
+        <thead><tr><th>Servicio</th><th>Referencia</th><th>Qué implica para el curso</th></tr></thead>
+        <tbody>
+          <tr><td>n8n Cloud</td><td>Prueba 14 días, 1.000 ejecuciones, sin tarjeta</td><td>Alcanza para los primeros módulos.</td></tr>
+          <tr><td>n8n self-hosted</td><td>Gratis (licencia fair-code, uso interno)</td><td>Sin tope de ejecuciones; pagas tu servidor.</td></tr>
+          <tr><td>OpenAI API</td><td>Modelos económicos desde ~USD 0,10 por millón de tokens de entrada</td><td>Las prácticas completas cuestan menos que un café.</td></tr>
+          <tr><td>Gemini API</td><td>Capa gratuita + modelos Flash económicos</td><td>Opción sin tarjeta para practicar.</td></tr>
+          <tr><td>Embeddings</td><td>~USD 0,02 por millón de tokens</td><td>Indexar cientos de documentos cuesta centavos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small>Fuente: páginas de pricing oficiales relevadas en diciembre de 2026. Verifica antes de dictar.</small></p>
+  </section>
+
+  <section class="section">
+    <h2>5. Tu primera prueba de fuego</h2>
+    <p>Antes de la clase 1, haz este mini flujo. No importa si no entiendes cada nodo: el objetivo es comprobar que las piezas están conectadas.</p>
+    <ol class="steps">
+      <li><strong>Manual Trigger → Edit Fields</strong><p>Agrega los dos nodos y conectalos. En Edit Fields crea un campo <code class="inline">mensaje</code> con el texto “Hola, estoy listo”.</p></li>
+      <li><strong>Google Sheets → Append Row</strong><p>Apunta a tu planilla de práctica y mapea <code class="inline">fecha</code> con <code class="inline">{{ $now.toFormat('yyyy-MM-dd') }}</code> y <code class="inline">mensaje</code> con el campo anterior.</p></li>
+      <li><strong>Ejecuta</strong><p>Click en <em>Execute workflow</em>. Si aparece una fila nueva en la planilla, estás listo para la semana 1.</p></li>
+    </ol>
+    <div class="prompt">
+      <div class="code__bar"><span>Expresión de fecha</span><button class="copy" data-copy="#fecha-expr">Copiar</button></div>
+      <pre><code id="fecha-expr">{{ $now.toFormat('yyyy-MM-dd') }}</code></pre>
+    </div>
+  </section>
+
+  <section class="section task-box">
+    <div class="task-box__head">
+      <div>
+        <span class="task-box__label">Checklist de puesta a punto</span>
+        <h2 style="margin-top:10px">Antes de la clase 1</h2>
+      </div>
+      <span class="task-progress">0 de 7 pasos marcados</span>
+    </div>
+    <p>No avances al módulo 1 hasta tener estos siete puntos resueltos. Si algo no sale, escribe en el grupo con una captura del error.</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-task="m0-t1"><span>Cuenta de n8n creada y workflow de prueba guardado.</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t2"><span>Planilla “Curso · Prácticas” con la pestaña “Prueba”.</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t3"><span>Google conectado en n8n (Sheets y Gmail).</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t4"><span>API key creada y guardada en un lugar seguro.</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t5"><span>Límite de gasto configurado (o capa gratuita verificada).</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t6"><span>Mini flujo ejecutado con una fila nueva en la planilla.</span></label></li>
+      <li><label><input type="checkbox" data-task="m0-t7"><span>Captura del workflow guardada para mostrar en clase.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Problemas frecuentes</h2>
+    <details class="acc" open>
+      <summary>“No tengo tarjeta para la API”</summary>
+      <div class="acc__body"><p>Usa Gemini en AI Studio: tiene capa gratuita con límites. Para el curso alcanza. Si más adelante necesitas OpenAI, puedes cargar crédito mínimo cuando lo veas necesario.</p></div>
+    </details>
+    <details class="acc">
+      <summary>“Me da miedo que me cobren de más”</summary>
+      <div class="acc__body"><p>Configura un límite mensual bajo en el panel del proveedor y revisa el consumo una vez por semana. En n8n, evita dejar workflows con IA activos en loop y pon límites de iteraciones en los agentes (módulo 6).</p></div>
+    </details>
+    <details class="acc">
+      <summary>“Docker no arranca”</summary>
+      <div class="acc__body"><p>Verifica que Docker Desktop esté corriendo antes del comando y que el puerto 5678 esté libre. En Mac con chip Apple, la imagen correcta es la multiplataforma; no hace falta build local.</p></div>
+    </details>
+    <details class="acc">
+      <summary>“No veo el nodo de Google Sheets”</summary>
+      <div class="acc__body"><p>Busca “Google Sheets” en el buscador de nodos. Si no aparece, actualiza la instancia o revisa que estés en la versión 3.x. En Cloud siempre está disponible.</p></div>
+    </details>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Listo</p>
+      <p>Cuando termines, ve al <a href="modulos/01-fundamentos.html">módulo 1</a>. Vas a empezar por el mapa mental y terminar con tu primer flujo real. No necesitas saber nada más que lo que acabas de configurar.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn-arrow" href="modulos/01-fundamentos.html">Empezar el módulo 1</a>
+      <a class="btn btn--ghost" href="quick-wins.html">Hacer la Semana 0 (opcional)</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

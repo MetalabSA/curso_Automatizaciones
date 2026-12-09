@@ -1,0 +1,343 @@
+{
+  "name": "M07 · Agente de Telegram con aprobación humana",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000001",
+      "name": "Mensaje de Telegram",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Eres el asistente de pedidos de Vereda Café en Telegram. Respondes en español LATAM, cálido y breve (máximo 90 palabras).\n\nHerramientas:\n- `estado_pedido`: busca el pedido por código (formato VC-2026-0000) en la planilla. Si el cliente no lo da, pídelo.\n- `escalar_a_humano`: avisa al equipo por email. Úsala si el reclamo es grave, si hay un error nuestro o si el cliente lo pide.\n\nReglas:\n- No inventes estados, fechas de entrega ni reintegros. Si la planilla no tiene el pedido, decilo y ofrece revisar el código.\n- Si el caso necesita una decisión (reposición, descuento, devolución de dinero), preparas la respuesta pero **no la envías**: el flujo la manda a aprobación de una persona.\n- No pidas datos de tarjetas, claves ni documentos.",
+          "maxIterations": 8
+        }
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000002",
+      "name": "Agente de pedidos",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna"
+        },
+        "options": {}
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000003",
+      "name": "Modelo del agente",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        20,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Mensaje de Telegram').first().json.message.chat.id }}",
+        "contextWindowLength": 12
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000004",
+      "name": "Memoria por chat",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Busca un pedido por su código en la pestaña Pedidos y devuelve estado, producto, total y link de seguimiento.",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "pedido_id",
+              "lookupValue": "={{ $fromAI('pedido_id', 'Código del pedido, con formato VC-2026-0000', 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000005",
+      "name": "Estado del pedido",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        300,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Envía un email al equipo con el resumen del caso. Úsala cuando el reclamo sea grave o el cliente pida hablar con una persona.",
+        "sendTo": "tu@email.com",
+        "subject": "=Telegram · caso de {{ $fromAI('email_cliente', 'Email o usuario de Telegram del cliente', 'string') }}",
+        "emailType": "text",
+        "message": "=Caso escalado desde Telegram.\n\nCliente: {{ $fromAI('email_cliente', 'Email o usuario de Telegram del cliente', 'string') }}\nPedido: {{ $fromAI('pedido_id', 'Código de pedido si lo hay', 'string') }}\nUrgencia: {{ $fromAI('urgencia', 'alta, media o baja', 'string') }}\nResumen: {{ $fromAI('resumen', 'Qué pasó y qué se intentó', 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000006",
+      "name": "Escalar a una persona",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "tu@email.com",
+        "subject": "=Aprobación: respuesta a {{ $('Mensaje de Telegram').first().json.message.from.first_name }}",
+        "emailType": "text",
+        "message": "=Llegó una consulta que el agente no puede cerrar solo.\n\nCliente: {{ $('Mensaje de Telegram').first().json.message.from.first_name }} (@{{ $('Mensaje de Telegram').first().json.message.from.username }})\nPregunta: {{ $('Mensaje de Telegram').first().json.message.text }}\n\nBorrador de respuesta:\n{{ $('Agente de pedidos').first().json.output }}\n\nElegí \"Enviar al cliente\" para mandarlo por Telegram, o \"No enviar\" para que lo tome una persona.",
+        "resource": "message",
+        "operation": "sendAndWait",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Enviar al cliente",
+            "disapproveLabel": "No enviar"
+          }
+        },
+        "options": {}
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000007",
+      "name": "Pedir aprobación a Camila",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000008",
+      "name": "¿Aprobó el envío?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Mensaje de Telegram').first().json.message.chat.id }}",
+        "text": "={{ $('Agente de pedidos').first().json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000009",
+      "name": "Responder al cliente",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Mensaje de Telegram').first().json.message.chat.id }}",
+        "text": "Gracias por la paciencia. Una persona del equipo está revisando tu caso y te escribe hoy antes de las 18 h.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000010",
+      "name": "Avisar que lo toma una persona",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M07 · Agente en Telegram con aprobación\n\n**Flujo**\n1. Llega un mensaje de Telegram.\n2. El AI Agent responde con memoria por chat (12 mensajes) y la tool de pedidos.\n3. Si la respuesta necesita decisión humana, se manda un email a Camila con el borrador y el workflow **se pausa** (Gmail → *Send and Wait for Response*).\n4. Si Camila aprueba, el texto sale por Telegram. Si rechaza, el cliente recibe un aviso de derivación.\n\n**Credenciales**\n- Telegram → token de @BotFather.\n- Gmail, Google Sheets, OpenAI.\n\n**Qué reemplazar**\n- `PEGA_AQUI_EL_ID_DE_TU_PLANILLA`, `tu@email.com`.\n- El `chatId` no hace falta: sale del trigger.\n\n**Ojo con la aprobación**\n- La operación *Send and Wait* necesita que la instancia tenga una URL pública (`WEBHOOK_URL`) para recibir la respuesta. En n8n Cloud funciona sin tocar nada; en self-hosted, revisa esa variable.\n- Si tu versión no muestra *Send and Wait* en Gmail, usa el nodo **Telegram → Send and Wait** y aprobá desde el chat del equipo.\n- Una ejecución en espera consume tiempo: define un límite en *Options → Limit Wait Time* (por ejemplo, 8 horas) para que no quede colgada.\n- Para producción: sesión por chat, logs de aprobación (el campo `respondedAt` de la respuesta) y un canal de respaldo si Gmail falla.\n\n**Prueba con un chat de prueba**, nunca con el número de un cliente real.",
+        "height": 560,
+        "width": 460,
+        "color": 5
+      },
+      "id": "b1a1c007-0000-4000-8000-000000000011",
+      "name": "Cómo funciona y qué cuidar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Mensaje de Telegram": {
+      "main": [
+        [
+          {
+            "node": "Agente de pedidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo del agente": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente de pedidos",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria por chat": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente de pedidos",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Estado del pedido": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de pedidos",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalar a una persona": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de pedidos",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente de pedidos": {
+      "main": [
+        [
+          {
+            "node": "Pedir aprobación a Camila",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir aprobación a Camila": {
+      "main": [
+        [
+          {
+            "node": "¿Aprobó el envío?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Aprobó el envío?": {
+      "main": [
+        [
+          {
+            "node": "Responder al cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar que lo toma una persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c007-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

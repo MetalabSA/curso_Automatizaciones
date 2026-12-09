@@ -1,0 +1,369 @@
+{
+  "name": "M02 · Leads del formulario al CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Vereda Café · Contacto",
+        "formDescription": "Dejanos tus datos y te respondemos en menos de un día hábil.",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "text",
+              "fieldLabel": "Nombre",
+              "fieldName": "nombre",
+              "requiredField": true
+            },
+            {
+              "fieldType": "email",
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Me interesa",
+              "fieldName": "interes",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "minorista"
+                  },
+                  {
+                    "option": "mayorista"
+                  },
+                  {
+                    "option": "suscripcion"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Mensaje",
+              "fieldName": "mensaje",
+              "requiredField": false
+            },
+            {
+              "fieldType": "text",
+              "fieldLabel": "Teléfono",
+              "fieldName": "telefono",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {
+          "path": "vereda-contacto"
+        }
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000001",
+      "name": "Formulario de contacto",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -140,
+        0
+      ],
+      "webhookId": "9c2f4a10-0002-4f3a-9d21-2b7c4e6a1001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "id_lead",
+              "value": "={{ 'LEAD-' + $now.toMillis() }}",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "fecha_alta",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "nombre",
+              "value": "={{ $json.nombre.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "email",
+              "value": "={{ $json.email.toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "telefono",
+              "value": "={{ $json.telefono || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "interes",
+              "value": "={{ $json.interes }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "mensaje",
+              "value": "={{ $json.mensaje || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "origen",
+              "value": "formulario",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "estado",
+              "value": "nuevo",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000002",
+      "name": "Normalizar el lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^@\\s]+@[^@\\s]+\\.[a-zA-Z]{2,}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000003",
+      "name": "¿El email es válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000004",
+      "name": "Guardar el lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalizar el lead').first().json.email }}",
+        "subject": "=Bienvenido a Vereda, {{ $('Normalizar el lead').first().json.nombre }}",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Hola {{ $('Normalizar el lead').first().json.nombre }}:</p>\n<p>Gracias por escribirnos. Ya tenemos tus datos y una persona del equipo te va a responder en menos de un día hábil.</p>\n<p>Mientras tanto, te dejamos dos datos que suelen servir:</p>\n<ul>\n  <li>El catálogo con precios está en <a href=\"https://veredacafe.example/catalogo\">veredacafe.example/catalogo</a>.</li>\n  <li>El envío es gratis en compras desde $60.000 y en CABA/GBA llega en 24 a 48 horas hábiles.</li>\n</ul>\n<p>Si tu consulta es por un pedido en curso, responde este correo con el número (formato VC-2026-0000).</p>\n<p>Que tengas un buen día,<br>Equipo Vereda Café</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000005",
+      "name": "Email de bienvenida",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        740,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Normalizar el lead').first().json.interes }}",
+              "rightValue": "mayorista",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000006",
+      "name": "¿Es mayorista?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "tu@email.com",
+        "subject": "=Lead mayorista: {{ $('Normalizar el lead').first().json.nombre }}",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p><strong>Entró un lead mayorista por el formulario.</strong></p>\n<ul>\n  <li>Nombre: {{ $('Normalizar el lead').first().json.nombre }}</li>\n  <li>Email: {{ $('Normalizar el lead').first().json.email }}</li>\n  <li>Mensaje: {{ $('Normalizar el lead').first().json.mensaje }}</li>\n  <li>Fecha: {{ $('Normalizar el lead').first().json.fecha_alta }}</li>\n</ul>\n<p>Responder hoy: los leads mayoristas se enfrían rápido.</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000007",
+      "name": "Aviso interno a operaciones",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1180,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M02 · Del formulario al CRM\n\n**Qué hace**\n1. Recibe nombre, email, interés y mensaje desde un formulario público.\n2. Normaliza los datos (email en minúsculas, fecha, canal y estado).\n3. Valida el email con una expresión regular.\n4. Guarda el lead en la pestaña `Leads`.\n5. Manda un email de bienvenida.\n6. Si el interés es `mayorista`, avisa a la casilla interna.\n\n**Credenciales**\n- Google Sheets → OAuth2.\n- Gmail → OAuth2 (la misma cuenta de Google sirve para las dos).\n\n**Qué reemplazar**\n- `PEGA_AQUI_EL_ID_DE_TU_PLANILLA` en *Guardar el lead*.\n- `tu@email.com` en *Aviso interno*.\n- Crea la pestaña `Leads` con los encabezados exactos:\n  `id_lead | fecha_alta | nombre | email | telefono | interes | mensaje | origen | estado`.\n\n**Ojo**\n- La salida **false** del IF de email queda sin conectar: el lead inválido se descarta. Conéctala a una hoja `Descartados` si quieres el circuito completo del módulo.\n- El formulario funciona con la URL de prueba mientras editás y con la de producción cuando activás el workflow.\n- Prueba con datos ficticios antes de publicar el formulario en tu sitio.",
+        "height": 520,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b1a1c002-0000-4000-8000-000000000008",
+      "name": "Cómo usar este workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -20
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formulario de contacto": {
+      "main": [
+        [
+          {
+            "node": "Normalizar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar el lead": {
+      "main": [
+        [
+          {
+            "node": "¿El email es válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿El email es válido?": {
+      "main": [
+        [
+          {
+            "node": "Guardar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar el lead": {
+      "main": [
+        [
+          {
+            "node": "Email de bienvenida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email de bienvenida": {
+      "main": [
+        [
+          {
+            "node": "¿Es mayorista?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es mayorista?": {
+      "main": [
+        [
+          {
+            "node": "Aviso interno a operaciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c002-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

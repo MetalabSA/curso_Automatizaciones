@@ -1,0 +1,231 @@
+{
+  "name": "M05 · Asistente RAG con citas",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000001",
+      "name": "Chat con Vereda Responde",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        -180
+      ],
+      "webhookId": "9c2f4a10-0005-4f3a-9d21-2b7c4e6a1005"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "Eres el asistente de Vereda Café. Respondes en español LATAM, con tono cálido y directo, en un máximo de 120 palabras.\n\nReglas:\n1. Antes de responder, usa SIEMPRE la herramienta `faq_vereda`. No contestes de memoria.\n2. Cita el documento del que sale cada dato entre corchetes: [FAQ], [Catálogo] o [Políticas]. Si la herramienta devuelve fragmentos, cita el título del documento.\n3. Si la respuesta no está en la base, decilo con claridad: \"Eso no está en la información que tengo\". Ofrece escribir a hola@veredacafe.example.\n4. No inventes precios, plazos, stock ni políticas. No prometas descuentos.\n5. No pidas datos personales ni de tarjetas. Para un reclamo de pedido, pide el código VC-2026-0000 y deriva al equipo.",
+          "maxIterations": 5
+        }
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000002",
+      "name": "Asistente con citas",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        240,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6-luna"
+        },
+        "options": {}
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000003",
+      "name": "Modelo de chat",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vereda-faq"
+        },
+        "toolName": "faq_vereda",
+        "toolDescription": "Busca en las preguntas frecuentes, el catálogo y las políticas de Vereda Café. Úsala siempre antes de responder sobre envíos, precios, stock, devoluciones, suscripción, mayorista o datos de contacto."
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000004",
+      "name": "FAQ en memoria (consulta)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000005",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1,
+      "position": [
+        60,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b1a1c005-0000-4000-8000-000000000006",
+      "name": "Cargar la FAQ (una vez)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "jsonMode": "expressionData",
+        "jsonData": "DOCUMENTO: FAQ de Vereda Café\n\nENVÍOS. CABA y GBA: 24 a 48 horas hábiles, $4.900. Interior del país: 3 a 5 días hábiles, $7.400. Envío gratis desde $60.000. La suscripción incluye el envío. Retiro en el local de Palermo (Costa Rica 4720), lunes a viernes de 9 a 18 h y sábados de 10 a 14 h.\n\nPEDIDOS. Cada pedido tiene un código con formato VC-2026-0000 y un link de seguimiento que llega por email al despachar. Si el seguimiento no se movió en 48 horas hábiles, escribir a hola@veredacafe.example.\n\nSUSCRIPCIÓN. Planes: Descubrimiento 250 g $10.900 por mes; Clásica 500 g $18.500 por mes; Pareja 1 kg $34.000 por mes. Cobro el día 5, despacho el día 10. Se puede pausar hasta dos meses o cancelar antes del día 4, sin penalidad.\n\nCAFÉS. Etiopía Guji 250 g $12.900 y 500 g $23.900: tueste claro, jazmín, durazno y miel, ideal para filtro. Colombia Huila 250 g $10.500 y 500 g $19.500: panela, naranja y cacao, versátil y bueno con leche. Blend Vereda 500 g $15.500: chocolate y avellana, para espresso diario. Descafeinado 250 g $13.500: proceso suizo con agua, menos del 0,1 % de cafeína.\n\nDEVOLUCIONES. Producto sin abrir: 30 días. Producto dañado o equivocado: se repone sin costo con una foto del paquete, en 48 horas hábiles. Café abierto no se acepta salvo defecto comprobable. Reembolsos en 10 días hábiles al medio de pago original.\n\nMAYORISTA. Mínimo 10 kg por mes, 25 % de descuento sobre lista (30 % desde 20 kg), factura A y B, cuenta corriente a 30 días con aprobación, entrega semanal en CABA y GBA, capacitación de dos horas para el equipo de barra.\n\nPAGOS Y DATOS. Mercado Pago, tarjetas, transferencia (5 % de descuento desde $30.000) y efectivo en el local. Los datos se usan solo para pedidos y newsletter; no se venden a terceros.\n\nCONTACTO. hola@veredacafe.example, WhatsApp +54 9 11 5555-0142, lunes a viernes de 9 a 18 h."
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000007",
+      "name": "Documento de la FAQ",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vereda-faq"
+        }
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000008",
+      "name": "FAQ en memoria (carga)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M05 · Vereda Responde (RAG)\n\n**Cómo funciona**\n- La rama de abajo (Manual Trigger) convierte el texto de la FAQ en embeddings y lo guarda en el **Simple Vector Store** con la clave `vereda-faq`.\n- La rama de arriba atiende el chat. El agente tiene una sola herramienta, *FAQ en memoria (consulta)*, que busca en ese mismo índice.\n- El prompt obliga a citar: `[FAQ]`, `[Catálogo]`, `[Políticas]`. Si no encuentra la respuesta, lo dice y deriva por email.\n\n**Pasos**\n1. Conectá la API key de OpenAI en *Modelo de chat* y en *Embeddings OpenAI*.\n2. Ejecutá **una vez** la rama de carga (*Execute step* en el Manual Trigger).\n3. Abrí el chat y preguntá: \"¿cuánto tarda el envío a Córdoba?\", \"¿puedo pausar la suscripción?\", \"¿hacen factura A?\".\n\n**Importante**\n- El Simple Vector Store vive **en memoria**: si reiniciás n8n, vuelve a ejecutar la carga. Es una demo, no producción.\n- El texto de la FAQ está pegado en *Documento de la FAQ* para que la demo funcione sin credenciales de Drive.\n\n**Cómo pasarlo a Supabase / pgvector**\n1. Crea un proyecto en Supabase y habilitá la extensión `vector`.\n2. Reemplazá la rama de carga por **Supabase → Insert Documents** (o Postgres pgvector) con una tabla para todos los documentos.\n3. Cambia la herramienta del agente por **Supabase → Retrieve as Tool** (o un `Vector Store Retriever`).\n4. Cargá `faq-vereda.md`, `catalogo-vereda.md` y `politicas-vereda.md` desde Google Drive con un trigger.\n5. Medí precisión con 20 preguntas y su respuesta esperada antes de publicarlo.\n\n**Datos**\nLas preguntas de prueba son ficticias. No cargues documentos con datos personales de clientes reales.",
+        "height": 620,
+        "width": 460,
+        "color": 5
+      },
+      "id": "b1a1c005-0000-4000-8000-000000000009",
+      "name": "Demo de RAG + cómo pasarlo a producción",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -220
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat con Vereda Responde": {
+      "main": [
+        [
+          {
+            "node": "Asistente con citas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo de chat": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Asistente con citas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ en memoria (consulta)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Asistente con citas",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "FAQ en memoria (consulta)",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "FAQ en memoria (carga)",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar la FAQ (una vez)": {
+      "main": [
+        [
+          {
+            "node": "FAQ en memoria (carga)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documento de la FAQ": {
+      "ai_document": [
+        [
+          {
+            "node": "FAQ en memoria (carga)",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c005-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

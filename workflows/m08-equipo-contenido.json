@@ -1,0 +1,274 @@
+{
+  "name": "M08 · Equipo de contenido semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000001",
+      "name": "Cada lunes a las 9",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "tema",
+              "value": "Cómo elegir tu primer café de especialidad",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "publico",
+              "value": "Personas que toman café en casa y quieren salir del supermercado",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "formato",
+              "value": "carrusel de Instagram + newsletter",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "tono",
+              "value": "cálido, claro, sin tecnicismos; una idea por slide",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "objetivo",
+              "value": "Que reserven el Kit de cata para fin de año",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000002",
+      "name": "Armar el brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        60,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tema: {{ $json.tema }}\nPúblico: {{ $json.publico }}\nFormato: {{ $json.formato }}\nObjetivo: {{ $json.objetivo }}\n\nInvestigá el tema y devolvé:\n1. Cinco datos o ángulos poco obvios, con una línea de contexto cada uno.\n2. Tres mitos o errores frecuentes del público.\n3. Una fuente o referencia verificable por dato (si no tienes fuente, marcala como \"sin verificar\").\nNo escribas el contenido todavía: solo el material de investigación.",
+        "options": {
+          "systemMessage": "Eres investigador de contenido de una tostaduría de café de especialidad. Priorizás precisión sobre originalidad: si un dato no lo puedes sostener, lo marcás como no verificado."
+        }
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000003",
+      "name": "1. Investigador",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Brief: {{ $('Armar el brief').first().json.tema }}\nPúblico: {{ $('Armar el brief').first().json.publico }}\nFormato: {{ $('Armar el brief').first().json.formato }}\nTono: {{ $('Armar el brief').first().json.tono }}\nObjetivo: {{ $('Armar el brief').first().json.objetivo }}\n\nMaterial del investigador:\n{{ $json.output }}\n\nEscribe el borrador completo: título, texto por slide (máximo 40 palabras por slide), CTA final y asunto del newsletter. Usá solo los datos verificados.",
+        "options": {
+          "systemMessage": "Eres redactor de Vereda Café. Escribes en español LATAM, cálido y concreto. No inventás datos: si falta información, la omitís. Nunca prometés que un café 'es el mejor'."
+        }
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000004",
+      "name": "2. Redactor",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Revisa este borrador de contenido para Vereda Café.\n\nBorrador:\n{{ $json.output }}\n\nDevolvé la versión final con:\n1. Los cambios aplicados (sin explicarlos).\n2. Un checklist de 5 puntos al final: claridad, tono de marca, datos verificables, CTA, largo.\nSi algo no se puede verificar, quitá la afirmación en lugar de suavizarla.",
+        "options": {
+          "systemMessage": "Eres editor de marca. Tu trabajo es recortar, ordenar y frenar cualquier afirmación que no se pueda sostener. Preferís una frase menos vendedora y verdadera."
+        }
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000005",
+      "name": "3. Editor",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "options": {}
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000006",
+      "name": "Modelo del equipo",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Para aprobar: {{ $('Armar el brief').first().json.tema }}",
+        "emailType": "text",
+        "message": "Hola Camila:\n\nEl equipo de contenido terminó la pieza de esta semana. Quedó como borrador para que la revises antes de publicar.\n\nBrief: {{ $('Armar el brief').first().json.tema }}\nFormato: {{ $('Armar el brief').first().json.formato }}\nObjetivo: {{ $('Armar el brief').first().json.objetivo }}\n\n--- VERSIÓN FINAL DEL EDITOR ---\n\n{{ $json.output }}\n\n---\nAprobá respondiendo este correo con \"ok\" o pide cambios en el hilo. Si no hay respuesta antes del jueves, queda como borrador y se retoma la semana siguiente.",
+        "options": {
+          "sendTo": "tu@email.com"
+        }
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000007",
+      "name": "Dejar borrador para aprobación",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M08 · Investigar → escribir → editar\n\n**Flujo**\n1. Lunes 9 h: se arma el brief (tema, público, formato, tono, objetivo).\n2. **Investigador**: busca ángulos, mitos y fuentes. Marca lo que no puede verificar.\n3. **Redactor**: escribe el borrador con el material del investigador.\n4. **Editor**: recorta, controla datos y entrega la versión final con checklist.\n5. Gmail: deja la pieza como **borrador** para que Camila apruebe.\n\n**Credenciales**\n- OpenAI (un modelo para los tres agentes).\n- Gmail OAuth2.\n\n**Qué reemplazar**\n- `tu@email.com` en el borrador.\n- El brief del nodo *Armar el brief*: hoy es un ejemplo fijo. Cambialo por un Google Sheets (`Contenido`) para que el equipo tome la idea de la semana.\n\n**Por qué tres agentes y no uno**\nUn solo prompt hace las tres cosas a la vez y ninguna bien: el investigador prioriza precisión, el redactor claridad y el editor freno. Separarlos también te deja cambiar el modelo de cada paso (el investigador puede usar uno más caro; el editor, uno barato).\n\n**Cómo pasarlo a sub-workflows (lo que viene en el módulo)**\n- Guardá cada agente en su propio workflow, con un **Execute Sub-workflow Trigger** que reciba `tema`, `publico` y `texto_previo`.\n- En este workflow, reemplazá cada AI Agent por un nodo **Execute Workflow** que llame al subflujo.\n- Ventajas: los sub-workflows **no consumen** ejecuciones del plan, se testean por separado y se reutilizan en otros equipos (por ejemplo, el newsletter del módulo 10).\n- Para conectar herramientas externas, suma un **MCP Client Tool** al investigador: le das acceso a búsqueda web o a tu CRM sin escribir código.\n\n**Costo**\nTres llamadas por ejecución, una vez por semana. Es el workflow más barato del curso: el gasto real está en el tiempo de revisión.\n\n**Datos**\nEl brief es de ejemplo. No pongas información confidencial de clientes en el prompt.",
+        "height": 560,
+        "width": 460,
+        "color": 4
+      },
+      "id": "b1a1c008-0000-4000-8000-000000000008",
+      "name": "Cómo funciona el equipo de contenido",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        -120
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cada lunes a las 9": {
+      "main": [
+        [
+          {
+            "node": "Armar el brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar el brief": {
+      "main": [
+        [
+          {
+            "node": "1. Investigador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Investigador": {
+      "main": [
+        [
+          {
+            "node": "2. Redactor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Redactor": {
+      "main": [
+        [
+          {
+            "node": "3. Editor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Editor": {
+      "main": [
+        [
+          {
+            "node": "Dejar borrador para aprobación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modelo del equipo": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "1. Investigador",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "2. Redactor",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "3. Editor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c008-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 3 · IA que trabaja — Curso Automatiza</title>
+<meta name="description" content="Qué es un LLM, cuánto cuesta, cómo se le habla y cómo se mide. Clasifica y extrae datos de correos reales con OpenAI o Gemini en n8n.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="3" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 03 · Semana 3</p>
+      <h1>IA que trabaja</h1>
+      <p class="lead">Un modelo de lenguaje no piensa como una persona: predice texto. Entender eso te permite usarlo para clasificar, extraer y redactar sin confiar a ciegas ni pagar de más.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel inicial</li>
+        <li class="chip">🛠 n8n + OpenAI / Gemini</li>
+        <li class="chip chip--salvia">Tarea: triaje de 20 emails</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li>Un <strong>LLM</strong> predice el siguiente token. No consulta una base de datos ni recuerda la llamada anterior.</li>
+          <li>Todo se mide en <strong>tokens</strong>: entrada, salida y contexto. De ahí sale el costo.</li>
+          <li>Para que sea confiable: instrucciones claras, temperatura baja, salida JSON y casos de prueba.</li>
+          <li>La app de ChatGPT no es la API. La API se factura por uso y es la que conectas a n8n.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Explicar qué hace un modelo de lenguaje y qué no puede hacer.</li>
+        <li>Estimar tokens y costo antes de lanzar el flujo a producción.</li>
+        <li>Escribir prompts con instrucciones de sistema, datos de usuario y ejemplos.</li>
+        <li>Clasificar y extraer datos con salida estructurada en n8n.</li>
+        <li>Medir 20 correos etiquetados a mano y mejorar con evidencia.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Diagnóstico</b><span>¿Qué correos te comen la mañana y qué decisión tomas en cada uno?</span></div></li>
+        <li><span class="t">20′</span><div><b>Cómo funciona un LLM</b><span>Tokens, contexto, temperatura y prompts.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo en vivo</b><span>De la bandeja de entrada a un triaje con borradores.</span></div></li>
+        <li><span class="t">15′</span><div><b>Taller de prompts</b><span>Clasificar, extraer y definir el criterio de error.</span></div></li>
+        <li><span class="t">10′</span><div><b>Medición</b><span>20 correos, una tabla y una decisión.</span></div></li>
+        <li><span class="t">5′</span><div><b>Cierre y tarea</b><span>Qué se entrega y qué viene en la semana 4.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="llm">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>Un autocompletar muy bueno</h2>
+      <p class="dropcap">Un modelo de lenguaje leyó mucho texto y aprendió qué palabra suele seguir a otra. Cuando le pides algo, no busca la respuesta en un archivo: genera la continuación más probable, token por token.</p>
+      <p>Eso explica sus virtudes y sus límites. Es bueno para lenguaje: clasificar, resumir, reescribir, extraer. Es malo para la verdad exacta: fechas, precios, números de pedido. Y no recuerda la llamada anterior: cada ejecución empieza de cero salvo que le pases el historial.</p>
+      <p>El modelo no sabe cuántos pedidos hay ni qué compró Lucía. Si le das el correo, puede decir de qué se trata. Si le pides el estado del pedido sin darle la planilla, va a inventar algo plausible.</p>
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Sofía pidió “un resumen de las ventas de la semana”. El modelo inventó un crecimiento del 18%: no tenía los datos. El error no fue del modelo; fue pedirle un dato que no tenía.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tokens">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>Tokens: la unidad de todo</h2>
+      <p>Cada palabra o pedazo de palabra es un <strong>token</strong>. En español equivale a 3–4 caracteres: 1.500 caracteres son 400–500 tokens. Cobra por tokens de entrada y de salida; la salida cuesta más.</p>
+      <p>El prompt de sistema y los ejemplos se repiten: 500 tokens por 1.000 correos son 500.000 tokens que pagas aunque el correo sea corto. El <strong>contexto</strong> es el techo de lo que el modelo puede ver.</p>
+      <div class="prompt">
+        <div class="code__bar"><span>Fórmula de costo</span><button type="button" class="copy" data-copy="#m3-costo">Copiar</button></div>
+        <pre><code id="m3-costo">Costo = (tokens_entrada / 1.000.000) × precio_entrada
+      + (tokens_salida  / 1.000.000) × precio_salida</code></pre>
+      </div>
+      <p>Ejemplo: 1.000 correos de 400 tokens de entrada y 60 de salida, con <code class="inline">gpt-6-luna</code> (USD 0,10 de entrada y 0,50 de salida por millón, precio de referencia a dic-2026 según la <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">página oficial</a>). Cuesta 0,4 × 0,10 + 0,06 × 0,50 = <strong>USD 0,07</strong>: menos de diez centavos por mil correos.</p>
+      <div class="callout callout--tip">
+        <p class="callout__title">Elige por costo por caso, no por fama</p>
+        <p>Gemini 3.x Flash-Lite tiene free tier con límites para practicar. En producción, compara el costo de 1.000 correos por modelo. Verifica precios en <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">OpenAI</a> y <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="prompts">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Temperatura, sistema y ejemplos</h2>
+      <p>La <strong>temperatura</strong> controla cuánto se arriesga a elegir una palabra menos probable. En 0 repite; en 1 explora. Clasificar y extraer: 0–0.2. Redactar: 0.4–0.7.</p>
+      <p>Separa instrucciones de datos. El <strong>sistema</strong> dice quién es, qué reglas sigue y qué formato devuelve; el <strong>usuario</strong> trae el caso. Si mezclas todo, el modelo confunde una regla con un dato.</p>
+      <div class="prompt">
+        <div class="code__bar"><span>System + user</span><button type="button" class="copy" data-copy="#m3-system">Copiar</button></div>
+        <pre><code id="m3-system">[Sistema]
+Eres el asistente de atención de Vereda Café.
+Respondes en español neutro, breve y cálido.
+No inventes pedidos, fechas ni precios.
+Si falta un dato, escribe "no_encontrado".
+
+[Usuario]
+Correo del cliente:
+{{ $json.text }}
+
+Tarea: clasifica el correo y extrae el número de pedido.</code></pre>
+      </div>
+      <p>Los <strong>ejemplos</strong> (few-shot) muestran formato y criterio mejor que diez adjetivos. Dos o tres alcanzan. Escribe las reglas en positivo: “responde en una frase” supera a “no seas largo”.</p>
+      <div class="prompt">
+        <div class="code__bar"><span>Un ejemplo few-shot</span><button type="button" class="copy" data-copy="#m3-fewshot">Copiar</button></div>
+        <pre><code id="m3-fewshot">Correo: "Pedí el 4 de mayo y todavía no llegó. Mi pedido es VC-2026-1042."
+Salida: {"categoria":"envio","pedido":"VC-2026-1042","urgencia":"alta"}
+
+Correo: "Hola, ¿tienen café en grano para revender? Somos una cafetería."
+Salida: {"categoria":"mayorista","pedido":"","urgencia":"media"}</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="estructurada">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Salida estructurada: de texto a datos</h2>
+      <p>Pedir JSON en el prompt no alcanza. El modelo puede agregar texto, cambiar una clave o inventar un campo. La <strong>salida estructurada</strong> le obliga a un esquema y hace que el resto del flujo pueda confiar en el formato.</p>
+      <p>En n8n tienes dos caminos: <strong>Information Extractor</strong>, con atributos y descripciones; o <strong>Basic LLM Chain</strong> con <strong>Structured Output Parser</strong> y un JSON schema. El segundo da más control; el primero es más rápido.</p>
+      <p>Clasificar elige una etiqueta; extraer saca campos; resumir condensa. Si puedes separarlas, cada paso se mide mejor y falla más claro.</p>
+      <div class="prompt">
+        <div class="code__bar"><span>Salida esperada</span><button type="button" class="copy" data-copy="#m3-json">Copiar</button></div>
+        <pre><code id="m3-json">{
+  "categoria": "envio",
+  "pedido": "VC-2026-1042",
+  "urgencia": "alta",
+  "resumen": "Pidió el 4 de mayo y no llegó."
+}</code></pre>
+      </div>
+      <div class="callout callout--warn">
+        <p class="callout__title">Si el esquema permite cualquier texto, no valida nada</p>
+        <p>Usa listas cerradas para categorías y urgencia. Un campo libre como “motivo” está bien; la categoría libre te devuelve “envío”, “envio” y “problema de envío” en la misma tanda.</p>
+      </div>
+    </section>
+
+    <section class="section" id="alucinaciones">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Alucinaciones y la única prueba que importa</h2>
+      <p>Una <strong>alucinación</strong> es una respuesta plausible y falsa. No es un error raro: es el modo natural de un modelo que completa texto. Inventa números de pedido, fechas de entrega y políticas que nunca existieron.</p>
+      <p>Se reduce, no se elimina: dale la fuente, permite <code class="inline">no_encontrado</code>, baja la temperatura, valida contra Sheets y revisa lo que tenga dinero o compromiso.</p>
+      <p>Medir es la única forma de saber. Etiqueta 20 correos a mano, corre el flujo y compara. No mires solo el porcentaje: mira qué errores son caros.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Resultado</th><th>Cantidad</th><th>Lectura</th></tr></thead>
+          <tbody>
+            <tr><td>Aciertos</td><td><b>17 de 20</b></td><td>85% de exactitud general.</td></tr>
+            <tr><td>Mayorista clasificado como venta</td><td><b>2</b></td><td>Error caro: se pierde seguimiento comercial.</td></tr>
+            <tr><td>Spam clasificado como devolución</td><td><b>1</b></td><td>Error barato: molesta, pero se corrige.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>85% con errores baratos es mejor que 90% que pierde mayoristas. Mejora descripciones, ejemplos, temperatura y recorte de a uno, y vuelve a medir.</p>
+    </section>
+
+    <section class="section" id="api">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>ChatGPT no es la API (y los nodos que sí importan)</h2>
+      <p><strong>ChatGPT</strong> es una app: suscripción, interfaz, memoria y límites. La <strong>API</strong> es un servicio: pagas por token, usas una clave y no tiene interfaz. La app es para ti; la API, para tus flujos. Gemini funciona igual.</p>
+      <p>En n8n conectas la API con una credencial: eliges modelo y pegas la clave. Gemini tiene free tier; OpenAI no tiene free tier permanente. El gasto aparece en la factura del proveedor.</p>
+      <p>Para este módulo alcanza con tres nodos: <strong>Basic LLM Chain</strong> (un prompt, una respuesta de texto), <strong>Text Classifier</strong> (categorías con descripción y categoría de respaldo) e <strong>Information Extractor</strong> (atributos con nombre, tipo y descripción). El <strong>AI Agent</strong> llega en el módulo 6: no lo necesitas para clasificar correos.</p>
+      <div class="callout callout--info">
+        <p class="callout__title">No necesitas el modelo más potente</p>
+        <p>Necesitas el más barato que pase tus pruebas. Empieza por un modelo económico, mide y sube de categoría solo si los errores caros lo justifican.</p>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>Triaje de la bandeja de entrada</h2>
+      <p>Un correo entra, se clasifica, se extrae el pedido y la urgencia, se guarda la fila y se deja un borrador. Los mayoristas van directo a Camila; el spam no genera borrador.</p>
+      <div class="wf" aria-label="Flujo de triaje de correos">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Gmail Trigger<small>correo nuevo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Clasificar<small>Text Classifier</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Extraer<small>pedido y urgencia</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Switch<small>5 caminos</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Sheet + borrador<small>o aviso a Camila</small></div>
+        </div>
+        <p class="wf__caption">La IA interpreta, pero el ruteo sigue siendo una regla que puedes auditar.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <strong>Prepara la bandeja y las etiquetas</strong>
+          <p>Crea las etiquetas <code class="inline">Vereda/Envío</code>, <code class="inline">Vereda/Devolución</code>, <code class="inline">Vereda/Venta</code>, <code class="inline">Vereda/Mayorista</code> y <code class="inline">Vereda/Spam</code>. Envía cinco correos de prueba desde otra cuenta. Nunca uses la bandeja de un cliente.</p>
+        </li>
+        <li>
+          <strong>Conecta el trigger</strong>
+          <p>Gmail Trigger, <em>On new email</em>, con filtro de la bandeja de entrada y sin adjuntos. Revisa el panel de salida: los nombres de los campos cambian entre versiones.</p>
+        </li>
+        <li>
+          <strong>Normaliza y recorta</strong>
+          <p>Edit Fields con <code class="inline">de</code>, <code class="inline">asunto</code>, <code class="inline">cuerpo</code> y <code class="inline">message_id</code>. Nombra el nodo <code class="inline">Normalizar</code>. Recorta el cuerpo a 1.500 caracteres: los correos largos inflan el costo y no mejoran la clasificación.</p>
+          <div class="code">
+            <div class="code__bar"><span>Recorte del cuerpo</span><button type="button" class="copy" data-copy="#m3-recorte">Copiar</button></div>
+            <pre><code id="m3-recorte">{{ ($json.text || '').slice(0, 1500) }}</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Clasifica con cinco categorías</strong>
+          <p>Text Classifier con una descripción por categoría y respaldo <code class="inline">revisar</code>. Nombra el nodo <code class="inline">Clasificar</code>. Las descripciones son el prompt: si son vagas, el resultado es vago.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Descripciones de categorías</span><button type="button" class="copy" data-copy="#m3-categorias">Copiar</button></div>
+            <pre><code id="m3-categorias">envio: pregunta por el estado, la demora o la entrega de un pedido.
+devolucion: pide cambiar, devolver o reembolsar un producto.
+venta: consulta precio, stock o disponibilidad para comprar.
+mayorista: pide precios por volumen, facturación o catálogo B2B.
+spam: publicidad, phishing o mensajes ajenos al negocio.</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Extrae pedido y urgencia</strong>
+          <p>Information Extractor con tres atributos y el campo Text apuntando a <code class="inline">{{ $('Normalizar').item.json.cuerpo }}</code>: el extractor debe leer el correo, no la salida del clasificador. La descripción dice qué considerar y qué dejar vacío.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>Atributos del extractor</span><button type="button" class="copy" data-copy="#m3-atributos">Copiar</button></div>
+            <pre><code id="m3-atributos">numero_pedido  string  "Formato VC-2026-0000. Vacío si no aparece."
+urgencia       string  "alta, media o baja. Alta si pide respuesta hoy."
+motivo         string  "Una frase con el pedido concreto del cliente."</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Decide el camino (con o sin Switch)</strong>
+          <p>El <strong>Text Classifier</strong> ya devuelve una salida por categoría: si lo usas, conectas cada salida directo a su rama y no necesitas Switch. Si en cambio usas un LLM que devuelve una sola categoría en JSON, ahí sí va un <strong>Switch</strong> con cinco reglas y una salida de respaldo. En ambos casos: envío, devolución y venta comparten nodos; mayorista va a Camila; spam solo registra; el respaldo queda en <code class="inline">estado: revisar</code>.</p>
+        </li>
+        <li>
+          <strong>Actúa sin enviar nada</strong>
+          <p>Append en <code class="inline">Conversaciones</code> con fecha, remitente, asunto, categoría, urgencia, pedido, resumen y estado. Después Gmail <em>Create Draft</em> con destinatario y asunto desde <code class="inline">$('Normalizar')</code> y el cuerpo con los datos extraídos. El borrador se revisa y se envía a mano: el flujo no responde solo.</p>
+        </li>
+        <li>
+          <strong>Mide y ajusta</strong>
+          <p>Corre los cinco casos y compara con tu etiqueta. Si un mayorista cayó en venta, agrega un ejemplo y vuelve a probar. Guarda el prompt en una Sticky Note.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Atajo</p>
+        <p>El flujo base está en <a href="../workflows/m03-triaje-emails.json">m03-triaje-emails.json</a>. Impórtalo, conecta tu credencial y reemplaza los IDs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: la bandeja deja de ser una ruleta</h2>
+      <p>Camila revisaba 60 consultas por día entre Gmail, Instagram y WhatsApp. Respondía lo que hacía más ruido, no lo más urgente. Los mayoristas se perdían entre preguntas de stock y el spam de proveedores.</p>
+      <p>Con el triaje, cada correo llega clasificado, con el pedido extraído y un borrador listo. Camila revisa los mayoristas y los dudosos; el resto se responde en minutos. La IA no decide sola: ordena la fila.</p>
+      <div class="kpis">
+        <div class="kpi"><b>60</b><span>correos por día que antes se leían en orden de llegada.</span></div>
+        <div class="kpi"><b>85%</b><span>de aciertos en la primera tanda de 20 casos medidos.</span></div>
+        <div class="kpi"><b>0</b><span>respuestas enviadas sin revisión humana.</span></div>
+      </div>
+      <p>Lo que importa no es el 85%: los errores que quedan son baratos y están identificados.</p>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Clínica</h3>
+          <p>Triaje de consultas por especialidad y urgencia. Nunca dejes que la IA dé indicaciones médicas.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Clasificar consultas por impuesto y extraer el período. El borrador se revisa antes de enviar.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Envío, devolución, cambio y reclamo. Extraer número de pedido y urgencia; el resto es ruteo.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Consulta por propiedad, visita o tasación. Extraer zona y presupuesto, y derivar al agente.</p>
+        </article>
+        <article class="card">
+          <h3>Gastronomía</h3>
+          <p>Reserva, evento, reclamo o proveedor. La categoría define quién responde y en cuánto tiempo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">Triaje de 20 correos, con números</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> tabla de 20 casos + flujo + antes/después del prompt</span>
+        <span><b>Tiempo:</b> 90–120 min</span>
+        <span><b>Se entrega:</b> antes de la clase 4</span>
+      </div>
+      <p>La tarea no es que funcione: es demostrar cuánto acierta y qué errores quedan.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Etiqueta 20 correos a mano</strong> con categoría y urgencia. Usa <code class="inline">emails-ejemplo.csv</code> o correos propios anonimizados.</li>
+        <li><strong>Crea la planilla</strong> <code class="inline">Triaje</code> con fecha, remitente, asunto, categoría real, categoría IA, urgencia real, urgencia IA y acierto.</li>
+        <li><strong>Construye el flujo</strong> con el workflow base: trigger, normalización, clasificador, extractor y Switch.</li>
+        <li><strong>Corre los 20 casos</strong> (reenviándolos a tu cuenta o importando el CSV) y completa la planilla. Si uno falla, anota el motivo, no solo el resultado.</li>
+        <li><strong>Calcula</strong> aciertos y errores caros. Identifica el patrón: qué categoría se confunde con cuál.</li>
+        <li><strong>Mejora una sola cosa</strong>, vuelve a correr 10 casos y documenta el cambio.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m3-t1"><span>20 correos etiquetados a mano, con criterio escrito.</span></label></li>
+        <li><label><input type="checkbox" data-task="m3-t2"><span>Planilla de resultados con las columnas real e IA.</span></label></li>
+        <li><label><input type="checkbox" data-task="m3-t3"><span>Flujo con clasificador y extractor funcionando.</span></label></li>
+        <li><label><input type="checkbox" data-task="m3-t4"><span>Cálculo de aciertos y lista de errores caros.</span></label></li>
+        <li><label><input type="checkbox" data-task="m3-t5"><span>Segunda corrida con una mejora y su comparación.</span></label></li>
+        <li><label><input type="checkbox" data-task="m3-t6"><span>Prompt versionado y costo estimado por 1.000 correos.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Etiquetado.</strong> Define las reglas antes de mirar los correos: qué es urgente, qué es mayorista y qué hacer con los dudosos. Si dos personas etiquetan distinto, el problema es el criterio.</p>
+          <p><strong>2. Tabla.</strong> Una fila por correo. Acierto es categoría real igual a IA. La urgencia se evalúa aparte: un envío puede estar bien clasificado y mal priorizado.</p>
+          <p><strong>3. Cálculo.</strong> 17 de 20 = 85%. Si los 2 errores son mayoristas, el costo es alto aunque el número sea bueno. Anota el tipo.</p>
+          <p><strong>4. Mejora.</strong> Agrega a mayorista “pide precios por volumen o facturación B2B” y un ejemplo. Baja la temperatura a 0. Vuelve a correr los mismos 20: comparar sobre casos distintos no prueba nada.</p>
+          <p><strong>5. Costo.</strong> Cuenta tokens de una corrida, multiplica por 1.000 y compara con el tiempo ahorrado. Si no cierra, recorta.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">Anonimiza antes de probar</p>
+        <p>Quita nombres, emails y teléfonos. Para medir el criterio no los necesitas; para cuidar a tus clientes, no los envíes.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes con IA</h2>
+      <details class="acc" open>
+        <summary>Escribir un prompt vago</summary>
+        <div class="acc__body"><p>“Clasifica este correo” no dice categorías, criterio ni qué hacer con los dudosos. Si el prompt no define el límite, el modelo lo inventa.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Pedir JSON sin schema</summary>
+        <div class="acc__body"><p>El modelo devuelve JSON “más o menos” y el nodo siguiente falla. Usa salida estructurada con listas cerradas.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Subir la temperatura para clasificar</summary>
+        <div class="acc__body"><p>La creatividad es enemiga de la consistencia. Clasificar y extraer van en 0–0.2; redactar es otra tarea.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No controlar el costo</summary>
+        <div class="acc__body"><p>Un prompt largo repetido en cada llamada se multiplica por miles. Recorta, cachea lo estable y mide el costo.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Confiar sin muestra</summary>
+        <div class="acc__body"><p>Cinco casos no son una prueba. Etiqueta 20, mide y revisa los errores caros antes de automatizar.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar las veces que quieras; el objetivo es entender, no acertar de casualidad.</p>
+
+      <div class="quiz" data-quiz="m3">
+        <article class="quiz-q" data-correct="b" data-explain="Genera la continuación más probable, token por token. No consulta una base de datos ni verifica hechos.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué hace un modelo de lenguaje cuando le pides una respuesta?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Busca el dato en una base de datos interna.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Genera la continuación más probable, token por token.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Ejecuta una regla fija que le programaste.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Recuerda todas las llamadas anteriores.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="Para clasificar necesitas consistencia: la temperatura baja reduce la dispersión.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué temperatura conviene para clasificar correos?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Entre 0 y 0.2.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Entre 0.8 y 1.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">La máxima posible.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">No influye en el resultado.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="La API usa una clave, se factura por tokens y no tiene interfaz. La app es un producto aparte.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Cuál es la diferencia entre la app de ChatGPT y la API?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">La API es gratis y la app se paga.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">La app usa otro modelo distinto.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">La API tiene memoria y la app no.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">La API se factura por uso y se conecta con una clave.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="c" data-explain="Obliga a una forma predecible y permite validar. Sin él, el nodo siguiente recibe texto o claves distintas.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Para qué sirve una salida estructurada con schema?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Para que el modelo responda más rápido.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Para que la respuesta sea más creativa.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Para obtener campos predecibles y poder validarlos.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Para eliminar por completo las alucinaciones.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="Un error caro en mayoristas pesa más que un acierto general alto. Revisa el patrón y vuelve a probar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> El clasificador manda dos mayoristas a venta. ¿Qué haces?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Subir la temperatura para que varíe.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Mejorar la descripción y los ejemplos, y volver a medir.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Ignorarlo porque el total de aciertos es alto.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Cambiar de modelo sin tocar el prompt.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m03-triaje-emails.json">m03-triaje-emails.json</a></p>
+          <p>Clasificador, extractor, Switch y borrador.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/emails-ejemplo.csv">emails-ejemplo.csv</a></p>
+          <p>Veinte correos con su etiqueta.</p>
+        </article>
+        <article class="card">
+          <h3>Base de respuestas</h3>
+          <p><a href="../datos/faq-vereda.md">faq-vereda.md</a></p>
+          <p>Preguntas frecuentes para que los borradores no inventen políticas.</p>
+        </article>
+        <article class="card">
+          <h3>Precios oficiales</h3>
+          <p><a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">OpenAI</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini</a></p>
+          <p>Verifica antes de calcular: cambian seguido.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>Token</b></td><td>Pedazo de texto que el modelo procesa; en español, 3–4 caracteres.</td></tr>
+            <tr><td><b>Contexto</b></td><td>Todo lo que el modelo puede ver en una llamada.</td></tr>
+            <tr><td><b>Temperatura</b></td><td>Cuánto se arriesga a elegir una palabra menos probable.</td></tr>
+            <tr><td><b>Alucinación</b></td><td>Respuesta plausible y falsa que el modelo genera sin advertirlo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 03</h2>
+      <p>Ya sabes qué hace un modelo, cuánto cuesta y cómo medirlo. La semana que viene conectamos Sheets, Gmail, Drive, Docs y Calendar para armar un CRM que emite propuestas.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

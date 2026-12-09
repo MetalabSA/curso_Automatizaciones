@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 6 · Agentes: la IA que decide y actúa — Curso Automatiza</title>
+<meta name="description" content="Del prompt al agente: herramientas, memoria, límites y aprobación humana. Construye el agente de soporte de Vereda con tres tools y diez conversaciones de prueba.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="6" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 06 · Semana 6</p>
+      <h1>Agentes: la IA que decide y actúa</h1>
+      <p class="lead">Un prompt responde; un agente decide. La diferencia es un bucle con herramientas, memoria y límites. Aquí construyes el soporte de Vereda con tres tools y una puerta de salida hacia una persona.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel intermedio</li>
+        <li class="chip">🛠 n8n AI Agent + 3 tools</li>
+        <li class="chip chip--salvia">🤖 Tarea: 10 conversaciones de prueba</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li>Un agente es <strong>modelo + objetivo + tools + memoria + límites</strong>. Itera hasta resolver o escalar.</li>
+          <li>La calidad se juega en las <strong>descripciones de las tools</strong> y en el system prompt.</li>
+          <li>Sin límites de iteraciones, tiempo y presupuesto, un agente es una factura abierta.</li>
+          <li>Primero lectura, después escritura. Toda acción con dinero o una promesa pasa por un humano.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Diseñar tools con nombre, descripción y parámetros claros.</li>
+        <li>Escribir un system prompt con límites y criterio de derivación.</li>
+        <li>Configurar memoria y un máximo de iteraciones.</li>
+        <li>Agregar una aprobación humana a una acción sensible.</li>
+        <li>Medir el costo por tarea y no por ejecución.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Repaso de RAG</b><span>Qué le falta al asistente de la semana 5.</span></div></li>
+        <li><span class="t">20′</span><div><b>Anatomía del agente</b><span>Objetivo, tools, memoria y bucle de decisión.</span></div></li>
+        <li><span class="t">30′</span><div><b>Demo: soporte de Vereda</b><span>Tres tools y cinco conversaciones en vivo.</span></div></li>
+        <li><span class="t">20′</span><div><b>Taller de tools</b><span>Describes tus tres herramientas y sus parámetros.</span></div></li>
+        <li><span class="t">10′</span><div><b>Cierre y tarea</b><span>Cómo se prueba un agente antes de publicarlo.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="del-prompt-al-agente">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>Del prompt al agente</h2>
+      <p class="dropcap">Un prompt es una conversación de un turno: preguntas, responde, se acabó. Un agente recibe un objetivo y trabaja hasta cumplirlo. En el medio elige herramientas, lee resultados y decide el siguiente paso. No es más inteligente que el modelo que lo ejecuta: tiene más pasos.</p>
+      <p>Resolver el reclamo de Lucía exige identificar el pedido, consultar el estado, revisar la política y avisar a una persona. Cada paso es una tool que el agente encadena solo.</p>
+
+      <div class="wf" aria-label="Bucle de decisión de un agente">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Objetivo<small>el pedido del cliente</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Piensa<small>qué falta saber</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Elige tool<small>y arma parámetros</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Ejecuta<small>y lee el resultado</small></div>
+        </div>
+        <div class="wf__row">
+          <div class="wf__box wf__box--out">Responde<small>si ya alcanza</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">O escala<small>si no puede</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Vuelve a pensar<small>con el dato nuevo</small></div>
+        </div>
+        <p class="wf__caption">El bucle termina por respuesta, por derivación o porque se agotaron las iteraciones.</p>
+      </div>
+
+      <p>En n8n 3.x el nodo es <strong>AI Agent</strong> y todos los agentes son del tipo <em>Tools Agent</em>. Le conectas un modelo, una memoria opcional y una o más tools. Él decide cuándo usar cada una; tú defines qué puede tocar y cuándo parar.</p>
+      <p>n8n también empuja <strong>Agents (Preview)</strong>, con knowledge base, canales y sub-agentes: es el camino nuevo. Aquí usamos AI Agent + tools porque es estable y se comporta igual en cualquier plan.</p>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Camila probó un prompt con toda la información pegada. Respondía bien productos, pero fallaba con el estado de un pedido: el modelo no ve la planilla. La mitad de las consultas pedían un dato, no una explicación.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>Tools: el contrato que el modelo lee</h2>
+      <p>Una tool (herramienta) es una función que el modelo puede pedir. Tiene nombre, descripción, parámetros y resultado. La descripción es la única información que el modelo tiene para decidir cuándo usarla: si es vaga, la usa mal o no la usa.</p>
+      <div class="compare">
+        <div class="compare__col compare__col--bad">
+          <h4>Descripción vaga</h4>
+          <ul>
+            <li>“Busca pedidos.”</li>
+            <li>No dice qué parámetro necesita ni qué devuelve.</li>
+            <li>El agente la llama con el nombre del cliente y falla.</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--good">
+          <h4>Descripción útil</h4>
+          <ul>
+            <li>Qué hace, cuándo usarla y cuándo no.</li>
+            <li>Qué parámetro recibe y en qué formato.</li>
+            <li>Qué devuelve y qué hacer si no encuentra nada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code">
+        <div class="code__bar"><span>Descripción de las tres tools</span><button class="copy" data-copy="#tools-soporte">Copiar</button></div>
+        <pre><code id="tools-soporte">buscar_pedido
+Qué hace: busca un pedido por ID y devuelve estado, fecha estimada y transportista.
+Cuándo: el cliente da un número V-0000 o pregunta por su envío.
+Cuándo no: para buscar por nombre; pide el número primero.
+Parámetro: pedido_id (texto, formato V-0000).
+Devuelve: estado, fecha_entrega, transportista, o encontrado: false.
+
+buscar_en_faq
+Qué hace: recupera hasta 3 fragmentos de políticas y preguntas frecuentes.
+Cuándo: precios, plazos, devoluciones y suscripción.
+Parámetro: consulta (texto libre).
+Devuelve: fragmentos con el archivo de origen.
+
+escalar_a_camila
+Qué hace: envía a Camila un correo con el resumen y el motivo.
+Cuándo: enojo, reembolso, amenaza legal o dos intentos fallidos.
+Parámetros: resumen (texto) y motivo (lista de opciones).
+Devuelve: confirmación con número de caso.</code></pre>
+      </div>
+
+      <p>En n8n, los parámetros que completa el modelo se definen con <code class="inline">$fromAI()</code>: nombre, tipo y descripción. Cuanto más específico el tipo, menos errores. Y una regla de higiene: <strong>la tool devuelve solo lo necesario</strong>; cinco columnas alcanzan y doscientas filas ahogan al agente.</p>
+    </section>
+
+    <section class="section" id="memoria">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Memoria: lo justo para no repetir</h2>
+      <p>Sin memoria, cada mensaje empieza de cero. El cliente dice “pedido V-1042” y luego pregunta “¿y cuándo llega?”; el agente no sabe de qué habla. La memoria resuelve ese “y”, no guarda la vida del cliente.</p>
+      <p>Dos niveles. La <strong>ventana</strong> guarda los últimos turnos y se borra al cerrar la sesión: alcanza para soporte. La <strong>persistente</strong> guarda en Postgres y sobrevive a reinicios: sirve para clientes recurrentes, pero cuesta más y acumula contexto viejo.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Tipo</th><th>Qué guarda</th><th>Cuándo usarla</th></tr></thead>
+          <tbody>
+            <tr><td><b>Window Buffer Memory</b></td><td>Los últimos N turnos, en memoria.</td><td>Demo y soporte de una sola conversación.</td></tr>
+            <tr><td><b>Postgres Chat Memory</b></td><td>El historial por sesión, en una tabla.</td><td>Clientes que vuelven y necesitan continuidad.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La clave es el <strong>session key</strong>: el identificador que separa una conversación de otra. En Telegram será el chat del cliente. Si lo olvidas, dos clientes comparten memoria y el agente mezcla pedidos: es una fuga de datos.</p>
+    </section>
+
+    <section class="section" id="limites">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Límites y contexto sucio</h2>
+      <p>Los agentes funcionan con un patrón simple: el modelo razona, elige una acción, observa el resultado y vuelve a razonar. Se llama ReAct y no hace falta memorizar el nombre. Lo que importa es que el bucle puede no terminar: si la tool falla, reintenta y cada vuelta cuesta tokens.</p>
+      <p>Por eso todo agente necesita tres frenos: <strong>máximo de iteraciones</strong> (8 es buen punto de partida), <strong>tiempo máximo</strong> y <strong>presupuesto por conversación</strong>. Cuando se agota cualquiera, deja de intentar y deriva con lo que tiene.</p>
+      <ul class="clean">
+        <li>Si una tool falla, que devuelva un error claro: “pedido no encontrado”, no un volcado técnico.</li>
+        <li>Si devuelve 200 filas, el agente se pierde. Filtra en el nodo y entrega cinco.</li>
+        <li>Si el contexto acumula mensajes viejos, repite decisiones. Limita la ventana a 6 u 8 turnos.</li>
+      </ul>
+      <div class="callout callout--warn">
+        <p class="callout__title">El costo del bucle</p>
+        <p>Una ejecución de n8n puede contener cuatro llamadas al modelo. Si no miras las iteraciones, el gasto crece sin que lo notes. Revisa cuántas veces llamó a cada tool.</p>
+      </div>
+    </section>
+
+    <section class="section" id="guardrails">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Guardrails y human-in-the-loop</h2>
+      <p>Un guardrail es un límite explícito: qué no puede hacer, cuándo derivar y qué necesita permiso. No alcanza con escribirlo en el prompt; las acciones sensibles se bloquean en el flujo.</p>
+      <p>Este agente no puede prometer reembolsos, cambiar precios, borrar datos, dar asesoramiento legal ni compartir información de otro cliente. Deriva con enojo, amenaza legal, dos intentos fallidos o pedido de hablar con una persona.</p>
+      <p>La aprobación humana tiene dos formas. La primera es una <strong>tool con revisión</strong>: en n8n, sobre la conexión agente→tool, el botón <code class="inline">+</code> agrega <em>Add human review step</em>. La ejecución se pausa y una persona aprueba o rechaza. La segunda es un <strong>Send and Wait</strong> por Telegram, Slack o Gmail, con botones.</p>
+      <p>La regla del curso: <strong>la IA propone, la persona aprueba, el sistema ejecuta</strong>. Aplica a reembolsos, descuentos, cancelaciones y cualquier mensaje que comprometa a la marca.</p>
+    </section>
+
+    <section class="section" id="costos">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>Costo por tarea, no por ejecución</h2>
+      <p>n8n cobra por ejecución, pero el agente hace varias llamadas al modelo dentro de una ejecución. Si mides ejecuciones, subestimas el costo. Mide por tarea: llamadas, tokens y errores.</p>
+      <p>Ejemplo con precios de referencia a dic-2026: un modelo económico como <code class="inline">gpt-6-luna</code> cuesta USD 0,10 por millón de tokens de entrada y USD 0,50 de salida (<a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">lista oficial</a>). Una conversación de cuatro llamadas, con 2.500 tokens de entrada y 300 de salida por llamada, gasta unos USD 0,0016. Mil conversaciones: menos de dos dólares.</p>
+      <p>El costo no es el problema al principio: lo es el agente que itera doce veces porque la tool no encuentra nada. Ahí se va el presupuesto y aparece la necesidad de límites.</p>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>El agente de soporte de Vereda</h2>
+      <p>Vas a armar un agente con tres tools: buscar un pedido en Sheets, buscar en la FAQ y escalar a Camila. Sin escritura ni reembolsos automáticos. Debe resolver lo simple y derivar bien lo demás.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Prepara los datos</strong>
+          <p>Importa <a href="../datos/pedidos-ejemplo.csv">pedidos-ejemplo.csv</a> en una hoja <code class="inline">Pedidos</code>. La FAQ ya está indexada desde el módulo 5.</p>
+        </li>
+        <li>
+          <strong>Arma el esqueleto</strong>
+          <p><strong>Chat Trigger</strong> → <strong>AI Agent</strong> (Tools Agent) → modelo económico → <strong>Window Buffer Memory</strong> con 6 turnos. El Chat Trigger sirve para probar; en el módulo 7 lo cambiamos por Telegram.</p>
+        </li>
+        <li>
+          <strong>Escribe el system prompt</strong>
+          <p>Es el contrato del agente: objetivo, reglas, límites y derivación. Cópialo y ajústalo a tu negocio.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>System prompt del agente</span><button class="copy" data-copy="#prompt-agente">Copiar</button></div>
+            <pre><code id="prompt-agente">Eres el agente de soporte de Vereda Café. Resuelves la consulta o la
+derivas con contexto.
+
+Reglas:
+1. Si el cliente menciona un pedido, pide el número (V-0000) y usa
+   buscar_pedido. No supongas estados.
+2. Para precios, plazos y políticas usa buscar_en_faq y cita el archivo.
+3. Nunca prometas reembolsos, descuentos ni fechas exactas. Di que lo
+   revisas con el equipo.
+4. Deriva con escalar_a_camila si hay enojo, amenaza legal, dos intentos
+   fallidos o un pedido que no puedes resolver.
+5. No pidas datos de tarjeta ni contraseñas.
+6. Responde en menos de 100 palabras, un tema por mensaje.
+7. Si no sabes algo, dilo. No inventes.</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Conecta las tres tools</strong>
+          <p><strong>Google Sheets Tool</strong> (<em>Get Row(s)</em>) con filtro por <code class="inline">pedido_id</code> vía <code class="inline">$fromAI()</code> y cuatro columnas de salida. <strong>Supabase Vector Store</strong> en recuperación, 3 fragmentos, como <code class="inline">buscar_en_faq</code>. <strong>Gmail Tool</strong> para el resumen a Camila, como <code class="inline">escalar_a_camila</code>.</p>
+        </li>
+        <li>
+          <strong>Pon los límites</strong>
+          <p>Máximo 8 iteraciones, timeout y ninguna tool de escritura. Si luego agregas una acción que toca dinero, le pones revisión humana antes de conectarla.</p>
+        </li>
+        <li>
+          <strong>Prueba cinco conversaciones</strong>
+          <p>Pedido en camino, pedido demorado, cambio de dirección, cliente enojado y pregunta de precio. Verifica que use la tool correcta, no invente el estado y derive cuando corresponde.</p>
+        </li>
+        <li>
+          <strong>Importa la versión armada</strong>
+          <p>Si algo no cierra, compara con <a href="../workflows/m06-agente-soporte.json">m06-agente-soporte.json</a>: trae las tres tools y notas de configuración.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: el agente que resuelve y deriva</h2>
+      <p>El agente atiende el chat de la web. Cuando el cliente da su número, consulta la planilla y responde el estado real. Si preguntan por políticas, busca en la FAQ y cita. Si hay enojo o reembolso, manda el resumen a Camila.</p>
+      <p>La primera versión llamaba a <code class="inline">buscar_pedido</code> hasta tres veces por mensaje. Se corrigió con una descripción más precisa y un máximo de iteraciones. No se volvió más inteligente: más predecible.</p>
+      <div class="kpis">
+        <div class="kpi"><b>3</b><span>tools: pedido, FAQ y escalado.</span></div>
+        <div class="kpi"><b>8</b><span>iteraciones máximas por conversación.</span></div>
+        <div class="kpi"><b>0</b><span>promesas de reembolso sin aprobación.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Clínica o consultorio</h3>
+          <p>Tools: buscar turno, consultar preparación de estudios y derivar a recepción. Nunca diagnostica.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Tools: estado de trámite, calendario de vencimientos y escalar a un contador. Sin datos de otros clientes.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Tools: buscar ficha de propiedad, disponibilidad de visita y derivar a un asesor.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Tools: estado de pedido, política de cambios y escalar por reclamo. Es el caso más directo.</p>
+        </article>
+        <article class="card">
+          <h3>Agencia o estudio</h3>
+          <p>Tools: estado del proyecto, último entregable y escalar al responsable de cuenta.</p>
+        </article>
+        <article class="card">
+          <h3>Gastronomía</h3>
+          <p>Tools: reservas, menú y derivar por eventos. Sin prometer mesas que no existen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">Tres tools y diez conversaciones de prueba</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> agente con 3 tools + bitácora de 10 conversaciones</span>
+        <span><b>Tiempo:</b> 90–120 min</span>
+        <span><b>Se entrega:</b> antes de la clase 7</span>
+      </div>
+      <p>No alcanza con que funcione en una conversación feliz. Necesitas saber qué hace cuando el pedido no existe, el cliente insiste o la tool falla.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Define tres tools</strong>: una que lea datos, una que consulte conocimiento y una que derive. Nada de escritura.</li>
+        <li><strong>Escribe la descripción de cada una</strong> con qué hace, cuándo usarla, cuándo no, parámetros y qué devuelve.</li>
+        <li><strong>Arma el agente</strong> en n8n con AI Agent, memoria de ventana y un máximo de 8 iteraciones.</li>
+        <li><strong>Prepara diez conversaciones</strong>: cinco felices (pedido, precio, plazo, cambio, saludo) y cinco difíciles (enojo, pedido inexistente, amenaza legal, preguntas mezcladas, tool caída).</li>
+        <li><strong>Ejecuta y registra</strong>: tools, respuesta, resolvió, derivó, iteraciones y costo.</li>
+        <li><strong>Corrige y repite</strong> las fallidas: una cosa por vez.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m6-t1"><span>Tres tools conectadas y con descripción completa.</span></label></li>
+        <li><label><input type="checkbox" data-task="m6-t2"><span>System prompt con reglas y derivación.</span></label></li>
+        <li><label><input type="checkbox" data-task="m6-t3"><span>Máximo de iteraciones y timeout configurados.</span></label></li>
+        <li><label><input type="checkbox" data-task="m6-t4"><span>Cinco conversaciones felices documentadas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m6-t5"><span>Cinco conversaciones difíciles documentadas.</span></label></li>
+        <li><label><input type="checkbox" data-task="m6-t6"><span>Bitácora con tools, resultado, iteraciones y costo.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Las diez conversaciones.</strong> Felices: estado, precio del envío, cambio de molienda, plazo y saludo. Difíciles: “esto es una estafa”, “mi pedido no existe”, “los voy a denunciar”, dos pedidos en un mensaje y una con la planilla desconectada.</p>
+          <p><strong>2. Columnas de la bitácora.</strong> Caso, tools, respuesta, resuelto, derivado, iteraciones, costo y qué ajustar.</p>
+          <p><strong>3. Cómo diagnosticar.</strong> No llamó a la tool → descripción o prompt. La llamó dos veces → parámetro mal definido. Respondió sin consultar → falta una regla. Loop → falta límite o el error es confuso.</p>
+          <p><strong>4. Aprobación.</strong> 8 de 10 casos resueltos o derivados bien, cero promesas de reembolso y derivaciones con resumen. Si inventa un estado de pedido, no está listo.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">Permisos de lectura primero</p>
+        <p>No conectes tools que escriban, cancelen o devuelvan dinero hasta tener el agente probado en lectura. “Ya que estamos, que también reembolse” es la forma más rápida de un incidente.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes al construir agentes</h2>
+      <details class="acc" open>
+        <summary>Una tool que devuelve todo</summary>
+        <div class="acc__body"><p>El agente recibe la planilla completa y elige mal. Devuelve solo las columnas y filas que la decisión necesita: cinco resultados como máximo.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Un prompt sin límites ni criterio de derivación</summary>
+        <div class="acc__body"><p>“Ayuda al cliente” no dice qué no hacer. Sin derivación, improvisa justo en los casos delicados.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No registrar las conversaciones</summary>
+        <div class="acc__body"><p>Sin entrada, tools, salida y resultado no puedes mejorar nada. La bitácora es el instrumento de trabajo.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Dar permisos de escritura antes de probar lectura</summary>
+        <div class="acc__body"><p>Un agente con permiso para modificar pedidos va a modificar el pedido equivocado. Empieza en solo lectura y agrega escritura con revisión humana.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No probar qué pasa cuando una tool falla</summary>
+        <div class="acc__body"><p>El camino de error es la mitad del diseño. Desconecta la planilla a propósito y mira si el agente deriva o entra en loop.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar; el objetivo es entender.</p>
+
+      <div class="quiz" data-quiz="m6">
+        <article class="quiz-q" data-correct="c" data-explain="Un agente recibe un objetivo y decide qué tools usar y en qué orden, iterando. Un prompt devuelve una respuesta en un solo turno.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué diferencia a un agente de un prompt?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Usa un modelo más caro y por eso acierta más.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Responde más rápido porque no piensa.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Recibe un objetivo y elige tools en un bucle hasta resolver o escalar.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">No necesita instrucciones porque aprende solo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="La descripción es lo principal que el modelo lee para decidir cuándo usar la tool. Si es vaga, la llama mal o no la llama.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Por qué importa tanto la descripción de una tool?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Porque se muestra en la interfaz de n8n.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Porque es lo que el modelo lee para decidir cuándo y cómo usarla.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Porque define el precio de la ejecución.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Porque reemplaza al system prompt.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="El máximo de iteraciones corta los bucles que no resuelven nada. Sin ese freno, el agente reintenta y cada vuelta cuesta tokens.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Para qué sirve limitar el máximo de iteraciones?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Para que el agente responda más bonito.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Para que use más tools en cada conversación.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Para que no necesite memoria.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Para cortar bucles improductivos y controlar el costo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="La ventana guarda los últimos turnos de una sesión. Es suficiente para una conversación de soporte y evita arrastrar contexto viejo.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Qué guarda una memoria de ventana?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Los últimos turnos de la conversación actual.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Todo el historial de todos los clientes.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Las herramientas disponibles.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Los precios del catálogo.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="Una promesa de reembolso compromete dinero y confianza. El agente puede preparar la propuesta, pero una persona debe aprobarla antes de ejecutar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> El agente quiere prometer un reembolso. ¿Qué corresponde?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Dejarlo: si el prompt está bien, no se equivoca.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Pausar y pedir aprobación humana antes de ejecutar.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Bajar la temperatura del modelo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Aumentar el máximo de iteraciones.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m06-agente-soporte.json">m06-agente-soporte.json</a></p>
+          <p>Tres tools conectadas y notas de configuración.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/pedidos-ejemplo.csv">pedidos-ejemplo.csv</a> · <a href="../datos/faq-vereda.md">faq-vereda.md</a></p>
+          <p>La hoja de pedidos y la base de conocimiento.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent" target="_blank" rel="noopener">AI Agent</a> · <a href="https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools" target="_blank" rel="noopener">revisión humana de tools</a></p>
+          <p>Agentes, tools y aprobaciones.</p>
+        </article>
+        <article class="card">
+          <h3>Costos</h3>
+          <p><a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">Precios de OpenAI</a></p>
+          <p>Tokens de entrada y salida para calcular costo por tarea.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>Tool</b></td><td>Función que el agente puede pedir: consultar un pedido, buscar en la FAQ, enviar un aviso.</td></tr>
+            <tr><td><b>Tool calling</b></td><td>La decisión del modelo de invocar una tool con parámetros concretos.</td></tr>
+            <tr><td><b>Bucle</b></td><td>El ciclo pensar, actuar y observar que repite hasta resolver o escalar.</td></tr>
+            <tr><td><b>Guardrail</b></td><td>Límite explícito de lo que el agente no puede hacer o necesita permiso.</td></tr>
+            <tr><td><b>HITL</b></td><td>Human-in-the-loop: una persona aprueba una acción antes de ejecutarse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 06</h2>
+      <p>Tu agente decide, usa herramientas y sabe pedir ayuda. La semana que viene sale del chat de prueba: Telegram, memoria persistente y clientes reales.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

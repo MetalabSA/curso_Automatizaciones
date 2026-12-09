@@ -1,0 +1,37 @@
+fecha,de,asunto,cuerpo,categoria_esperada,prioridad
+2026-12-01 08:12,lucia.ferrer@example.com,¿Dónde está mi pedido VC-2026-1052?,"Hola, compré el jueves y el seguimiento no se mueve desde el lunes.
+Pedido VC-2026-1052. ¿Me pueden decir si ya salió?
+Gracias, Lucía.",envio,alta
+2026-12-01 09:03,martin.salas@example.com,Llegó roto el paquete,"Buen día. Llegó la caja golpeada y una de las bolsas de 500 g está abierta.
+Adjunto foto. ¿Cómo hacemos con el cambio?",devolucion,alta
+2026-12-01 09:40,valen.ortiz@example.com,Consulta por el kit de cata,"Hola, ¿el kit de cata viene con las fichas de todos los cafés? Quiero regalarlo el sábado.",venta,media
+2026-12-01 10:15,compras@cafedelaesquina.example.com,Lista mayorista y factura A,"Somos Café de la Esquina, en La Plata. Necesitamos la lista mayorista actualizada y saber si emiten factura A.
+Pensamos en 20 kg por mes para empezar.",mayorista,alta
+2026-12-01 10:52,no-reply@seo-ranking.example.net,Su sitio aparece en la página 4,"Hola, detectamos que su web no rankea. Ofrecemos posicionamiento garantizado por USD 99 al mes.
+Responda SI para recibir el informe.",spam,baja
+2026-12-01 11:20,caro.duarte@example.com,Cambio de molienda en la suscripción,"Hola, la suscripción de este mes me llegó molida para espresso pero yo preparo en V60.
+¿Puedo cambiarla para el próximo envío?",envio,media
+2026-12-01 12:05,pablo.godoy@example.com,Quiero comprar una gift card,"Hola, quiero regalar la suscripción de 3 meses. ¿Tienen gift card física o solo online?",venta,media
+2026-12-01 12:44,agus.reyes@example.com,Devolución del descafeinado,"Compré el descafeinado y el tueste es más oscuro de lo que esperaba.
+¿Se puede cambiar por otra bolsa o me devuelven el dinero?",devolucion,media
+2026-12-01 13:10,hola@estudionorte.example.com,Pedido mayorista para dos locales,"Hola, somos Estudio Norte Café. Queremos 12 kg mensuales repartidos en dos locales de CABA.
+¿Tienen precio por volumen y entrega programada?",mayorista,alta
+2026-12-01 14:02,info@cripto-ganancias.example.org,Oportunidad de inversión,"Estimado, su empresa califica para un fondo de rendimiento 12% mensual.
+Solo necesitamos sus datos bancarios para transferirle el primer pago.",spam,baja
+2026-12-01 14:35,julian.paredes@example.com,No llegó a Mar del Plata,"Pedí el viernes con envío express a Mar del Plata y hoy es martes.
+El seguimiento dice 'en tránsito' desde el sábado. Necesito el café para el jueves.",envio,alta
+2026-12-01 15:20,bruno.casas@example.com,Me equivoqué de producto,"Hola, quería el Blend de 500 g y me llegó el de 1 kg.
+¿Puedo pasar por el local a cambiarlo?",devolucion,media
+2026-12-01 16:08,sofia.mendez@example.com,¿Tienen decaf para regalar?,"Hola, busco un regalo para alguien que no toma cafeína. ¿Recomiendan el descafeinado?",venta,baja
+2026-12-01 16:45,gerencia@hotelmirador.example.com,Café para el desayuno del hotel,"Buenas tardes. Tenemos 40 habitaciones y servimos café en el desayuno.
+¿Manejan precios por volumen y capacitación para el personal?",mayorista,alta
+2026-12-01 17:12,promo@descuentos-ya.example.biz,Últimas horas: 70% OFF,Aproveche descuentos en tecnología y viajes. Haga clic aquí para reclamar su cupón.,spam,baja
+2026-12-01 17:50,andres.molina@example.com,Cambio de dirección de envío,"Hola, hice un pedido ayer y me mudé. ¿Puedo cambiar la dirección de entrega?
+Pedido VC-2026-1044.",envio,media
+2026-12-01 18:22,romina.sosa@example.com,Bolsa sin válvula,"Compré dos bolsas y una vino sin válvula. No está rota, solo le falta la pieza.
+¿Me la cambian?",devolucion,baja
+2026-12-01 19:05,info@cafeteria-luna.example.com,Quiero revender café en mi local,"Tengo una cafetería chica en Belgrano y me interesa vender tus bolsas.
+¿Cuál es el mínimo de compra y el margen sugerido?",mayorista,media
+2026-12-01 19:40,clientes@banco-seguro.example.com,Verificación de cuenta pendiente,"Estimado cliente: su cuenta será suspendida en 24 h.
+Ingrese al siguiente enlace y confirme sus datos.",spam,alta
+2026-12-01 20:15,matias.lopez@example.com,¿Cuánto tarda el envío a Córdoba?,"Hola, quiero comprar dos bolsas de Colombia Huila. ¿Cuánto tarda el envío a Córdoba capital?",venta,baja

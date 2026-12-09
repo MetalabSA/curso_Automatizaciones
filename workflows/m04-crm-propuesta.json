@@ -1,0 +1,497 @@
+{
+  "name": "M04 · CRM con propuesta en PDF",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Vereda Café · Pedido de propuesta",
+        "formDescription": "Contanos qué necesitás y te mandamos una propuesta con precio en el día.",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "text",
+              "fieldLabel": "Nombre",
+              "fieldName": "nombre",
+              "requiredField": true
+            },
+            {
+              "fieldType": "email",
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldType": "text",
+              "fieldLabel": "Empresa",
+              "fieldName": "empresa",
+              "requiredField": true
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Servicio",
+              "fieldName": "servicio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "café para oficina"
+                  },
+                  {
+                    "option": "mayorista"
+                  },
+                  {
+                    "option": "evento o regalo"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "text",
+              "fieldLabel": "Presupuesto estimado",
+              "fieldName": "presupuesto",
+              "requiredField": false
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Detalle",
+              "fieldName": "detalle",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {
+          "path": "vereda-propuesta"
+        }
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000001",
+      "name": "Formulario de propuesta",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -140,
+        0
+      ],
+      "webhookId": "9c2f4a10-0004-4f3a-9d21-2b7c4e6a1004"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Clientes",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $('Formulario de propuesta').first().json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000002",
+      "name": "Buscar el cliente",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        80,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "numero",
+              "value": "=PROP-{{ $now.toFormat('yyyyMMdd-HHmm') }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "fecha",
+              "value": "={{ $now.toFormat('dd/MM/yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "cliente",
+              "value": "={{ $('Formulario de propuesta').first().json.nombre }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "empresa",
+              "value": "={{ $('Formulario de propuesta').first().json.empresa }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "email",
+              "value": "={{ $('Formulario de propuesta').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "servicio",
+              "value": "={{ $('Formulario de propuesta').first().json.servicio }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "presupuesto",
+              "value": "={{ $('Formulario de propuesta').first().json.presupuesto || 'a definir' }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "detalle",
+              "value": "={{ $('Formulario de propuesta').first().json.detalle }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "tipo_cliente",
+              "value": "={{ $json.tipo || 'nuevo' }}",
+              "type": "string"
+            },
+            {
+              "id": "a10",
+              "name": "ciudad",
+              "value": "={{ $json.ciudad || 'sin datos' }}",
+              "type": "string"
+            },
+            {
+              "id": "a11",
+              "name": "vendedor",
+              "value": "Camila",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000003",
+      "name": "Armar la propuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_LA_PLANTILLA_DE_PROPUESTA",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "sameFolder": false,
+        "name": "=Propuesta {{ $json.empresa }} · {{ $json.numero }}",
+        "options": {}
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000004",
+      "name": "Copiar la plantilla",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "{cliente}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.cliente }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{empresa}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.empresa }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{fecha}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.fecha }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{numero}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.numero }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{servicio}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.servicio }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{presupuesto}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.presupuesto }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{detalle}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.detalle }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{ciudad}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.ciudad }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "{vendedor}",
+              "replaceText": "={{ $('Armar la propuesta').first().json.vendedor }}"
+            }
+          ]
+        }
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000005",
+      "name": "Completar la propuesta",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        740,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Copiar la plantilla').first().json.id }}"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000006",
+      "name": "Descargar la propuesta en PDF",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Armar la propuesta').first().json.email }}",
+        "subject": "=Propuesta Vereda Café · {{ $('Armar la propuesta').first().json.numero }}",
+        "emailType": "html",
+        "message": "<div style=\"font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#241A12\">\n<p>Hola {{ $('Armar la propuesta').first().json.cliente }}:</p>\n<p>Adjuntamos la propuesta para {{ $('Armar la propuesta').first().json.empresa }}, con el detalle de {{ $('Armar la propuesta').first().json.servicio }} y el presupuesto estimado.</p>\n<p>Puedes verla también en línea: <a href=\"{{ $('Copiar la plantilla').first().json.webViewLink }}\">abrir la propuesta</a>.</p>\n<p>La propuesta tiene validez de 15 días. Si quieres ajustar cantidades o sumar algo, responde este correo y la actualizamos.</p>\n<p>Gracias por considerarnos,<br>{{ $('Armar la propuesta').first().json.vendedor }} · Vereda Café</p>\n</div>",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000007",
+      "name": "Enviar la propuesta",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1180,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "PEGA_AQUI_EL_ID_DE_TU_PLANILLA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Clientes",
+          "mode": "name"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Armar la propuesta').first().json.email }}",
+            "estado": "Propuesta enviada"
+          },
+          "schema": [
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "estado",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "matchingColumns": [
+            "email"
+          ]
+        }
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000008",
+      "name": "Marcar como enviada",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## M04 · De lead a propuesta en PDF\n\n**Qué hace**\n1. El formulario pide los datos de la propuesta.\n2. Busca al cliente en la pestaña `Clientes` por email (para saber si es mayorista, dónde está, etc.).\n3. Copia una plantilla de Google Docs y la renombra.\n4. Reemplaza los placeholders `{cliente}`, `{empresa}`, `{fecha}`, `{numero}`, `{servicio}`, `{presupuesto}`, `{detalle}`, `{ciudad}` y `{vendedor}`.\n5. Descarga el documento **como PDF** (Google Drive → Download → Google File Conversion).\n6. Manda el email con el PDF adjunto y el link al documento.\n7. Marca el lead como `Propuesta enviada` (append or update por email).\n\n**Credenciales**\n- Google Sheets, Google Drive, Google Docs: la misma cuenta OAuth2 de Google.\n- Gmail: OAuth2.\n\n**Qué reemplazar**\n- El ID de la planilla y el ID de la **plantilla** (un Google Doc con esos placeholders en el cuerpo).\n- Crea la pestaña `Clientes` con `email` entre las columnas: es la clave del append or update.\n\n**Ojo**\n- Si el email no existe en `Clientes`, la búsqueda no devuelve filas y el flujo se detiene. Prueba con un email del dataset o deja *Always Output Data* activo.\n- El PDF adjunto sale del campo binario `data` del nodo de Drive. Si cambiás el nombre del campo, actualizalo en *Options → Attachments*.\n- Datos ficticios siempre: la plantilla y la planilla de práctica no deben tener datos reales de clientes.",
+        "height": 540,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b1a1c004-0000-4000-8000-000000000009",
+      "name": "Cómo usar este workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -40
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formulario de propuesta": {
+      "main": [
+        [
+          {
+            "node": "Buscar el cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar el cliente": {
+      "main": [
+        [
+          {
+            "node": "Armar la propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar la propuesta": {
+      "main": [
+        [
+          {
+            "node": "Copiar la plantilla",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copiar la plantilla": {
+      "main": [
+        [
+          {
+            "node": "Completar la propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Completar la propuesta": {
+      "main": [
+        [
+          {
+            "node": "Descargar la propuesta en PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar la propuesta en PDF": {
+      "main": [
+        [
+          {
+            "node": "Enviar la propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar la propuesta": {
+      "main": [
+        [
+          {
+            "node": "Marcar como enviada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1a1c004-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 7 · Agentes en el mundo real — Curso Automatiza</title>
+<meta name="description" content="Canales, sesiones, memoria, aprobaciones humanas y métricas. Publica a Sofi en Telegram con memoria persistente y revisión antes de prometer un reembolso.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+</head>
+<body data-page="modulo" data-module="7" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 07 · Semana 7</p>
+      <h1>Agentes en el mundo real</h1>
+      <p class="lead">Tu agente ya funciona en el chat de prueba. Ahora tiene que atender gente real a las 3 de la mañana, recordar la conversación, pedir permiso antes de prometer un reembolso y dejar registro de todo.</p>
+      <ul class="chips">
+        <li class="chip chip--terra">⏱ 90 minutos</li>
+        <li class="chip">🎯 Nivel avanzado</li>
+        <li class="chip">🛠 Telegram + Postgres</li>
+        <li class="chip chip--salvia">📈 Tarea: publicar, aprobar y medir</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info">
+        <p class="callout__title">En 3 minutos</p>
+        <ul style="margin-bottom:0">
+          <li>El canal se elige por dónde están tus clientes, no por moda. <strong>Telegram</strong> es el más rápido para practicar; WhatsApp, el más burocrático.</li>
+          <li><strong>Sesión = conversación</strong>. Sin session key, la memoria se mezcla entre clientes y el agente contesta con datos de otro.</li>
+          <li>Una aprobación se implementa con <strong>revisión a nivel de tool</strong> o con un <strong>Send and Wait</strong> con botones.</li>
+          <li>Lo mínimo que debes medir: conversaciones, resueltas, derivadas y costo por conversación.</li>
+        </ul>
+      </div>
+
+      <h2>Objetivos del módulo</h2>
+      <ul class="clean">
+        <li>Publicar un agente en Telegram con credenciales seguras.</li>
+        <li>Configurar memoria persistente con una session key correcta.</li>
+        <li>Implementar una aprobación antes de prometer un reembolso.</li>
+        <li>Leer logs y calcular cuatro métricas de operación.</li>
+        <li>Definir derivación, feedback y un plan para cuando el bot se cae.</li>
+      </ul>
+
+      <h3>Cómo usamos los 90 minutos</h3>
+      <ul class="agenda">
+        <li><span class="t">10′</span><div><b>Repaso</b><span>Qué le falta al agente de la semana 6.</span></div></li>
+        <li><span class="t">20′</span><div><b>Canales</b><span>Telegram, WhatsApp, email y chat web.</span></div></li>
+        <li><span class="t">25′</span><div><b>Demo: Sofi en Telegram</b><span>Memoria, tools y aprobación de Camila.</span></div></li>
+        <li><span class="t">15′</span><div><b>Métricas</b><span>Panel simple y lectura de logs.</span></div></li>
+        <li><span class="t">20′</span><div><b>Cierre y tarea</b><span>Publicación, aprobaciones y caída.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="canales">
+      <span class="section__kicker">Concepto 1</span>
+      <h2>El canal no es un detalle técnico</h2>
+      <p class="dropcap">El mismo agente se comporta distinto en cada canal. No es lo mismo un chat de Telegram que un correo con tres semanas de historial o un WhatsApp fuera de la ventana de 24 horas. Elegir canal es una decisión de negocio: dónde están tus clientes y cuánta fricción toleras.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Canal</th><th>Fricción para empezar</th><th>Dónde brilla</th><th>Ojo con</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Telegram</b></td>
+              <td>Un bot con BotFather en diez minutos, gratis.</td>
+              <td>Practicar y equipos internos.</td>
+              <td>Tus clientes no están ahí. No es el canal de una cafetería.</td>
+            </tr>
+            <tr>
+              <td><b>WhatsApp Cloud API</b></td>
+              <td>Verificación de negocio y plantillas aprobadas.</td>
+              <td>Donde está la mayoría de los clientes en LATAM.</td>
+              <td>Ventana de 24 horas, costo por conversación y reglas de Meta.</td>
+            </tr>
+            <tr>
+              <td><b>Email</b></td>
+              <td>Conectar Gmail y leer hilos.</td>
+              <td>B2B, reclamos formales, propuestas.</td>
+              <td>Respuesta lenta; el agente debe leer el hilo completo.</td>
+            </tr>
+            <tr>
+              <td><b>Chat web</b></td>
+              <td>Widget en tu sitio y algo de diseño.</td>
+              <td>Control de marca y experiencia.</td>
+              <td>Requiere web propia y más trabajo de interfaz.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Empieza por Telegram aunque tus clientes no lo usen: la fricción técnica es casi cero y pruebas memoria, tools y aprobaciones en una tarde. WhatsApp es el destino natural de Vereda, pero exige verificación, número dedicado y plantillas. Aprender eso con clientes reales el primer día es mala idea.</p>
+      <div class="callout callout--warn">
+        <p class="callout__title">No estrenes en WhatsApp</p>
+        <p>La ventana de 24 horas de WhatsApp obliga a usar plantillas aprobadas para retomar la conversación. Si el agente no está probado, gastas la semana en trámites. Practica en Telegram y migra cuando esté estable.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sesiones">
+      <span class="section__kicker">Concepto 2</span>
+      <h2>Sesiones y memoria: una conversación por cliente</h2>
+      <p>La <strong>session key</strong> separa una conversación de otra. En Telegram es el chat; en email, el hilo; en la web, un identificador de sesión. Sin esa clave, la memoria es una bolsa compartida y el agente mezcla pedidos.</p>
+      <p>La memoria de ventana (Window Buffer) guarda los últimos turnos y se pierde al reiniciar. La persistente, con <strong>Postgres Chat Memory</strong>, sobrevive y permite que un cliente vuelva al día siguiente. Para soporte alcanzan 8 o 10 turnos: más contexto es más caro y confuso.</p>
+
+      <div class="wf" aria-label="Flujo de un mensaje con sesión y memoria">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Mensaje<small>Telegram, email, web</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Session key<small>chat.id o hilo</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--ai">Memoria<small>últimos 10 turnos</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Agente<small>decide y responde</small></div>
+        </div>
+        <div class="wf__row">
+          <div class="wf__box wf__box--out">Respuesta<small>al cliente</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Log<small>una fila por sesión</small></div>
+        </div>
+        <p class="wf__caption">La misma clave que usa la memoria debe quedar en el log: así puedes reconstruir la conversación.</p>
+      </div>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>La primera prueba usó una clave fija. Con dos teléfonos abiertos, Sofi contestó a un cliente con el pedido del otro. No falló el modelo: falló la session key. Se corrigió usando el chat de Telegram como identificador.</p>
+      </div>
+    </section>
+
+    <section class="section" id="aprobaciones">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Aprobaciones: la IA propone, la persona decide</h2>
+      <p>Hay dos niveles. La <strong>revisión a nivel de tool</strong> se activa con el botón <code class="inline">+</code> sobre la conexión agente→tool y la opción <em>Add human review step</em>. La ejecución se pausa y la persona aprueba o rechaza. La segunda es un <strong>Send and Wait</strong> por Telegram, Slack o Gmail, con botones en el canal.</p>
+      <p>La primera es más rápida y deja todo en n8n; la segunda sirve cuando quien aprueba no vive en n8n. Define un <strong>tiempo máximo de espera</strong>: si nadie responde en 24 horas, el agente avisa que una persona continuará.</p>
+      <p>Los nodos Send and Wait devuelven <code class="inline">respondedAt</code> en ISO-8601: sabes quién aprobó y cuándo. Sin ese registro, una aprobación es una anécdota.</p>
+      <div class="callout callout--tip">
+        <p class="callout__title">Cómo se redacta una aprobación</p>
+        <p>El agente puede decir “lo estoy revisando con el equipo”, no “te devolvemos el dinero” antes de que alguien lo apruebe. Esa diferencia separa un bot confiable de un problema legal.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limites-operativos">
+      <span class="section__kicker">Concepto 4</span>
+      <h2>Rate limits y colas: cuando el volumen aprieta</h2>
+      <p>Los canales imponen límites. Telegram permite del orden de 30 mensajes por segundo en total y tiene un tope por chat; si te pasas, devuelve error 429. WhatsApp tiene sus reglas y costos por conversación. Un agente que manda cinco mensajes por respuesta gasta cuota y paciencia.</p>
+      <p>La solución es la de siempre: <strong>reintentar con espera</strong> ante un 429, un mensaje por turno y una cola si el volumen crece. En n8n self-hosted, el modo cola con Redis procesa en paralelo; en Cloud lo administra la plataforma.</p>
+      <ul class="clean">
+        <li>Reintenta con backoff exponencial: 1 s, 2 s, 4 s. Nunca en bucle inmediato.</li>
+        <li>Revisa la duración máxima de ejecución de tu plan: si la tarea tarda más, pártela en dos pasos.</li>
+        <li>Un agente que tarda 40 segundos en responder se siente roto. Confirma recepción y responde en dos tiempos.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="logs">
+      <span class="section__kicker">Concepto 5</span>
+      <h2>Logs, evaluación y feedback</h2>
+      <p>Sin registro no hay operación. Cada conversación deja una fila con session key, fecha, intención, tools, resuelto, derivado, aprobaciones, tokens y costo. Copia el <strong>ID de ejecución</strong> de n8n: es el puente con el detalle técnico.</p>
+      <p>Una vez por semana, toma veinte conversaciones y clasifícalas: resuelta, derivada bien, fallida. Lee las fallidas completas. El patrón se repite: falta una regla, una tool devuelve de más o preguntaron algo que nunca cargaste.</p>
+      <p>El feedback es la otra señal. Dos botones (“¿te sirvió?”) y una columna alcanzan. No necesitas encuestas: necesitas saber si la gente se fue conforme o se fue a WhatsApp a preguntar lo mismo.</p>
+      <div class="kpis">
+        <div class="kpi"><b>4</b><span>métricas mínimas: conversaciones, resueltas, derivadas y costo.</span></div>
+        <div class="kpi"><b>20</b><span>conversaciones reales por semana para evaluar.</span></div>
+        <div class="kpi"><b>1</b><span>mejora por semana, no diez.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="derivacion">
+      <span class="section__kicker">Concepto 6</span>
+      <h2>Derivar bien, medir el costo real</h2>
+      <p>Derivar no es fracasar: es una salida digna. El cliente debe saber que una persona continúa y en cuánto tiempo. Camila necesita el resumen, el pedido, lo que se intentó y el tono. Sin eso, la derivación solo cambia de pantalla el problema.</p>
+      <p>El costo de atender todo el día se calcula por conversación. Con un modelo económico y cuatro llamadas, cada una cuesta del orden de <strong>USD 0,0016</strong> (precio de referencia a dic-2026, <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">lista oficial</a>). Ochenta diarias son unos cuatro dólares al mes en modelo; lo caro es tu tiempo de revisión.</p>
+      <p>Pon un presupuesto diario y una alerta. Si el gasto se dispara, casi siempre es un bucle o una tool que devuelve demasiado. El número te avisa antes que el cliente.</p>
+    </section>
+
+    <section class="section" id="demo">
+      <span class="section__kicker">Demo guiada</span>
+      <h2>Sofi en Telegram: memoria y aprobación</h2>
+      <p>Vas a publicar a Sofi con memoria por chat, búsqueda de pedidos y aprobación de Camila antes de un reembolso.</p>
+
+      <ol class="steps">
+        <li>
+          <strong>Crea el bot</strong>
+          <p>En Telegram, habla con <strong>BotFather</strong>, usa <code class="inline">/newbot</code> y guarda el token. No lo pegues en el chat ni en un repositorio: va a una credencial de n8n.</p>
+        </li>
+        <li>
+          <strong>Conecta el trigger</strong>
+          <p><strong>Telegram Trigger</strong> con el evento <em>Message</em> y la credencial del bot. Usa <code class="inline">message.chat.id</code> como sesión y prueba con dos teléfonos: cada uno debe tener su conversación.</p>
+        </li>
+        <li>
+          <strong>Agrega memoria</strong>
+          <p><strong>Postgres Chat Memory</strong> con Supabase, la misma session key y 10 turnos de ventana. Revisa que cada chat tenga su fila.</p>
+        </li>
+        <li>
+          <strong>Configura el agente</strong>
+          <p><strong>AI Agent</strong> (Tools Agent) con un modelo económico, las tools del módulo 6 y este system prompt.</p>
+          <div class="prompt">
+            <div class="code__bar"><span>System prompt de Sofi</span><button class="copy" data-copy="#prompt-sofi">Copiar</button></div>
+            <pre><code id="prompt-sofi">Eres Sofi, la asistente de Vereda Café en Telegram. Ayudas con pedidos,
+productos y suscripciones.
+
+Reglas:
+1. Saluda por el nombre si lo sabes; si no, pregúntalo.
+2. Antes de hablar de un pedido, pide el número (V-0000) y usa
+   buscar_pedido. No supongas el estado.
+3. Precios y políticas solo con buscar_en_faq. Si no aparece, dilo y deriva.
+4. Nunca prometas reembolsos, descuentos ni fechas exactas. Di:
+   "lo estoy revisando con el equipo".
+5. Deriva con escalar_a_camila si hay enojo, amenaza legal o dos
+   intentos fallidos.
+6. Mensajes de menos de 80 palabras, un tema por mensaje.
+7. No pidas datos de tarjeta, contraseñas ni documentos.
+8. Si no sabes algo, dilo. No inventes.</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Pon la aprobación</strong>
+          <p>Crea <code class="inline">preparar_reembolso</code>, una tool que solo arma la propuesta. En la conexión agente→tool usa <code class="inline">+</code> y <em>Add human review step</em>: Camila aprueba en n8n. Si prefieres que apruebe desde Telegram, usa un <strong>Send and Wait</strong> con botones.</p>
+        </li>
+        <li>
+          <strong>Registra cada conversación</strong>
+          <p>Agrega un nodo de <strong>Google Sheets</strong> al final que escriba una fila por sesión. Estas son las columnas mínimas:</p>
+          <div class="code">
+            <div class="code__bar"><span>Hoja Conversaciones</span><button class="copy" data-copy="#log-conv">Copiar</button></div>
+            <pre><code id="log-conv">session_id | fecha | cliente | intencion | tools | resuelto | derivado | aprobaciones | tokens_in | tokens_out | costo_usd</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Publica y vigila</strong>
+          <p>Activa el workflow y prueba 48 horas con dos teléfonos y un cliente de confianza. Revisa errores y demoras antes de abrirlo.</p>
+        </li>
+        <li>
+          <strong>Importa la versión armada</strong>
+          <p>El workflow completo está en <a href="../workflows/m07-agente-telegram.json">m07-agente-telegram.json</a>. Reemplaza token, hoja y credenciales.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="vereda">
+      <span class="section__kicker">Caso</span>
+      <h2>En Vereda: Sofi atiende, Camila aprueba</h2>
+      <p>Sofi quedó publicada en el Telegram interno de Vereda y en un enlace para clientes frecuentes. Resuelve consultas de estado, precios y suscripción con memoria de la conversación. Cuando aparece un reembolso, arma la propuesta y espera la aprobación de Camila.</p>
+      <p>Camila revisa dos o tres aprobaciones por día y dedica quince minutos a leer las conversaciones derivadas. No revisa todo: revisa lo que Sofi marcó como delicado. Ese es el punto del diseño.</p>
+      <div class="kpis">
+        <div class="kpi"><b>60%</b><span>de consultas de estado resueltas sin humano.</span></div>
+        <div class="kpi"><b>2</b><span>aprobaciones diarias, en promedio.</span></div>
+        <div class="kpi"><b>15′</b><span>de revisión diaria de Camila.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="para-tu-negocio">
+      <span class="section__kicker">Adaptación</span>
+      <h2>Para tu negocio</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Clínica o consultorio</h3>
+          <p>Recordatorios y confirmación de turnos. Nunca resultados ni diagnósticos por chat.</p>
+        </article>
+        <article class="card">
+          <h3>Estudio contable</h3>
+          <p>Estado de trámites y vencimientos en WhatsApp. Deriva todo lo que implique una decisión fiscal.</p>
+        </article>
+        <article class="card">
+          <h3>Inmobiliaria</h3>
+          <p>Coordinación de visitas y requisitos. La aprobación humana queda para descuentos y reservas.</p>
+        </article>
+        <article class="card">
+          <h3>E-commerce</h3>
+          <p>Postventa en WhatsApp: estado, cambios y devoluciones. Reembolsos siempre con aprobación.</p>
+        </article>
+        <article class="card">
+          <h3>Agencia o estudio</h3>
+          <p>Primer contacto y estado de proyectos. Deriva las cuentas grandes a la persona responsable.</p>
+        </article>
+        <article class="card">
+          <h3>Gastronomía</h3>
+          <p>Reservas y menú del día. Nunca confirmes una mesa sin mirar la disponibilidad real.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head">
+        <div>
+          <span class="task-box__label">Tarea de la semana</span>
+          <h2 style="margin-top:10px">Publica el agente, consigue 2 aprobaciones y mide</h2>
+        </div>
+        <span class="task-progress">0 de 6 pasos marcados</span>
+      </div>
+      <div class="task-box__meta">
+        <span><b>Entregable:</b> agente activo + 2 aprobaciones registradas + panel de métricas</span>
+        <span><b>Tiempo:</b> 120–150 min</span>
+        <span><b>Se entrega:</b> antes de la clase 8</span>
+      </div>
+      <p>El criterio no es “quedó lindo”: es que atienda, derive y deje registro sin que lo mires todo el tiempo.</p>
+
+      <h3>Paso a paso</h3>
+      <ol>
+        <li><strong>Publica en Telegram</strong> con trigger, memoria y prompt. Actívalo y pruébalo con dos teléfonos.</li>
+        <li><strong>Define la política de aprobación</strong>: qué acciones, quién aprueba y en cuánto tiempo. Escríbela en el workflow.</li>
+        <li><strong>Consigue dos aprobaciones</strong> con un reembolso y un descuento simulados. Registra quién, cuándo y qué decidió.</li>
+        <li><strong>Crea la hoja Conversaciones</strong> con las columnas del módulo y registra todas las sesiones de la semana.</li>
+        <li><strong>Arma el panel</strong>: conversaciones, resueltas, derivadas, tasa de resolución y costo estimado de los últimos siete días.</li>
+        <li><strong>Revisa diez conversaciones</strong> y anota tres mejoras. Suma un plan para cuando el bot esté caído.</li>
+      </ol>
+
+      <h3>Checklist de entrega</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="m7-t1"><span>Agente activo en Telegram con memoria por chat.</span></label></li>
+        <li><label><input type="checkbox" data-task="m7-t2"><span>Política de aprobación escrita y visible.</span></label></li>
+        <li><label><input type="checkbox" data-task="m7-t3"><span>Dos aprobaciones registradas con fecha y decisión.</span></label></li>
+        <li><label><input type="checkbox" data-task="m7-t4"><span>Hoja Conversaciones con todas las sesiones.</span></label></li>
+        <li><label><input type="checkbox" data-task="m7-t5"><span>Panel con las cuatro métricas y el costo.</span></label></li>
+        <li><label><input type="checkbox" data-task="m7-t6"><span>Plan de caída y tres mejoras priorizadas.</span></label></li>
+      </ul>
+
+      <details class="solution">
+        <summary>Ver solución paso a paso</summary>
+        <div class="solution__body">
+          <p><strong>1. Panel mínimo.</strong> Una fila por día: conversaciones, resueltas, derivadas, tasa (resueltas ÷ conversaciones) y costo.</p>
+          <p><strong>2. Costo.</strong> Tokens de entrada y salida por conversación, por el precio del modelo, más canal y plan. En self-hosted pagas el servidor.</p>
+          <p><strong>3. Aprobaciones.</strong> Prueba una aprobada y una rechazada: el rechazo no debe ejecutar la acción y el cliente debe recibir otra respuesta.</p>
+          <p><strong>4. Bot caído.</strong> Pausa el workflow y escribe: debe quedar claro que no hay respuesta automática. Define quién revisa el canal.</p>
+          <p><strong>5. Aprobación.</strong> El agente responde, deriva y registra; las aprobaciones tienen fecha y decisión; el panel usa datos reales. Si prometió un reembolso sin aprobación, no está aprobada.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--warn" style="margin-bottom:0">
+        <p class="callout__title">Avisa cuando el bot no está</p>
+        <p>Un agente caído que nadie nota es peor que no tener agente. Configura una alerta por error y un mensaje de ausencia en el canal. En el módulo 9 lo conviertes en monitoreo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <h2>Errores comunes en producción</h2>
+      <details class="acc" open>
+        <summary>Contestar todo sin escalar</summary>
+        <div class="acc__body"><p>Un agente que nunca deriva parece eficiente hasta que inventa una solución. Define el criterio y pruébalo con casos reales.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Memoria infinita</summary>
+        <div class="acc__body"><p>Guardar todo encarece cada mensaje y arrastra decisiones viejas. Ventana de 8 a 10 turnos y un resumen de datos clave.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Prometer sin aprobación</summary>
+        <div class="acc__body"><p>Un reembolso prometido es una obligación de la marca. Se bloquea en el flujo, no se pide por favor en el prompt.</p></div>
+      </details>
+      <details class="acc">
+        <summary>No avisar cuando el bot está caído</summary>
+        <div class="acc__body"><p>Los clientes escriben y nadie responde. Alerta por error, mensaje de ausencia y alguien responsable del canal.</p></div>
+      </details>
+      <details class="acc">
+        <summary>Usar el bot en un canal público sin pruebas</summary>
+        <div class="acc__body"><p>Un enlace público con un agente sin probar es una demostración de tus fallas. Prueba antes de difundir.</p></div>
+      </details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span>
+      <h2>Quiz del módulo</h2>
+      <p>Cinco preguntas. Puedes reintentar; el objetivo es entender.</p>
+
+      <div class="quiz" data-quiz="m7">
+        <article class="quiz-q" data-correct="c" data-explain="La session key separa una conversación de otra. Si es fija, la memoria mezcla clientes y el agente responde con datos ajenos.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué pasa si todos los clientes comparten la misma session key?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">El agente responde más rápido.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Se ahorra memoria y baja el costo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">La memoria se mezcla y un cliente puede ver datos de otro.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">No pasa nada: la memoria es solo un adorno.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="Postgres guarda el historial en una tabla y sobrevive a reinicios; Window Buffer Memory se pierde.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Cuál es la diferencia entre Window Buffer Memory y Postgres Chat Memory?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Window Buffer Memory guarda para siempre; Postgres se borra al reiniciar.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Postgres persiste el historial; Window Buffer Memory se pierde al reiniciar.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Son lo mismo con distinto nombre.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Postgres solo funciona con Telegram.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="d" data-explain="La aprobación se bloquea en el flujo: el agente prepara y la persona decide antes de ejecutar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Dónde se implementa la aprobación antes de un reembolso?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">En el prompt, pidiendo por favor que no reembolse.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">En la temperatura del modelo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">En la memoria de ventana.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">En la conexión agente→tool, con revisión humana, o en un Send and Wait.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="a" data-explain="Un 429 indica que superaste el límite. Espera y reintenta con backoff, no en bucle.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> Telegram responde con error 429. ¿Qué haces?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Esperar y reintentar con backoff; mandar un solo mensaje por turno.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Reintentar de inmediato hasta que pase.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Cambiar el token del bot.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Aumentar el máximo de iteraciones.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <article class="quiz-q" data-correct="b" data-explain="El volumen no dice si sirve. La tasa de resolución y derivación muestran si resuelve o solo conversa.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Qué métrica indica mejor si el agente funciona?</p>
+          <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Cantidad total de mensajes enviados.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Tasa de resolución y tasa de derivación.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Cantidad de tools conectadas.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Tamaño del prompt.</button>
+          </div>
+          <p class="quiz-feedback"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <p class="quiz-progress"><b>0</b> de 5 correctas</p>
+          <button type="button" class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <h2>Recursos del módulo</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Workflow listo</h3>
+          <p><a href="../workflows/m07-agente-telegram.json">m07-agente-telegram.json</a></p>
+          <p>Telegram, memoria y aprobación.</p>
+        </article>
+        <article class="card">
+          <h3>Datos de práctica</h3>
+          <p><a href="../datos/pedidos-ejemplo.csv">pedidos-ejemplo.csv</a> · <a href="../datos/politicas-vereda.md">politicas-vereda.md</a></p>
+          <p>Pedidos y políticas para Sofi.</p>
+        </article>
+        <article class="card">
+          <h3>Canales</h3>
+          <p><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram Bot API</a> · <a href="https://developers.facebook.com/docs/whatsapp/cloud-api" target="_blank" rel="noopener">WhatsApp Cloud API</a></p>
+          <p>Límites y reglas de cada canal.</p>
+        </article>
+        <article class="card">
+          <h3>Documentación</h3>
+          <p><a href="https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools" target="_blank" rel="noopener">Aprobaciones de tools</a> · <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">planes de n8n</a></p>
+          <p>Revisión humana y límites por plan.</p>
+        </article>
+      </div>
+
+      <h3>Glosario mínimo</h3>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <tbody>
+            <tr><td><b>Sesión</b></td><td>Una conversación identificada por una clave única.</td></tr>
+            <tr><td><b>Rate limit</b></td><td>Tope de mensajes o solicitudes que impone un canal.</td></tr>
+            <tr><td><b>Cola</b></td><td>Mecanismo para procesar ejecuciones en orden sin saturar.</td></tr>
+            <tr><td><b>HITL</b></td><td>Aprobación humana antes de ejecutar una acción sensible.</td></tr>
+            <tr><td><b>Handoff</b></td><td>Derivación a una persona con el contexto de la conversación.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="module-end" id="cierre">
+      <h2>Cerraste el módulo 07</h2>
+      <p>Sofi atiende, recuerda, pide permiso y deja registro. La semana que viene dejas de tener un agente y empiezas a tener un equipo: subflujos, MCP y agentes que se coordinan.</p>
+      <button class="btn js-complete" disabled>Marcar módulo como completado</button>
+      <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
+    </section>
+
+    <nav class="modnav" id="modnav" aria-label="Navegación entre módulos"></nav>
+
+  </main>
+</div>
+
+<footer id="footer"></footer>
+</body>
+</html>

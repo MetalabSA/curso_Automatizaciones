@@ -1,0 +1,13 @@
+pedido_id,fecha,cliente,email,producto,cantidad,total,estado,seguimiento
+VC-2026-1041,2026-11-18,Lucía Ferrer,lucia.ferrer@example.com,Etiopía Guji 250 g,1,12900,entregado,https://envios.vereda.example/rastreo/VC-2026-1041
+VC-2026-1042,2026-11-19,Martín Salas,martin.salas@example.com,Colombia Huila 500 g,3,52500,entregado,https://envios.vereda.example/rastreo/VC-2026-1042
+VC-2026-1043,2026-11-21,Carolina Duarte,caro.duarte@example.com,Suscripción mensual 500 g,1,18500,enviado,https://envios.vereda.example/rastreo/VC-2026-1043
+VC-2026-1044,2026-11-23,Julián Paredes,julian.paredes@example.com,Blend Vereda 500 g,2,31000,enviado,https://envios.vereda.example/rastreo/VC-2026-1044
+VC-2026-1045,2026-11-24,Agustina Reyes,agus.reyes@example.com,Descafeinado 250 g,1,13500,preparando,
+VC-2026-1046,2026-11-25,Pablo Godoy,pablo.godoy@example.com,Suscripción 3 meses (regalo),1,54000,pagado,
+VC-2026-1047,2026-11-26,Bruno Casas,bruno.casas@example.com,Kit de cata Vereda,1,24000,entregado,https://envios.vereda.example/rastreo/VC-2026-1047
+VC-2026-1048,2026-11-27,Estudio Norte Café,hola@estudionorte.example.com,Colombia Huila 1 kg,12,336000,preparando,
+VC-2026-1049,2026-11-28,Valentina Ortiz,valen.ortiz@example.com,Kit de cata Vereda,1,24000,entregado,https://envios.vereda.example/rastreo/VC-2026-1049
+VC-2026-1050,2026-11-29,Sofía Méndez,sofia.mendez@example.com,Etiopía Guji 250 g,2,25800,cancelado,
+VC-2026-1051,2026-11-30,Café de la Esquina,compras@cafedelaesquina.example.com,Blend Vereda 1 kg,20,270000,pagado,
+VC-2026-1052,2026-12-01,Lucía Ferrer,lucia.ferrer@example.com,Colombia Huila 250 g,1,10500,devolucion_pendiente,https://envios.vereda.example/rastreo/VC-2026-1052

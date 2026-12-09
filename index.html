@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatiza tu negocio: de 0 a 100 con IA — Curso semanal</title>
+<meta name="description" content="Curso semanal de 10 módulos para dueños de negocio: automatizaciones con n8n, IA aplicada, RAG y agentes. Práctico, sin humo y con proyecto final. Caso de estudio: Vereda Café.">
+<meta name="theme-color" content="#fbf7f0">
+<meta name="author" content="Leonardo Esperon">
+<meta property="og:title" content="Automatiza tu negocio: de 0 a 100 con IA">
+<meta property="og:description" content="De tu primer workflow en n8n a agentes de IA que atienden y venden. 10 módulos, 90 minutos por semana, sin programar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="inicio" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">Curso semanal · 10 módulos + proyecto final</p>
+        <h1>Que la IA y las automatizaciones <em>trabajen para tu negocio</em>.</h1>
+        <p class="lead">De tu primer workflow en n8n a agentes que atienden clientes, preparan presupuestos y te devuelven horas. Un camino de 0 a 100, pensado para dueños de negocio que no programan.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn-arrow" href="modulos/01-fundamentos.html">Empezar por el módulo 1</a>
+          <a class="btn btn--ghost" href="#ruta">Ver la ruta completa</a>
+        </div>
+        <div class="hero__meta">
+          <div><b>10</b>semanas, una por módulo</div>
+          <div><b>90 min</b>por clase en vivo</div>
+          <div><b>0</b>líneas de código obligatorias</div>
+          <div><b>1</b>proyecto real de punta a punta</div>
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="flow-card">
+          <div class="flow-card__bar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="flow-card__title">Vereda Café · agente de soporte</span>
+          </div>
+          <div class="flow flow--col">
+            <div class="flow__node"><span class="ico">💬</span> Llega un mensaje de WhatsApp</div>
+            <div class="flow__arrow">↓</div>
+            <div class="flow__node flow__node--ia"><span class="ico">🧠</span> Agente IA entiende el pedido</div>
+            <div class="flow__arrow">↓</div>
+            <div class="flow__node"><span class="ico">🔎</span> Busca el pedido en Google Sheets</div>
+            <div class="flow__arrow">↓</div>
+            <div class="flow__node flow__node--go"><span class="ico">✉️</span> Responde, etiqueta y deriva a Camila</div>
+          </div>
+          <div class="flow-note">
+            <span class="tag-live">Corriendo solo</span>
+            <span>3 h 40 min ahorradas esta semana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTAS -->
+  <section style="background:var(--papel);border-bottom:1px solid var(--linea)">
+    <div class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;justify-content:center">
+      <span style="font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);font-weight:700">Vas a trabajar con</span>
+      <span class="badge badge--tinta">n8n</span>
+      <span class="badge">OpenAI</span>
+      <span class="badge">Google Gemini</span>
+      <span class="badge">Google Workspace</span>
+      <span class="badge">Telegram</span>
+      <span class="badge">MCP</span>
+      <span class="badge">Google Sheets</span>
+    </div>
+  </section>
+
+  <!-- PROBLEMA / PROMESA -->
+  <section class="section-land">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">Por qué este curso existe</span>
+        <h2>La IA no te falta. Te falta un sistema que la ponga a trabajar.</h2>
+        <p>Comprar ChatGPT no cambió tu negocio. Automatizar tres tareas bien elegidas, sí. La diferencia está en el criterio: qué automatizar, cómo medirlo y cuándo conviene que decida una persona.</p>
+      </div>
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+        <article class="card">
+          <div class="card__num">01</div>
+          <h3>El día se va en lo repetitivo</h3>
+          <p>Responder “¿llegó mi pedido?”, copiar datos de un formulario a una planilla, mandar el mismo mail con el nombre cambiado. Horas que no facturas.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">02</div>
+          <h3>La IA responde lindo, pero no resuelve</h3>
+          <p>Un chat que improvisa no conoce tus precios ni tus políticas. Sin datos, herramientas y límites, es un asistente simpático y caro.</p>
+        </article>
+        <article class="card">
+          <div class="card__num">03</div>
+          <h3>Automatizar sin criterio sale caro</h3>
+          <p>Flujos que se rompen en silencio, prompts que alucinan, costos que se disparan. El curso te enseña a medir antes de escalar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="section-land section-land--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">Al terminar las 10 semanas</span>
+        <h2>Qué vas a poder hacer sin ayuda de nadie</h2>
+        <p>No es una lista de temas: es una lista de cosas que vas a tener funcionando en tu negocio.</p>
+      </div>
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <article class="card">
+          <h3>1. Elegir con criterio</h3>
+          <p>Detectar las 5 tareas que más horas te comen, estimar el retorno y descartar las que no conviene automatizar todavía.</p>
+        </article>
+        <article class="card">
+          <h3>2. Conectar tu negocio</h3>
+          <p>Formularios, Google Sheets, Gmail, Drive y WhatsApp hablando entre sí con n8n, sin depender de nadie.</p>
+        </article>
+        <article class="card">
+          <h3>3. Usar IA de verdad</h3>
+          <p>Clasificar, extraer y resumir con salidas estructuradas. Prompts que puedes medir, no que “parecen andar”.</p>
+        </article>
+        <article class="card">
+          <h3>4. Entrenar un asistente</h3>
+          <p>Un asistente que responde con tus documentos, catálogo y políticas, con citas y control de alucinaciones (RAG).</p>
+        </article>
+        <article class="card">
+          <h3>5. Poner agentes a trabajar</h3>
+          <p>Agentes con herramientas, memoria y derivación a humanos: atención 24/7, presupuestos y seguimiento.</p>
+        </article>
+        <article class="card">
+          <h3>6. Escalar sin romper nada</h3>
+          <p>Costos, seguridad, errores y métricas. Un tablero para saber qué ahorra, qué falla y qué conviene automatizar después.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTA -->
+  <section class="section-land" id="ruta">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">La ruta · de menor a mayor</span>
+        <h2>10 módulos, una semana cada uno</h2>
+        <p>Cada clase abre un tema, lo muestra funcionando y te deja una tarea concreta. El módulo queda abierto para practicar y el siguiente se habilita la semana que viene.</p>
+      </div>
+      <div id="cohorte-status" hidden></div>
+      <div class="card" style="margin:0 0 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--dorado-claro);border-color:#ecd7ab">
+        <div style="max-width:640px">
+          <p class="card__kicker" style="color:#77571c;margin-bottom:4px">Antes de la semana 1 · 30 minutos</p>
+          <p style="margin:0;font-size:.92rem"><strong>Puesta a punto:</strong> crea tu cuenta de n8n, conecta Google y genera tu API key con límite de gasto. Si no lo haces ahora, la primera clase se te va en instalación.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="empezar.html">Abrir la puesta a punto</a>
+      </div>
+      <div class="ruta">
+        <a class="ruta-item" href="quick-wins.html">
+          <span class="ruta-item__num">00</span>
+          <div><h3>Quick wins con ChatGPT</h3><p>Tres victorias rápidas con la herramienta que ya conoces: contexto, bandeja y propuesta. Para perder el miedo y ver el techo.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--dorado">Semana 0 · opcional</span><span>60–90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="1" href="modulos/01-fundamentos.html">
+          <span class="ruta-item__num">01</span>
+          <div><h3>Automatizar sin humo</h3><p>Qué es automatizar, el espectro regla → IA → agente, cuándo no conviene y cómo calcular el retorno. Tu primer flujo.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--salvia">Nivel cero</span><span>Semana 1 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="2" href="modulos/02-n8n.html">
+          <span class="ruta-item__num">02</span>
+          <div><h3>n8n de cero</h3><p>Triggers, datos, expresiones, condiciones, errores y versiones. El taller donde tu primer flujo queda funcionando solo.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--salvia">Nivel cero</span><span>Semana 2 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="3" href="modulos/03-ia-practica.html">
+          <span class="ruta-item__num">03</span>
+          <div><h3>IA que trabaja</h3><p>Prompts, tokens, temperatura y salidas en JSON. Clasificar emails, extraer datos y resumir sin inventar.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--dorado">Inicial</span><span>Semana 3 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="4" href="modulos/04-google-workspace.html">
+          <span class="ruta-item__num">04</span>
+          <div><h3>Tu negocio conectado</h3><p>Google Sheets como base de datos, Gmail, Drive y Docs. CRM mínimo, presupuestos en PDF y recordatorios.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--dorado">Inicial</span><span>Semana 4 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="5" href="modulos/05-rag.html">
+          <span class="ruta-item__num">05</span>
+          <div><h3>Tu conocimiento disponible</h3><p>RAG, embeddings y chunking. Un asistente que responde con tus documentos y cita la fuente.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--terra">Intermedio</span><span>Semana 5 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="6" href="modulos/06-agentes.html">
+          <span class="ruta-item__num">06</span>
+          <div><h3>Agentes: la IA que decide y actúa</h3><p>Herramientas, memoria y bucles. Un agente de soporte que consulta pedidos, responde y escala a un humano.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--terra">Intermedio</span><span>Semana 6 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="7" href="modulos/07-agentes-produccion.html">
+          <span class="ruta-item__num">07</span>
+          <div><h3>Agentes en el mundo real</h3><p>Telegram, memoria persistente, aprobaciones humanas y logs. Tu agente atendiendo 24/7 sin descontrolarse.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--tinta">Avanzado</span><span>Semana 7 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="8" href="modulos/08-orquestacion.html">
+          <span class="ruta-item__num">08</span>
+          <div><h3>Orquesta</h3><p>Subflujos reutilizables, MCP y equipos de agentes. Un investigador, un redactor y un editor trabajando en serie.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--tinta">Avanzado</span><span>Semana 8 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="9" href="modulos/09-produccion.html">
+          <span class="ruta-item__num">09</span>
+          <div><h3>Producción sin sustos</h3><p>Seguridad, prompt injection, backups, alertas y costos. El tablero que te dice si la automatización rinde.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--tinta">Avanzado</span><span>Semana 9 · 90 min</span></div>
+        </a>
+        <a class="ruta-item" data-module="10" href="modulos/10-escalar.html">
+          <span class="ruta-item__num">10</span>
+          <div><h3>Escalar</h3><p>De automatización suelta a ventaja competitiva: productizar, capacitar al equipo y plan de 90 días.</p></div>
+          <div class="ruta-item__meta"><span class="badge badge--terra">De 100</span><span>Semana 10 · 90 min</span></div>
+        </a>
+      </div>
+
+      <div class="card" style="margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--tinta);border-color:var(--tinta)">
+        <div>
+          <p class="card__kicker" style="color:var(--dorado)">Semanas 11 y 12</p>
+          <h3 style="color:#fff;margin-bottom:6px">Proyecto final: el gemelo digital de Vereda</h3>
+          <p style="color:#cbbba8;font-size:.9rem;margin:0">Integras todo en un solo sistema: lead → calificación → propuesta → onboarding → agente de soporte → reporte semanal. Con rúbrica de 100 puntos y presentación de 5 minutos.</p>
+        </div>
+        <a class="btn" href="proyecto.html" style="background:#fff;color:var(--tinta)">Ver el proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASO -->
+  <section class="section-land section-land--alt" id="caso">
+    <div class="wrap">
+      <div class="caso">
+        <div>
+          <span class="overline">El hilo conductor</span>
+          <h2>Todos los ejemplos pasan en Vereda Café</h2>
+          <p>Un negocio ficticio, chico y real como el tuyo: una tostaduría de especialidad con tienda online, suscripciones y venta mayorista. Camila, la fundadora, tiene cuatro personas y demasiadas tareas repetitivas.</p>
+          <p>Semana a semana vas a construir el “equipo digital” de Vereda: los flujos, los prompts, el asistente y los agentes. Al final, el negocio funciona con menos intervención manual y más criterio.</p>
+          <ul class="clean">
+            <li>Un caso con datos, documentos y decisiones reales.</li>
+            <li>Cada módulo incluye el bloque <strong>“Para tu negocio”</strong> para adaptarlo a tu rubro.</li>
+            <li>Workflows descargables para importar en n8n y comparar con los tuyos.</li>
+          </ul>
+        </div>
+        <aside class="caso__panel">
+          <p class="eyebrow" style="color:var(--dorado)">Vereda Café · Buenos Aires</p>
+          <h3>“Quiero dejar de ser el cuello de botella.”</h3>
+          <p>Camila vende café de especialidad, suscripciones y mayorista. Su equipo: Tomás en operaciones, Sofía en marketing y Bruno en el mostrador.</p>
+          <div class="mini-kpi"><span>Pedidos por año</span><b>1.200</b></div>
+          <div class="mini-kpi"><span>Consultas por WhatsApp</span><b>+90/sem</b></div>
+          <div class="mini-kpi"><span>Horas en tareas repetitivas</span><b>22/sem</b></div>
+          <div class="mini-kpi"><span>Meta del curso</span><b>−20 h/mes</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="section-land">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">Cómo es una clase</span>
+        <h2>90 minutos: una idea, una demo, una tarea</h2>
+        <p>Nada de teoría sin aplicación. Cada encuentro tiene el mismo ritmo, para que puedas dictarlo y seguirlo sin fricción.</p>
+      </div>
+      <div class="steps-land">
+        <article><h3>Repaso (10′)</h3><p>Qué quedó de la semana anterior, dudas frecuentes y una victoria de alguien del grupo.</p></article>
+        <article><h3>Concepto (25′)</h3><p>Una idea por clase, con ejemplos del caso Vereda y de otros rubros.</p></article>
+        <article><h3>Demo en vivo (30′)</h3><p>Construimos el flujo en pantalla, incluido lo que se rompe y cómo se arregla.</p></article>
+        <article><h3>Tarea (15′ + 10′)</h3><p>Arrancas la tarea en clase y te llevas el paso a paso, la solución y el workflow.</p></article>
+      </div>
+      <h3 style="margin-top:44px">Y entre clase y clase</h3>
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <article class="card"><h3>Antes (20′)</h3><p>Lees el módulo que se abre esa semana. Llegás con dudas, no en blanco.</p></article>
+        <article class="card"><h3>En clase (90′)</h3><p>Repaso, concepto, demo en vivo y el arranque de la tarea.</p></article>
+        <article class="card"><h3>Después (45–60′)</h3><p>Terminas la tarea con el módulo abierto y la solución a mano. Se entrega antes de la próxima.</p></article>
+        <article class="card"><h3>Semana siguiente</h3><p>Se habilita el próximo módulo. El anterior queda abierto para siempre: puedes volver cuando lo necesites.</p></article>
+      </div>
+      <div class="card-grid" style="margin-top:18px">
+        <article class="card"><h3>📓 Material del alumno</h3><p>Cada módulo con objetivos, agenda, ejemplos, demo, errores comunes y quiz autocorregido.</p></article>
+        <article class="card"><h3>🧰 Workflows listos</h3><p>Archivos JSON que se importan en n8n y se conectan a tus cuentas. Sin copiar nodo por nodo.</p></article>
+        <article class="card"><h3>🧭 Guía del instructor</h3><p>Plan de clase minuto a minuto, preguntas, demo y rúbrica de evaluación.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section class="section-land section-land--alt" id="roi-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">Haz la cuenta antes de empezar</span>
+        <h2>¿Cuánto te cuesta no automatizar?</h2>
+        <p>Una estimación rápida para decidir con números, no con entusiasmo. Cambia los valores y mira el resultado.</p>
+      </div>
+      <div class="roi" id="roi">
+        <div class="roi__form">
+          <div class="roi__row">
+            <label for="roi-horas">Horas repetitivas por semana</label>
+            <input type="number" id="roi-horas" value="6" min="0" max="80" step="1">
+          </div>
+          <div class="roi__row">
+            <label for="roi-costo">Costo por hora (tu moneda)</label>
+            <input type="number" id="roi-costo" value="8000" min="0" step="500">
+          </div>
+          <div class="roi__row">
+            <label for="roi-pct">¿Qué porcentaje se puede automatizar?</label>
+            <input type="range" id="roi-pct" min="0" max="100" step="5" value="50">
+            <span id="roi-pct-out" style="font-weight:700;color:var(--terracota-osc)">50%</span>
+          </div>
+          <div class="roi__row">
+            <label for="roi-setup">Horas para implementarlo</label>
+            <input type="number" id="roi-setup" value="24" min="0" step="2">
+          </div>
+          <p class="roi__note">Estimación simple: horas semanales × 4,33 semanas × porcentaje automatizable. No incluye el costo de las herramientas ni el tiempo de mantenimiento.</p>
+        </div>
+        <div class="roi__out">
+          <h3>Tu oportunidad</h3>
+          <p class="roi__label">Ahorro estimado por mes</p>
+          <p class="roi__big" id="roi-mes">$0</p>
+          <div class="roi__line"><span>Ahorro por año</span><b id="roi-anio">$0</b></div>
+          <div class="roi__line"><span>Horas recuperadas por mes</span><b id="roi-horas-out">0 h</b></div>
+          <div class="roi__line"><span>Inversión en horas de implementación</span><b id="roi-inversion">$0</b></div>
+          <div class="roi__line"><span>Se paga solo en</span><b id="roi-payback">—</b></div>
+          <p class="roi__note">Si el número te sorprende, el problema no es la IA: es que todavía no la estás usando.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="section-land">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="overline">Honestidad antes de anotarte</span>
+        <h2>¿Es para ti?</h2>
+      </div>
+      <div class="compare">
+        <div class="compare__col compare__col--good">
+          <h4>Sí, si…</h4>
+          <ul>
+            <li>Tienes un negocio o trabajas en uno y quieres recuperar horas.</li>
+            <li>Usas Google Workspace, WhatsApp o email todos los días.</li>
+            <li>Probaste ChatGPT pero no lograste que resuelva tareas reales.</li>
+            <li>Puedes dedicar 90 minutos por semana + 1 hora de tarea.</li>
+            <li>No sabes programar y no quieres aprender un lenguaje para esto.</li>
+            <li>Te interesa medir costos y riesgos, no solo “probar IA”.</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--bad">
+          <h4>Mejor no, si…</h4>
+          <ul>
+            <li>Buscas un curso de programación o de machine learning teórico.</li>
+            <li>Quieres un botón mágico sin cambiar ningún proceso.</li>
+            <li>No puedes crear cuentas ni ejecutar un flujo propio.</li>
+            <li>Esperas que la IA decida sin revisión humana en temas sensibles.</li>
+            <li>Prefieres teoría y certificados sin práctica.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIÉN DICTA -->
+  <section class="section-land" id="quien-dicta">
+    <div class="wrap">
+      <div class="instructor-card">
+        <div class="instructor-card__avatar" aria-hidden="true">LE</div>
+        <div>
+          <span class="overline">Quién dicta</span>
+          <h2>Leonardo Esperon</h2>
+          <p>Dicta el curso en modalidad presencial, una clase por semana, y acompaña a cada alumno a llevar lo aprendido a su propio negocio. El caso Vereda Café y los workflows de clase son la base sobre la que se trabaja en cada encuentro.</p>
+          <p>La propuesta es simple: una idea por semana, una demo en vivo y una tarea que se aplica antes de la próxima clase. Sin teoría suelta ni herramientas de moda.</p>
+          <p style="margin-bottom:0"><a href="instructor.html">Ver la guía con la que se dicta →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUISITOS + INSTRUCTOR -->
+  <section class="section-land section-land--alt" id="requisitos">
+    <div class="wrap">
+      <div class="card-grid" style="grid-template-columns:1.1fr 1fr;align-items:start">
+        <div>
+          <span class="overline">Antes de la primera clase</span>
+          <h2>Requisitos reales</h2>
+          <ul class="clean">
+            <li><strong>Computadora y navegador.</strong> Chrome, Edge o Firefox actualizados.</li>
+            <li><strong>n8n.</strong> Cloud con prueba gratuita o self-hosted con Docker. Hay guía de instalación paso a paso.</li>
+            <li><strong>Cuenta de Google.</strong> Sheets, Gmail y Drive gratuitos alcanzan.</li>
+            <li><strong>Una API key.</strong> OpenAI o Google Gemini. No es lo mismo que ChatGPT Plus: se paga por uso y para este curso son centavos por práctica.</li>
+            <li><strong>Un caso propio.</strong> Un proceso repetitivo de tu negocio para usar como laboratorio.</li>
+          </ul>
+          <div class="callout callout--tip" style="margin-top:18px">
+            <p class="callout__title">Si todavía no tienes cuentas</p>
+            <p>La <a href="empezar.html">puesta a punto</a> te lleva de la mano: crear n8n, conectar Google, generar la API key y hacer una prueba. No necesitas tarjeta para empezar.</p>
+          </div>
+        </div>
+        <div>
+          <span class="overline">Para quien dicta</span>
+          <h2>Material listo para enseñar</h2>
+          <p>El sitio no es solo para alumnos. Incluye la planificación completa de las 10 clases, el guion de las demos, las preguntas frecuentes y la rúbrica del proyecto final.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+            <a class="btn btn--primary" href="instructor.html">Abrir guía del instructor</a>
+            <a class="btn btn--ghost" href="recursos.html#workflows">Ver workflows</a>
+          </div>
+          <p style="font-size:.8rem;color:var(--texto-suave);margin-top:16px">Consejo: dictalo en cohortes de 8 a 15 personas, con un grupo de WhatsApp para dudas y una demo en vivo por clase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-land" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="section-head section-head--center">
+        <span class="overline">Preguntas frecuentes</span>
+        <h2>Lo que todos preguntan antes de anotarse</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>¿Necesito saber programar?</summary>
+          <p>No. Todo se construye con nodos visuales en n8n. En los módulos avanzados vas a ver algo de JSON y expresiones simples, pero siempre con el ejemplo copiable y la explicación de qué hace cada parte.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta hacer el curso?</summary>
+          <p>El sitio y los workflows son gratuitos. Las herramientas tienen capa gratuita o prueba: n8n Cloud (14 días) o self-hosted (gratis), Google Workspace (gratis con una cuenta), y APIs de IA que se pagan por uso. Para las prácticas del curso, el gasto típico en OpenAI o Gemini es de unos pocos dólares en total.</p>
+        </details>
+        <details>
+          <summary>¿Qué diferencia hay entre ChatGPT y la API?</summary>
+          <p>ChatGPT es la aplicación donde conversas. La API es la puerta para que tus flujos llamen al modelo sin que haya una persona escribiendo. El curso usa la API porque es lo que permite automatizar; en el módulo 3 se explica cómo generar la clave y controlar el gasto.</p>
+        </details>
+        <details>
+          <summary>¿Puedo hacerlo a mi ritmo?</summary>
+          <p>Sí: todo el material está en el sitio y puedes avanzar solo. Pero el curso está diseñado para dictarse en vivo, una vez por semana, porque la tarea y la devolución son la mitad del aprendizaje.</p>
+        </details>
+        <details>
+          <summary>¿Sirve si mi negocio no es una cafetería?</summary>
+          <p>Sí. Vereda Café es el caso que da continuidad, pero cada módulo tiene un bloque “Para tu negocio” con la adaptación a servicios, comercio, salud, educación, inmobiliaria y estudios profesionales. Lo que se aprende son patrones, no recetas de café.</p>
+        </details>
+        <details>
+          <summary>¿Cómo obtengo el certificado?</summary>
+          <p>Completando los 10 módulos y aprobando el quiz de cada uno. El certificado se genera en el sitio con tu nombre, la fecha y un código de verificación, y se imprime o guarda como PDF.</p>
+        </details>
+        <details>
+          <summary>¿Y si un flujo se rompe?</summary>
+          <p>Va a pasar: por eso el módulo 9 enseña manejo de errores, alertas y plan de incidentes. La regla del curso es que ningún flujo toque clientes reales sin revisión humana y sin una forma de apagarlo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-land section-land--alt" style="text-align:center">
+    <div class="wrap wrap--narrow">
+      <span class="overline">Empieza hoy</span>
+      <h2 style="font-size:clamp(1.9rem,1.2rem+2.6vw,3rem)">La primera automatización te está esperando.</h2>
+      <p style="color:var(--texto-suave);max-width:56ch;margin:0 auto 26px">No hace falta tener todo claro. Hace falta elegir una tarea repetitiva y hacerla una vez, bien. El resto es camino.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--primary btn-arrow" href="modulos/01-fundamentos.html">Empezar el módulo 1</a>
+        <a class="btn btn--ghost" href="proyecto.html">Ver a dónde llegas</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

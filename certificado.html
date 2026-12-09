@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi certificado — Curso Automatiza</title>
+<meta name="description" content="Genera tu certificado de finalización del curso Automatiza tu negocio: de 0 a 100 con IA.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<style>
+@media print {
+  @page { size: A4 landscape; margin: 7mm; }
+  .cert-wrap { margin: 0 auto !important; padding: 0 !important; max-width: none !important; }
+  .cert-wrap > .eyebrow, .cert-wrap > h1, .cert-wrap > .lead,
+  .cert-name-field, .cert-actions, #cert-ready > p, .no-print { display: none !important; }
+  .cert { border: 0; box-shadow: none; padding: 40px 46px; min-height: 180mm; display: flex; flex-direction: column; justify-content: center; }
+  .cert::before { inset: 8px; }
+}
+</style>
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="certificado" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido">
+  <div class="cert-wrap" id="certificado-app">
+
+    <p class="eyebrow">Tu recorrido</p>
+    <h1 style="font-size:clamp(2rem,1.4rem+2vw,2.9rem);margin-bottom:10px">Certificado de finalización</h1>
+    <p class="lead" style="max-width:62ch">Se habilita cuando completas los 10 módulos y apruebas el quiz de cada uno. Escribe tu nombre como quieras que aparezca y guarda el certificado en PDF.</p>
+
+    <noscript>
+      <div class="callout callout--warn" style="margin-top:24px">
+        <p class="callout__title">Necesitas JavaScript</p>
+        <p>El progreso y la generación del certificado usan JavaScript del navegador. Activa JavaScript o abre el sitio publicado en GitHub Pages.</p>
+      </div>
+    </noscript>
+
+    <div class="cert-name-field no-print">
+      <label for="cert-nombre" class="sr-only">Tu nombre completo</label>
+      <input type="text" id="cert-nombre" placeholder="Tu nombre completo" autocomplete="name" maxlength="60">
+      <button type="button" class="btn btn--ghost" data-reset-progress title="Borra el progreso guardado en este navegador">Reiniciar mi progreso</button>
+    </div>
+
+    <section id="cert-locked" class="cert-locked">
+      <h2>Todavía falta camino</h2>
+      <p style="color:var(--texto-suave);margin-bottom:0">Completa los módulos y sus quizzes para desbloquear el certificado. Tu avance se guarda en este navegador.</p>
+      <ul class="progress-list" id="cert-progress"></ul>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--primary" href="modulos/01-fundamentos.html">Ir al módulo 1</a>
+        <a class="btn btn--ghost" href="index.html#ruta">Ver la ruta</a>
+      </div>
+      <p style="font-size:.74rem;color:var(--texto-suave);margin-top:18px;margin-bottom:0">Si cambias de dispositivo o borras los datos del navegador, el progreso no se sincroniza: este sitio no tiene cuentas ni servidor.</p>
+    </section>
+
+    <section id="cert-ready" hidden>
+      <div class="cert" id="cert-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+          <div>
+            <p class="cert__brand">Automatiza · Curso de automatizaciones e IA</p>
+            <h1>Certificado<br>de finalización</h1>
+            <p class="cert__sub">De 0 a 100: automatizaciones, IA y agentes para tu negocio</p>
+          </div>
+          <div class="cert__seal">0→100<br>Automatiza<br>·<br>10 módulos</div>
+        </div>
+
+        <p style="font-size:.8rem;color:var(--texto-suave);margin-top:26px;margin-bottom:0">Se otorga a</p>
+        <p class="cert__name" data-cert-name>Tu nombre acá</p>
+
+        <p class="cert__body">Por haber completado los <b>10 módulos</b> del curso semanal y aprobado las evaluaciones de cada uno: fundamentos de automatización, n8n, IA aplicada, Google Workspace, RAG, agentes, orquestación, producción y escalamiento. Una formación de <b>15 horas de clase en vivo</b> más el proyecto final integrador.</p>
+
+        <div class="cert__grid">
+          <div>
+            <b data-cert-date>—</b>
+            Fecha de finalización
+          </div>
+          <div>
+            <b>10 módulos · 15 h</b>
+            Carga horaria en vivo
+          </div>
+          <div>
+            <b id="cert-code">VA-00000000</b>
+            Código de referencia
+          </div>
+          <div>
+            <b>Leonardo Esperon</b>
+            Instructor del curso
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions no-print">
+        <button type="button" class="btn btn--primary" id="cert-print">Imprimir / Guardar en PDF</button>
+        <a class="btn btn--ghost" href="proyecto.html">Ver el proyecto final</a>
+        <a class="btn btn--ghost" href="index.html">Volver al inicio</a>
+      </div>
+      <p style="font-size:.74rem;color:var(--texto-suave)" class="no-print">Consejo: en el diálogo de impresión elige “Guardar como PDF”, orientación horizontal y márgenes mínimos. El certificado está pensado para una hoja A4 horizontal.</p>
+      <p style="font-size:.72rem;color:var(--texto-suave);max-width:70ch">Este certificado acredita la finalización del curso y no constituye una certificación oficial, profesional o habilitante. El código es una referencia interna generada en tu navegador; no existe un registro público de verificación.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>
