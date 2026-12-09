@@ -270,6 +270,7 @@
             <li><a href="${url("recursos.html")}">Recursos y plantillas</a></li>
             <li><a href="${url("recursos.html#workflows")}">Workflows de n8n</a></li>
             <li><a href="${url("instructor.html")}">Guía del instructor</a></li>
+            <li><a href="https://github.com/MetalabSA/curso_Automatizaciones" target="_blank" rel="noopener">Repositorio en GitHub</a></li>
           </ul>
         </div>
       </div>
