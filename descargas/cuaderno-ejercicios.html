@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Cuaderno de ejercicios · Curso Automatiza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Inter, Arial, sans-serif; color: #241a12; background: #fbf7f0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 17mm 16mm 17mm; position: relative; overflow: hidden; page-break-after: always; background: #fbf7f0; }
+.page:last-child { page-break-after: auto; }
+.page::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.2mm; background: #b6522e; }
+.footer { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.2pt; color: #6b5a4b; border-top: 0.35pt solid #e8ddce; padding-top: 2.5mm; }
+.eyebrow { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #b6522e; font-weight: 700; margin: 0 0 4mm; }
+h1 { font-family: Fraunces, Georgia, serif; font-size: 25pt; line-height: 1.05; margin: 0 0 3mm; letter-spacing: -.02em; font-weight: 600; }
+h2 { font-family: Fraunces, Georgia, serif; font-size: 16pt; margin: 0 0 2mm; font-weight: 600; }
+h3 { font-size: 10.5pt; margin: 0 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; color: #8e3d20; }
+p { font-size: 9.4pt; line-height: 1.5; margin: 0 0 2.5mm; color: #3a2e24; }
+.small { font-size: 8pt; color: #6b5a4b; }
+.rule { height: .6mm; width: 24mm; background: #b6522e; margin: 3mm 0 6mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+.card { border: .35pt solid #e8ddce; border-radius: 3mm; padding: 5mm; background: #fff; }
+.tint { background: #f4ecdf; border-color: #e8ddce; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+li { font-size: 9.2pt; line-height: 1.45; margin-bottom: 1.6mm; }
+.tag { display: inline-block; font-size: 7pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #f4ecdf; border: .35pt solid #e8ddce; border-radius: 99px; padding: 1mm 2.5mm; color: #6b5a4b; margin: 0 1mm 1mm 0; }
+.kpi { font-family: Fraunces, Georgia, serif; font-size: 18pt; color: #b6522e; margin: 0 0 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; }
+th { text-align: left; font-size: 7.4pt; text-transform: uppercase; letter-spacing: .06em; color: #6b5a4b; border-bottom: .5pt solid #d8c8b4; padding: 1.6mm 1.5mm; }
+td { font-size: 8.6pt; border-bottom: .35pt solid #e8ddce; padding: 1.8mm 1.5mm; vertical-align: top; }
+.check { display: flex; gap: 2.5mm; align-items: flex-start; margin-bottom: 2.1mm; font-size: 9pt; line-height: 1.35; }
+.box { flex: 0 0 auto; width: 3.4mm; height: 3.4mm; border: .5pt solid #8b7a68; border-radius: .5mm; margin-top: .6mm; background: #fff; }
+.lines { margin-top: 3mm; }
+.line { border-bottom: .35pt solid #d8c8b4; height: 8.2mm; }
+.num { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border-radius: 50%; background: #b6522e; color: #fff; font-size: 7pt; font-weight: 700; margin-right: 2mm; }
+.cover { background: #241a12; color: #fbf7f0; }
+.cover::before { background: #d8a24a; width: 4mm; }
+.cover h1 { color: #fff; font-size: 38pt; margin-top: 8mm; }
+.cover .sub { color: #d9cbb8; font-size: 13pt; line-height: 1.4; max-width: 120mm; }
+.cover .brand { color: #d8a24a; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.cover .big { position: absolute; right: 16mm; bottom: 22mm; font-family: Fraunces, Georgia, serif; font-size: 64pt; color: rgba(216,162,74,.20); line-height: 1; }
+.cover .bottom { position: absolute; left: 16mm; bottom: 18mm; font-size: 9pt; color: #d9cbb8; }
+.cover .box2 { border: .4pt solid rgba(216,162,74,.5); padding: 5mm 6mm; width: 94mm; margin-top: 9mm; }
+.cover .box2 b { color: #d8a24a; display: block; font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.5mm; }
+.cover .box2 span { color: #fbf7f0; font-size: 9pt; }
+.plan td { height: 10.5mm; }
+.notes .line { height: 8.8mm; }
+.pb { page-break-before: always; }
+.footer strong { color: #241a12; }
+</style></head><body><section class="page cover">
+<div class="big">0→100</div>
+<p class="brand">Automatiza · Curso de automatización e IA</p>
+<h1>Cuaderno<br>de ejercicios</h1>
+<p class="sub">Semana 0 + 10 módulos + proyecto final.<br>Para usar en clase, practicar entre semanas y volver cuando lo necesites.</p>
+<div class="box2"><b>Este cuaderno es tuyo</b><span>Escribe, tacha y vuelve. Las líneas y los checklists están para eso.</span></div>
+<div class="bottom">Leonardo Esperon<br>Curso Automatiza · 32 páginas</div>
+</section><section class="page "><p class="eyebrow">Cómo usar este cuaderno</p>
+<h1>Tu mapa de 11 semanas</h1>
+<p>Este cuaderno acompaña al sitio del curso. Antes de cada clase, lee el módulo y completa la página de preparación. En clase, usa la página de demo para anotar. Después, haz la tarea y escribe tus resultados. Traelo a la próxima clase.</p>
+<div class="two">
+  <div class="card tint"><h3>Antes</h3><p>Lee el módulo y responde las tres preguntas de preparación. Llega con una duda concreta.</p></div>
+  <div class="card"><h3>Después</h3><p>Haz la tarea, mide el antes y el después y anota qué te trabó. La práctica es la mitad del curso.</p></div>
+</div>
+<h2 style="margin-top:7mm">Contenido</h2>
+<table><thead><tr><th>Semana</th><th>Tema</th><th>Foco</th></tr></thead><tbody><tr><td><b>Semana 0</b></td><td>Quick wins con ChatGPT</td><td>Tres victorias rápidas antes de automatizar</td></tr><tr><td><b>Módulo 01</b></td><td>Automatizar sin humo</td><td>El mapa de 0 a 100: qué automatizar, qué no y cuánto vale</td></tr><tr><td><b>Módulo 02</b></td><td>n8n de cero</td><td>Triggers, datos y errores: el capturador de leads</td></tr><tr><td><b>Módulo 03</b></td><td>IA que trabaja</td><td>Prompts, tokens y salidas confiables</td></tr><tr><td><b>Módulo 04</b></td><td>Tu negocio conectado</td><td>Google Workspace como sistema operativo de la PyME</td></tr><tr><td><b>Módulo 05</b></td><td>Tu conocimiento disponible</td><td>RAG: respuestas con tus documentos y con fuente</td></tr><tr><td><b>Módulo 06</b></td><td>Agentes: la IA que decide y actúa</td><td>Herramientas, memoria y límites de un agente bien diseñado</td></tr><tr><td><b>Módulo 07</b></td><td>Agentes en el mundo real</td><td>Canales, memoria y aprobaciones para producción</td></tr><tr><td><b>Módulo 08</b></td><td>Orquesta</td><td>Subflujos, MCP y equipos de agentes</td></tr><tr><td><b>Módulo 09</b></td><td>Producción sin sustos</td><td>Seguridad, costos, métricas y plan de incidentes</td></tr><tr><td><b>Módulo 10</b></td><td>Escalar</td><td>De automatización suelta a ventaja competitiva</td></tr></tbody></table>
+<div class="card tint" style="margin-top:4mm"><b>Regla de oro:</b> ninguna automatización toca datos reales de clientes hasta que la probaste con datos ficticios y tienes una forma de apagarla.</div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 02 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Mapa del curso</p>
+<h1>De 0 a 100, en 11 encuentros</h1>
+<p>La primera semana es la Semana 0: ChatGPT para nivelar el lenguaje. Después, cada semana abre un módulo y deja el anterior abierto para practicar. El proyecto final integra todo.</p>
+<table><thead><tr><th>#</th><th>Tema</th><th>Qué te llevas</th></tr></thead><tbody>
+<tr><td>0</td><td>Quick wins con ChatGPT</td><td>Contexto, prompts y el techo del asistente.</td></tr>
+<tr><td>1</td><td>Automatizar sin humo</td><td>Mapa regla/IA/agente + ROI + primer flujo.</td></tr>
+<tr><td>2</td><td>n8n de cero</td><td>Triggers, items, expresiones y errores.</td></tr>
+<tr><td>3</td><td>IA que trabaja</td><td>Prompts, tokens y salidas confiables.</td></tr>
+<tr><td>4</td><td>Tu negocio conectado</td><td>Sheets, Gmail, Docs y PDF.</td></tr>
+<tr><td>5</td><td>Tu conocimiento disponible</td><td>RAG y respuestas con fuente.</td></tr>
+<tr><td>6</td><td>Agentes</td><td>Tools, memoria y límites.</td></tr>
+<tr><td>7</td><td>Agentes en producción</td><td>Canales, aprobaciones y métricas.</td></tr>
+<tr><td>8</td><td>Orquesta</td><td>Subflujos, MCP y equipos.</td></tr>
+<tr><td>9</td><td>Producción sin sustos</td><td>Seguridad, costos y alertas.</td></tr>
+<tr><td>10</td><td>Escalar</td><td>Oferta, SOPs y plan de 90 días.</td></tr>
+</tbody></table>
+<h2 style="margin-top:5mm">Mi objetivo para estas 11 semanas</h2>
+<p class="small">Escribe una tarea concreta de tu negocio que quieres dejar funcionando sola.</p>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="two" style="margin-top:4mm">
+<div class="card"><h3>Mi punto de partida</h3><p class="small">¿Qué hago hoy a mano y cuánto tiempo me lleva?</p><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+<div class="card"><h3>Mi meta medible</h3><p class="small">¿Cuántas horas por mes quiero recuperar?</p><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+</div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 03 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Planificador</p>
+<h1>Las 11 semanas</h1>
+<p>Completa la fecha de cada encuentro y tilda cuando entregaste la tarea. Si faltas, el módulo queda abierto: recupéralo antes de la próxima.</p>
+<table class="plan"><thead><tr><th>Semana</th><th>Módulo</th><th>Fecha</th><th>Tarea entregada</th><th>✓</th></tr></thead><tbody><tr><td><b>Semana 0</b></td><td>Quick wins con ChatGPT</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 01</b></td><td>Automatizar sin humo</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 02</b></td><td>n8n de cero</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 03</b></td><td>IA que trabaja</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 04</b></td><td>Tu negocio conectado</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 05</b></td><td>Tu conocimiento disponible</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 06</b></td><td>Agentes: la IA que decide y actúa</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 07</b></td><td>Agentes en el mundo real</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 08</b></td><td>Orquesta</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 09</b></td><td>Producción sin sustos</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr><tr><td><b>Módulo 10</b></td><td>Escalar</td><td></td><td></td><td><span class="box" style="display:inline-block"></span></td></tr></tbody></table>
+<div class="card tint" style="margin-top:4mm"><h3>Mi grupo</h3><p class="small">Compañero/a de práctica:</p><div class="lines"><div class="line"></div><div class="line"></div></div><p class="small" style="margin-top:3mm">Canal para dudas:</p><div class="lines"><div class="line"></div></div></div>
+<div class="card" style="margin-top:4mm"><h3>Mi compromiso</h3><p>Voy a dedicar ______ minutos entre clases a practicar. Si me trabo más de 30 minutos, escribo en el grupo y sigo con otra parte.</p></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 04 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 0</p>
+<h1>Quick wins con ChatGPT</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Tres victorias rápidas antes de automatizar</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>ChatGPT es un asistente: tú disparas cada tarea.</li><li>Sirve para perder el miedo y entrenar el criterio.</li><li>Tres quick wins: contexto, bandeja y propuesta.</li><li>El techo aparece cuando quieres que pase sin ti.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>10′</b></td><td><b>Encuadre</b><br><span class="small">Para qué sirve la semana 0 y qué no vamos a ver.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Contexto</b><br><span class="small">Proyecto, tono, políticas y límites del negocio.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Taller</b><br><span class="small">Bandeja, respuesta y propuesta con ChatGPT.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Puesta en común</b><br><span class="small">Tiempos, errores y el techo del asistente.</span></td></tr><tr><td style="width:18mm"><b>10′</b></td><td><b>Cierre</b><br><span class="small">Tarea medida y puente al módulo 1.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Nombre, oferta, cliente, precios y políticas.</li><li>Tono de marca y tres cosas que nunca debe decir.</li><li>Bandeja: clasificar y priorizar cinco mensajes.</li><li>Respuesta: borrador con tono y límites.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 05 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 0 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Crear el Proyecto y pegar el contexto base.</li><li><b>02</b> · Clasificar tres mensajes reales anonimizados.</li><li><b>03</b> · Generar un borrador con tono de marca.</li><li><b>04</b> · Armar una propuesta con datos ficticios.</li><li><b>05</b> · Marcar los [REVISAR] y explicar por qué están ahí.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Elegir tres tareas chicas y repetitivas.</li><li>Cronometrar el antes.</li><li>Hacerlas con contexto, formato y límites.</li><li>Medir el después y anotar qué faltó para automatizar.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Tabla de 3 tareas con tiempos y prompts guardados.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 06 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 1 · Módulo 01</p>
+<h1>Automatizar sin humo</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">El mapa de 0 a 100: qué automatizar, qué no y cuánto vale</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Automatizar es trigger + regla + acción.</li><li>Hay tres niveles: regla, IA y agente.</li><li>No todo se automatiza: frecuencia, riesgo y costo.</li><li>Tu primera victoria: un flujo de tres nodos.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>10′</b></td><td><b>Diagnóstico</b><br><span class="small">La tarea que odia cada uno del grupo.</span></td></tr><tr><td style="width:18mm"><b>25′</b></td><td><b>El mapa</b><br><span class="small">Regla, IA y agente; cuándo no automatizar.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">De una planilla vacía a un gasto registrado.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Auditoría de 5 tareas y cálculo de ROI.</span></td></tr><tr><td style="width:18mm"><b>10′</b></td><td><b>Cierre</b><br><span class="small">Tarea y qué viene en la semana 2.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Algo lo dispara: formulario, horario, webhook.</li><li>Una regla decide qué hacer con el dato.</li><li>Regla: camino fijo, barato y predecible.</li><li>IA: interpreta texto, audio o imágenes.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 07 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 1 · Módulo 01 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Crear la planilla con encabezados exactos.</li><li><b>02</b> · Manual Trigger y Edit Fields con fecha y monto.</li><li><b>03</b> · Google Sheets → Append Row y auto-map.</li><li><b>04</b> · Ejecutar y verificar la fila nueva.</li><li><b>05</b> · Romper una columna y arreglarla en vivo.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Listar 5 tareas repetitivas con frecuencia y minutos.</li><li>Puntuar frecuencia, tiempo, error y facilidad.</li><li>Elegir una y calcular horas, ahorro y payback.</li><li>Construir el flujo de gastos y ejecutarlo 3 veces.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Planilla de auditoría + captura del flujo funcionando.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 08 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 2 · Módulo 02</p>
+<h1>n8n de cero</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Triggers, datos y errores: el capturador de leads</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>n8n mueve listas de items en JSON.</li><li>Las expresiones {{ }} son el pegamento.</li><li>El trigger define cuándo corre el flujo.</li><li>Los errores se diseñan: reintentos y alertas.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>10′</b></td><td><b>Arranque</b><br><span class="small">El lead que se perdió en la libreta.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Lienzo y datos</b><br><span class="small">Items, JSON y expresiones.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Formulario → validación → Sheets → Gmail.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Tu formulario y tu planilla.</span></td></tr><tr><td style="width:18mm"><b>10′</b></td><td><b>Cierre</b><br><span class="small">Errores, versiones y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Cada nodo recibe una lista de items.</li><li>Cada item tiene un objeto json con los datos.</li><li>{{ $json.email }} toma un campo del item.</li><li>{{ $now.toFormat('yyyy-MM-dd') }} arma la fecha.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 09 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 2 · Módulo 02 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Crear el formulario y la planilla.</li><li><b>02</b> · Normalizar campos con Edit Fields.</li><li><b>03</b> · Validar el email con un IF.</li><li><b>04</b> · Guardar en Sheets y enviar bienvenida.</li><li><b>05</b> · Probar lead normal, email inválido y mayorista.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Armar el formulario con 5 campos.</li><li>Validar email y derivar inválidos.</li><li>Guardar en Leads y enviar bienvenida.</li><li>Avisar a Camila si es mayorista.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Flujo funcionando + captura de las 3 pruebas.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 10 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 3 · Módulo 03</p>
+<h1>IA que trabaja</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Prompts, tokens y salidas confiables</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>El modelo predice tokens; no consulta tu negocio.</li><li>El costo sale de tokens de entrada y salida.</li><li>Temperatura baja + JSON + casos de prueba.</li><li>ChatGPT no es la API: la API es para los flujos.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>20′</b></td><td><b>Cómo funciona</b><br><span class="small">Tokens, contexto, temperatura y prompts.</span></td></tr><tr><td style="width:18mm"><b>25′</b></td><td><b>Salida confiable</b><br><span class="small">JSON, few-shot y validación.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Triaje de correos y borradores.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Etiquetar 20 correos y medir.</span></td></tr><tr><td style="width:18mm"><b>10′</b></td><td><b>Cierre</b><br><span class="small">Errores, costo y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>En español, 1 token ≈ 3–4 caracteres.</li><li>Pagas entrada y salida; la salida cuesta más.</li><li>Pedí JSON con campos y tipos definidos.</li><li>Usa listas cerradas para categorías.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 11 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 3 · Módulo 03 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Gmail Trigger y limpieza del correo.</li><li><b>02</b> · Text Classifier con 5 categorías.</li><li><b>03</b> · Information Extractor para pedido y urgencia.</li><li><b>04</b> · Registrar en Sheets y crear borrador.</li><li><b>05</b> · Medir aciertos contra 20 casos etiquetados.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Etiquetar 20 correos a mano.</li><li>Correr el flujo y comparar categoría y urgencia.</li><li>Calcular aciertos y errores caros.</li><li>Ajustar prompt, ejemplos o temperatura.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Planilla de triaje + % de acierto + 1 mejora.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 12 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 4 · Módulo 04</p>
+<h1>Tu negocio conectado</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Google Workspace como sistema operativo de la PyME</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Una tabla por pestaña y un ID por registro.</li><li>Append crea, update modifica, upsert hace las dos.</li><li>Docs + Drive generan la propuesta en PDF.</li><li>OAuth: permisos mínimos, cuenta dedicada.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>10′</b></td><td><b>Diagnóstico</b><br><span class="small">Dónde vive hoy la información.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Sheets como base</b><br><span class="small">Tablas, IDs y escritura.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Cliente, propuesta, PDF y correo.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Tres pestañas y primer registro.</span></td></tr><tr><td style="width:18mm"><b>10′</b></td><td><b>Cierre</b><br><span class="small">Errores, permisos y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Una tabla por pestaña, encabezados en fila 1.</li><li>Un ID estable por registro, no el nombre.</li><li>Copiar la plantilla, nunca editarla.</li><li>Reemplazar marcadores con los datos del CRM.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 13 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 4 · Módulo 04 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Crear Clientes, Propuestas y Seguimiento.</li><li><b>02</b> · Buscar el cliente por email.</li><li><b>03</b> · Copiar la plantilla y reemplazar marcadores.</li><li><b>04</b> · Descargar PDF y enviarlo por Gmail.</li><li><b>05</b> · Marcar estado y agendar seguimiento.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Crear las tres pestañas con encabezados exactos.</li><li>Cargar 3 clientes ficticios.</li><li>Generar una propuesta desde plantilla.</li><li>Enviarla y dejar el seguimiento agendado.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Planilla + PDF + correo + recordatorio.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 14 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 5 · Módulo 05</p>
+<h1>Tu conocimiento disponible</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">RAG: respuestas con tus documentos y con fuente</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>La IA no leyó tu catálogo ni tus políticas.</li><li>RAG recupera fragmentos y responde con cita.</li><li>El chunking decide la calidad de la respuesta.</li><li>Documento viejo = respuesta vieja, con seguridad.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>15′</b></td><td><b>Por qué RAG</b><br><span class="small">El límite del modelo y la solución.</span></td></tr><tr><td style="width:18mm"><b>25′</b></td><td><b>Pipeline</b><br><span class="small">Loader, chunking, embeddings, retrieval.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Vereda Responde con 5 preguntas.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Cargar documentos y medir precisión.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Frescura, costos y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Cargar documentos desde Drive.</li><li>Partir en chunks que se entiendan solos.</li><li>600 tokens con 60 de solapamiento es un buen inicio.</li><li>Un chunk debe tener producto, precio y contexto.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 15 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 5 · Módulo 05 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Subir FAQ, catálogo y políticas a Drive.</li><li><b>02</b> · Crear Supabase pgvector e ingerir.</li><li><b>03</b> · Armar el agente con tool de retrieval.</li><li><b>04</b> · Hacer 5 preguntas, una fuera de alcance.</li><li><b>05</b> · Ajustar chunking y volver a medir.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Reunir 10 documentos reales o ficticios.</li><li>Indexarlos con metadata de origen.</li><li>Escribir 20 preguntas con respuesta esperada.</li><li>Medir precisión, citas y casos 'no está'.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Tablero de 20 preguntas + % de precisión + ajuste.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 16 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 6 · Módulo 06</p>
+<h1>Agentes: la IA que decide y actúa</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Herramientas, memoria y límites de un agente bien diseñado</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Un agente recibe un objetivo y elige pasos.</li><li>Las tools son su contrato con el mundo.</li><li>Sin límites, el bucle se vuelve caro.</li><li>La IA propone; la persona aprueba; el sistema ejecuta.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>15′</b></td><td><b>Del prompt al agente</b><br><span class="small">Objetivo, tools, memoria y bucle.</span></td></tr><tr><td style="width:18mm"><b>25′</b></td><td><b>Tools y límites</b><br><span class="small">Descripciones, iteraciones y costo.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Agente de soporte de Vereda.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">10 conversaciones de prueba.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Guardrails y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Recibe un objetivo, no una lista de pasos.</li><li>Elige una tool y observa el resultado.</li><li>La descripción de la tool es el prompt del modelo.</li><li>Memoria: últimos 6–8 turnos, no toda la vida.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 17 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 6 · Módulo 06 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Chat Trigger + AI Agent + memoria.</li><li><b>02</b> · Tool de pedidos en Sheets.</li><li><b>03</b> · Tool de FAQ con vector store.</li><li><b>04</b> · Tool de escalado por Gmail.</li><li><b>05</b> · Probar 5 casos felices y 5 difíciles.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Definir objetivo, límites y derivación.</li><li>Escribir las 3 descripciones de tools.</li><li>Probar 5 casos felices y 5 difíciles.</li><li>Registrar aciertos, errores y costo.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Bitácora de 10 conversaciones + mejoras.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 18 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 7 · Módulo 07</p>
+<h1>Agentes en el mundo real</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Canales, memoria y aprobaciones para producción</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>El canal define la experiencia y las reglas.</li><li>Una sesión por cliente: sin session key hay fuga.</li><li>La aprobación humana se diseña en el flujo.</li><li>Logs, métricas y derivación: el agente es un sistema.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>15′</b></td><td><b>Canales</b><br><span class="small">Telegram, WhatsApp, email y chat web.</span></td></tr><tr><td style="width:18mm"><b>25′</b></td><td><b>Memoria y sesiones</b><br><span class="small">Session key y persistencia.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Sofi en Telegram con aprobación.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Publicar y probar 2 aprobaciones.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Métricas y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>La session key separa un cliente de otro.</li><li>Memoria de ventana: 6–12 turnos.</li><li>Revisión a nivel de tool: la ejecución se pausa.</li><li>Send and Wait: botones por Telegram o Gmail.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 19 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 7 · Módulo 07 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Crear el bot y conectar Telegram.</li><li><b>02</b> · Memoria por chat y tool de pedidos.</li><li><b>03</b> · Enviar aprobación por Gmail.</li><li><b>04</b> · Probar aprobado y rechazado.</li><li><b>05</b> · Revisar logs, tiempos y costo.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Publicar el agente en Telegram.</li><li>Configurar 2 aprobaciones distintas.</li><li>Medir conversaciones, resueltas y derivadas.</li><li>Escribir el plan si el bot se cae.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Agente publicado + panel de 4 métricas + plan de caída.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 20 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 8 · Módulo 08</p>
+<h1>Orquesta</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Subflujos, MCP y equipos de agentes</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Un subflujo es una función reutilizable.</li><li>MCP conecta tus workflows con cualquier IA.</li><li>Supervisor + especialistas solo si aporta.</li><li>Mide calidad, costo y latencia del equipo.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>20′</b></td><td><b>Subflujos</b><br><span class="small">Contrato, reutilización y prueba aislada.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>MCP</b><br><span class="small">Servidor, cliente y permisos.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Mesa de contenido de Vereda.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Equipo de 2–3 agentes.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Costos y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Execute Sub-workflow Trigger define qué recibe.</li><li>Execute Workflow lo llama como una función.</li><li>Estándar abierto cliente-servidor.</li><li>MCP Server Trigger expone tus workflows.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 21 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 8 · Módulo 08 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Brief con tema, público y formato.</li><li><b>02</b> · Investigador con fuentes y 'sin verificar'.</li><li><b>03</b> · Redactor con tono de marca.</li><li><b>04</b> · Editor que recorta y frena afirmaciones.</li><li><b>05</b> · Aprobación por email antes de publicar.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Elegir 3 temas reales.</li><li>Construir investigador, redactor y editor.</li><li>Agregar un subflujo reutilizable.</li><li>Medir tiempo, calidad y costo por pieza.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> 3 piezas producidas + diagrama del equipo.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 22 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 9 · Módulo 09</p>
+<h1>Producción sin sustos</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">Seguridad, costos, métricas y plan de incidentes</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Las credenciales viven fuera del prompt y del Sheet.</li><li>Guarda los datos personales mínimos y por menos tiempo.</li><li>El prompt injection se defiende con diseño.</li><li>Lo que no se mide no se defiende: costo, errores y ROI.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>20′</b></td><td><b>Seguridad</b><br><span class="small">Credenciales, PII e injection.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Resiliencia</b><br><span class="small">Backups, errores y alertas.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Auditoría y tablero de costos.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Checklist de 30 puntos.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Plan de incidentes y tarea.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Secretos en Credentials, nunca en el flujo.</li><li>Permisos mínimos y cuenta dedicada.</li><li>Error Trigger + alerta con dueño.</li><li>Tasa de error, duración y costo por corrida.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 23 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 9 · Módulo 09 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Recorrer el checklist de 30 puntos.</li><li><b>02</b> · Priorizar credenciales y accesos.</li><li><b>03</b> · Armar el tablero en Sheets.</li><li><b>04</b> · Conectar una alerta por error.</li><li><b>05</b> · Simular un incidente y restaurar.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Auditar los flujos del curso con el checklist.</li><li>Corregir los 3 riesgos más altos.</li><li>Montar el tablero de costos y ahorro.</li><li>Escribir el plan de incidentes de 1 página.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Checklist completo + tablero + plan de incidentes.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 24 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 10 · Módulo 10</p>
+<h1>Escalar</h1>
+<p style="font-size:11pt;color:#6b5a4b;margin-bottom:5mm">De automatización suelta a ventaja competitiva</p>
+<div class="rule"></div>
+<h3>En 3 minutos</h3>
+<ul><li>Productizar: oferta, alcance y precio claros.</li><li>Cobrar por valor, no por horas.</li><li>SOPs y equipo para que no dependa de ti.</li><li>Un plan de 90 días convierte el curso en negocio.</li></ul>
+<h3 style="margin-top:5mm">Agenda de la clase</h3>
+<table><tbody><tr><td style="width:18mm"><b>20′</b></td><td><b>Productizar</b><br><span class="small">Oferta, alcance y entregables.</span></td></tr><tr><td style="width:18mm"><b>20′</b></td><td><b>Precios</b><br><span class="small">Proyecto, retainer y por resultado.</span></td></tr><tr><td style="width:18mm"><b>30′</b></td><td><b>Demo</b><br><span class="small">Reporte semanal y plan de 90 días.</span></td></tr><tr><td style="width:18mm"><b>15′</b></td><td><b>Taller</b><br><span class="small">Tu oferta y tu pitch.</span></td></tr><tr><td style="width:18mm"><b>5′</b></td><td><b>Cierre</b><br><span class="small">Próximos pasos y proyecto final.</span></td></tr></tbody></table>
+<h3 style="margin-top:5mm">Ideas clave</h3>
+<ul><li>Un problema repetible y un cliente definido.</li><li>Alcance, entregables y límites por escrito.</li><li>Documenta el proceso y el flujo.</li><li>Capacita a una persona por automatización.</li></ul>
+<div class="card tint" style="margin-top:4mm"><h3>Antes de la clase</h3><div class="check"><span class="box"></span><span>Leí el módulo completo.</span></div><div class="check"><span class="box"></span><span>Tengo las cuentas y la planilla listas.</span></div><div class="check"><span class="box"></span><span>Traigo una tarea o duda concreta para practicar.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 25 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semana 10 · Módulo 10 · Práctica</p>
+<h1>Demo y tarea</h1>
+<h3>Demo en clase</h3>
+<ol><li><b>01</b> · Leer pedidos, gastos y margen.</li><li><b>02</b> · Generar 5 bullets ejecutivos con IA.</li><li><b>03</b> · Revisar números antes de enviar.</li><li><b>04</b> · Elegir una decisión para la semana.</li><li><b>05</b> · Armar el plan de 90 días.</li></ol>
+<h3 style="margin-top:4mm">Tarea de la semana</h3>
+<ol><li>Definir una oferta concreta y su precio.</li><li>Escribir el SOP de una automatización.</li><li>Armar el plan de 90 días.</li><li>Grabar un pitch de 1 minuto.</li></ol>
+<div class="card tint" style="margin-top:2mm"><b>Entregable:</b> Plan de 90 días + oferta de 1 página + pitch.</div>
+<h3 style="margin-top:5mm">Mis notas y resultados</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card" style="margin-top:3mm"><h3>Antes de la próxima</h3><div class="check"><span class="box"></span><span>Terminé la tarea.</span></div><div class="check"><span class="box"></span><span>Mide el antes y el después.</span></div><div class="check"><span class="box"></span><span>Anoté qué me trabó y qué aprendí.</span></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 26 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Semanas 12 y 13 · Proyecto final</p>
+<h1>El gemelo digital de Vereda</h1>
+<p>Integra todo en un solo sistema: lead → calificación → CRM → propuesta → onboarding → agente de soporte → reporte semanal.</p>
+<div class="two" style="margin-top:5mm">
+<div class="card"><h3>El encargo</h3><p class="small">Camila necesita dejar de ser el cuello de botella: responder, registrar, hacer seguimiento y avisar solo cuando haga falta que decida ella.</p></div>
+<div class="card"><h3>Requisitos mínimos</h3><ul><li>Circuito completo con datos ficticios.</li><li>IA con salida estructurada y casos de prueba.</li><li>Aprobación humana antes de una acción sensible.</li><li>Error workflow, alerta y forma de apagarlo.</li><li>Tablero con horas, costo y ROI.</li></ul></div>
+</div>
+<h3 style="margin-top:6mm">Arquitectura en una página</h3>
+<div class="three">
+<div class="card"><b>Entrada</b><p class="small">Formulario / WhatsApp<br>Clasificación IA</p></div>
+<div class="card"><b>CRM</b><p class="small">Cliente + propuesta<br>PDF + email</p></div>
+<div class="card"><b>Soporte</b><p class="small">Agente + tools<br>Aprobación humana</p></div>
+</div>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card tint" style="margin-top:3mm"><b>Regla:</b> nada toca clientes reales hasta tener 3 corridas con datos ficticios y un botón de apagado.</div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 27 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Proyecto final · Evaluación</p>
+<h1>Rúbrica de 100 puntos</h1>
+<table><thead><tr><th>Criterio</th><th>Pts</th><th>Qué se mira</th></tr></thead><tbody>
+<tr><td><b>Automatización end-to-end</b></td><td><b>30</b></td><td>Funciona con datos ficticios, 3 corridas, sin pasos manuales no documentados.</td></tr>
+<tr><td><b>Uso de IA con criterio</b></td><td><b>20</b></td><td>Salida estructurada, prompt versionado, casos de prueba y límites.</td></tr>
+<tr><td><b>Robustez y seguridad</b></td><td><b>20</b></td><td>Errores, alertas, aprobación humana, permisos mínimos y plan de apagado.</td></tr>
+<tr><td><b>Medición y ROI</b></td><td><b>15</b></td><td>Horas ahorradas, costo por corrida y retorno con supuestos claros.</td></tr>
+<tr><td><b>Documentación y handover</b></td><td><b>10</b></td><td>Otra persona puede operar el sistema leyendo el manual.</td></tr>
+<tr><td><b>Presentación</b></td><td><b>5</b></td><td>5 minutos, demo en vivo, problema → solución → números → próximo paso.</td></tr>
+</tbody></table>
+<p><b>Aprobación: 70/100.</b> Niveles: sobresaliente 90–105, sólido 80–89, aceptable 70–79.</p>
+<h3 style="margin-top:6mm">Los 3 escenarios de la demo</h3>
+<div class="check"><span class="box"></span><span>Llega un lead nuevo: se clasifica, se registra y sale la propuesta.</span></div><div class="check"><span class="box"></span><span>El cliente pregunta por su pedido: el agente busca, responde o pide aprobación.</span></div><div class="check"><span class="box"></span><span>Algo falla: muestras la alerta, el reintento y cómo lo detectas.</span></div>
+<h3 style="margin-top:5mm">Notas de la presentación</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 28 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Proyecto final · Plan</p>
+<h1>Mi plan de dos semanas</h1>
+<table><thead><tr><th>Checkpoint</th><th>Qué hago</th><th>Fecha</th></tr></thead><tbody>
+<tr><td><b>1 · Entrada y CRM</b></td><td>Formulario, clasificación IA y fila en el CRM.</td><td></td></tr>
+<tr><td><b>2 · Propuesta</b></td><td>PDF desde plantilla, email y recordatorio.</td><td></td></tr>
+<tr><td><b>3 · Agente</b></td><td>Dos tools, derivación y aprobación.</td><td></td></tr>
+<tr><td><b>4 · Métricas</b></td><td>Reporte semanal, tablero y ensayo.</td><td></td></tr>
+</tbody></table>
+<h3 style="margin-top:5mm">Checklist de entrega</h3>
+<div class="check"><span class="box"></span><span>Formulario → clasificación → CRM, 3 corridas.</span></div><div class="check"><span class="box"></span><span>Propuesta PDF enviada por email.</span></div><div class="check"><span class="box"></span><span>Agente con 2 tools y derivación.</span></div><div class="check"><span class="box"></span><span>Aprobación humana probada.</span></div><div class="check"><span class="box"></span><span>Error workflow y alerta configurados.</span></div><div class="check"><span class="box"></span><span>Tablero con horas, costo y ROI.</span></div><div class="check"><span class="box"></span><span>Arquitectura y manual de operación.</span></div><div class="check"><span class="box"></span><span>Workflows exportados y presentación ensayada.</span></div>
+<h3 style="margin-top:4mm">Qué automatizaría después</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 29 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Referencia</p>
+<h1>Glosario</h1>
+<p>Los 20 términos que más vas a escuchar. Si uno no te cierra, preguntalo en clase: el vocabulario se aprende usándolo.</p>
+<table><tbody><tr><td><b>Trigger</b></td><td>Lo que inicia un workflow: botón, horario, formulario o webhook.</td></tr><tr><td><b>Nodo</b></td><td>Pieza del flujo que hace una acción concreta.</td></tr><tr><td><b>Item</b></td><td>Elemento de la lista de datos que viaja entre nodos.</td></tr><tr><td><b>JSON</b></td><td>Formato de pares nombre-valor que usan los flujos.</td></tr><tr><td><b>API</b></td><td>Puerta para que dos sistemas hablen sin una persona.</td></tr><tr><td><b>Webhook</b></td><td>URL pública que recibe un aviso de otro sistema.</td></tr><tr><td><b>Credencial</b></td><td>Permiso guardado para acceder a una cuenta.</td></tr><tr><td><b>OAuth</b></td><td>Autorización sin compartir contraseña.</td></tr><tr><td><b>Token</b></td><td>Unidad de texto que cobra y procesa el modelo.</td></tr><tr><td><b>Embedding</b></td><td>Representación numérica de un texto para medir similitud.</td></tr><tr><td><b>Chunking</b></td><td>Partir documentos en fragmentos que se entiendan solos.</td></tr><tr><td><b>RAG</b></td><td>Recuperar documentos y responder con esa evidencia.</td></tr><tr><td><b>Vector store</b></td><td>Base que guarda embeddings para buscar por similitud.</td></tr><tr><td><b>Agente</b></td><td>IA que recibe un objetivo y decide qué tools usar.</td></tr><tr><td><b>Tool</b></td><td>Función que el agente puede pedir con parámetros.</td></tr><tr><td><b>MCP</b></td><td>Estándar para conectar IA con datos y herramientas.</td></tr><tr><td><b>HITL</b></td><td>Human in the loop: una persona aprueba o corrige.</td></tr><tr><td><b>Prompt injection</b></td><td>Contenido que intenta cambiar las instrucciones del sistema.</td></tr><tr><td><b>Evaluación</b></td><td>Medir la calidad de la IA con casos de prueba.</td></tr><tr><td><b>SOP</b></td><td>Procedimiento documentado para operar un proceso.</td></tr></tbody></table>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 30 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Referencia</p>
+<h1>Chuleta de n8n</h1>
+<table><thead><tr><th>Qué quieres</th><th>Expresión</th></tr></thead><tbody>
+<tr><td>Un campo del item</td><td><code>{{ $json.email }}</code></td></tr>
+<tr><td>La fecha de hoy</td><td><code>{{ $now.toFormat('yyyy-MM-dd') }}</code></td></tr>
+<tr><td>Un dato de otro nodo</td><td><code>{{ $('Nodo').item.json.campo }}</code></td></tr>
+<tr><td>El primer item</td><td><code>{{ $item(0).json }}</code></td></tr>
+<tr><td>Un parámetro para la IA</td><td><code>{{ $fromAI('campo', 'descripción', 'string') }}</code></td></tr>
+<tr><td>El ID de la ejecución</td><td><code>{{ $execution.id }}</code></td></tr>
+<tr><td>Si una condición se cumple</td><td><code>{{ $json.monto > 50000 }}</code></td></tr>
+<tr><td>Texto en mayúsculas</td><td><code>{{ $json.nombre.toUpperCase() }}</code></td></tr>
+</tbody></table>
+<h3 style="margin-top:6mm">Mi checklist de producción</h3>
+<div class="check"><span class="box"></span><span>Credenciales fuera del prompt y del Sheet.</span></div><div class="check"><span class="box"></span><span>Permisos mínimos y cuenta dedicada.</span></div><div class="check"><span class="box"></span><span>Error workflow con alerta y dueño.</span></div><div class="check"><span class="box"></span><span>Backup exportado y restauración probada.</span></div><div class="check"><span class="box"></span><span>Costo por corrida medido.</span></div><div class="check"><span class="box"></span><span>Plan de apagado en menos de 1 minuto.</span></div><div class="check"><span class="box"></span><span>Documentación y handover.</span></div><div class="check"><span class="box"></span><span>Revisión mensual de accesos.</span></div>
+<div class="card tint" style="margin-top:4mm"><b>Regla:</b> si no puedes explicar qué hace el flujo en 30 segundos, todavía no está listo.</div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 31 / 32</span></div>
+</section><section class="page "><p class="eyebrow">Cierre</p>
+<h1>Mi certificado y mis próximos pasos</h1>
+<p>El certificado del sitio se habilita al completar los 10 módulos y aprobar sus quizzes. El proyecto final es la evaluación integradora y la pieza que te llevas para mostrar.</p>
+<div class="two" style="margin-top:5mm">
+<div class="card"><h3>Lo que aprendí</h3><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+<div class="card"><h3>Lo que quiero automatizar después</h3><div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div></div>
+</div>
+<h3 style="margin-top:5mm">Mi próxima automatización</h3>
+<div class="lines"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+<div class="card tint" style="margin-top:4mm"><h3>Contacto</h3><p>Leonardo Esperon · Curso Automatiza<br>Sitio: metalabsa.github.io/curso_Automatizaciones</p></div>
+<div class="footer"><span>Cuaderno de ejercicios · Curso Automatiza</span><span>Leonardo Esperon · 32 / 32</span></div>
+</section></body></html>

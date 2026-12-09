@@ -2,10 +2,10 @@
 
 **Curso dictado por Leonardo Esperon** · [Sitio publicado](https://metalabsa.github.io/curso_Automatizaciones/) · [Repositorio](https://github.com/MetalabSA/curso_Automatizaciones)
 
-Curso semanal de **10 módulos + proyecto final** para dueños de negocio y emprendedores que quieren automatizar con n8n e IA. Este repositorio contiene el sitio completo: material del alumno, quizzes, progreso, workflows importables, datasets, guía del instructor y certificado.
+Curso semanal de **Semana 0 + 10 módulos + proyecto final** para dueños de negocio y emprendedores que quieren automatizar con n8n e IA. Este repositorio contiene el sitio completo: material del alumno, quizzes, progreso, workflows importables, datasets, guía del instructor y certificado.
 
 - **Caso de estudio:** Vereda Café (negocio ficticio).
-- **Formato:** una clase de 90 minutos por semana, tarea entre clases.
+- **Formato:** 11 encuentros de 90 minutos, uno por semana, más el proyecto final. Tarea entre clases.
 - **Nivel:** de cero a avanzado. No requiere programar.
 - **Stack:** n8n, Google Workspace, OpenAI / Gemini, Telegram, MCP.
 - **Sitio:** HTML + CSS + JavaScript vanilla. Sin build, sin backend, sin cookies.
@@ -40,7 +40,9 @@ o usá el script incluido:
 index.html                  Portada, ruta de módulos y calculadora de ROI
 robots.txt / sitemap.xml    Indexación y mapa del sitio
 empezar.html                Módulo 0: puesta a punto de cuentas y credenciales
-quick-wins.html             Semana 0 opcional: tres quick wins con ChatGPT
+quick-wins.html             Semana 0 obligatoria: tres quick wins con ChatGPT
+slides/                     11 presentaciones PPTX (Semana 0 + 10 módulos)
+descargas/                  Cuaderno de ejercicios PDF y ZIP de slides
 modulos/01-fundamentos.html … 10-escalar.html
 proyecto.html               Proyecto final + rúbrica de 100 puntos
 recursos.html               Workflows, datasets, prompts, chuletas y glosario
@@ -62,10 +64,11 @@ Cada módulo incluye: objetivos, agenda de 90 minutos, conceptos con ejemplos, d
 
 El curso está pensado para dictarse **una clase presencial por semana**:
 
-- En cada clase se abre un módulo y se hace la demo en vivo.
+- La primera semana es la **Semana 0**: quick wins con ChatGPT para nivelar al grupo.
+- Después, cada clase abre un módulo y se hace la demo en vivo.
 - El módulo queda abierto para practicar durante la semana.
 - La semana siguiente se habilita el próximo, y los anteriores siguen disponibles.
-- La tarea se entrega antes de la clase siguiente; el proyecto final cierra las semanas 11 y 12.
+- La tarea se entrega antes de la clase siguiente; el proyecto final cierra las semanas 12 y 13.
 
 ### Activar el modo cohorte
 
@@ -74,21 +77,22 @@ El sitio puede desbloquear un módulo cada 7 días automáticamente. Se configur
 ```js
 const COHORTE = {
   activo: true,
-  inicio: "2027-03-02T19:00:00-03:00", // fecha y hora de la clase 1
-  intervaloDias: 7
+  inicio: "2027-03-02T19:00:00-03:00", // fecha y hora de la Semana 0
+  intervaloDias: 7,
+  incluirSemanaCero: true
 };
 ```
 
-- `inicio` lleva la fecha de la **primera clase** con offset horario.
-- El módulo 1 se abre en esa fecha; el 2 a los 7 días; y así.
+- `inicio` lleva la fecha de la **Semana 0** con offset horario.
+- El módulo 1 se abre a los 7 días; el 2 a los 14; y así. Si no usás Semana 0, poné `incluirSemanaCero: false`.
 - Para revisar un módulo antes de la clase, agregá `?preview=1` a la URL (por ejemplo `.../modulos/08-orquestacion.html?preview=1`).
 - Los módulos bloqueados muestran la fecha de habilitación y no permiten avanzar con el quiz.
 
 > Es un desbloqueo **pedagógico**, no una medida de seguridad: el HTML de todos los módulos está en el repositorio. Si necesitás bloqueo real, publicá cada módulo recién en su semana.
 
-### Semana 0 opcional
+### Semana 0 obligatoria
 
-Antes del módulo 1, `quick-wins.html` propone tres ejercicios con ChatGPT (contexto, bandeja y propuesta) para que el grupo pierda el miedo, mida el ahorro y entienda por qué un asistente no es una automatización. Se puede dictar como taller previo de 60–90 minutos o dejar como tarea de arranque.
+Antes del módulo 1, `quick-wins.html` propone tres ejercicios con ChatGPT (contexto, bandeja y propuesta) para que el grupo pierda el miedo, mida el ahorro y entienda por qué un asistente no es una automatización. Es la primera clase del cronograma, de 60–90 minutos.
 
 ---
 
@@ -210,4 +214,11 @@ Material educativo de uso libre para dictar, adaptar y mejorar. Podés usarlo en
 
 ## 11. Para dictar el curso
 
-Abrí [`instructor.html`](instructor.html): tiene el plan minuto a minuto de las 10 clases, guion de demos, preguntas incómodas, logística técnica, mails listos y checklist por clase. La rúbrica del proyecto final está en [`proyecto.html`](proyecto.html).
+Abrí [`instructor.html`](instructor.html): tiene el plan minuto a minuto de los 11 encuentros, guion de demos, preguntas incómodas, logística técnica, mails listos y checklist por clase. La rúbrica del proyecto final está en [`proyecto.html`](proyecto.html).
+
+### Materiales descargables
+
+- [`slides/`](slides/) — 11 presentaciones editables, una por encuentro, con notas del orador.
+- [`descargas/slides-curso.zip`](descargas/slides-curso.zip) — las 11 presentaciones en un solo archivo.
+- [`descargas/cuaderno-ejercicios.pdf`](descargas/cuaderno-ejercicios.pdf) — cuaderno de 32 páginas para imprimir y usar en clase.
+- [`descargas/cuaderno-ejercicios.html`](descargas/cuaderno-ejercicios.html) — fuente del cuaderno, por si querés editar textos y regenerarlo.

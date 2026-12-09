@@ -1,4 +1,6 @@
 .DS_Store
 *.zip
+!descargas/slides-curso.zip
 node_modules/
+__pycache__/
 .env

@@ -32,7 +32,8 @@
    * en `inicio` (ISO con offset, por ejemplo "2027-03-02T19:00:00-03:00").
    * Cada módulo se habilita 7 días después del anterior, a la misma hora.
    *
-   * El módulo 1 se abre en `inicio`; el 2 a los 7 días; y así.
+   * `inicio` es la fecha de la Semana 0. El módulo 1 se abre 7 días después;
+   * el 2 a los 14; y así. Si no usás Semana 0, poné incluirSemanaCero: false.
    * Para revisar un módulo antes de la clase, agrega ?preview=1 a la URL.
    *
    * Importante: es un desbloqueo pedagógico, no seguridad. El HTML de todos
@@ -42,7 +43,8 @@
   const COHORTE = {
     activo: false,
     inicio: "2027-03-02T19:00:00-03:00",
-    intervaloDias: 7
+    intervaloDias: 7,
+    incluirSemanaCero: true
   };
   const PREVIEW = new URLSearchParams(window.location.search).has("preview");
   let BLOQUEADO = false;
@@ -64,7 +66,8 @@
     const base = new Date(COHORTE.inicio);
     if (isNaN(base.getTime())) return null;
     const dias = Number(COHORTE.intervaloDias) || 7;
-    return new Date(base.getTime() + (n - 1) * dias * 86400000);
+    const semanasPrevias = COHORTE.incluirSemanaCero === false ? n - 1 : n;
+    return new Date(base.getTime() + semanasPrevias * dias * 86400000);
   }
 
   function moduloAbierto(n) {
@@ -337,11 +340,20 @@
     }
     const abiertos = MODULOS.filter((m) => moduloAbierto(m.n)).length;
     const siguiente = MODULOS.find((m) => !moduloAbierto(m.n));
+    const inicio = new Date(COHORTE.inicio);
+    const antesDeArrancar = !isNaN(inicio.getTime()) && Date.now() < inicio.getTime();
+    const enSemanaCero = !!COHORTE.incluirSemanaCero && !antesDeArrancar && !moduloAbierto(1);
     el.hidden = false;
     el.className = "cohorte-banner";
-    el.innerHTML = siguiente
-      ? `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>Cohorte en curso.</strong> ${abiertos} de ${TOTAL} módulos habilitados. El módulo ${String(siguiente.n).padStart(2, "0")} se habilita el <b>${fechaLarga(fechaDesbloqueo(siguiente.n))}</b>.</div>`
-      : `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>Curso completo.</strong> Los 10 módulos están habilitados.</div>`;
+    if (antesDeArrancar) {
+      el.innerHTML = `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>La cohorte arranca el ${fechaLarga(inicio)}</strong> con la Semana 0. Después se habilita un módulo por semana.</div>`;
+    } else if (enSemanaCero) {
+      el.innerHTML = `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>Semana 0 en curso.</strong> El módulo 01 se habilita el <b>${fechaLarga(fechaDesbloqueo(1))}</b>.</div>`;
+    } else {
+      el.innerHTML = siguiente
+        ? `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>Cohorte en curso.</strong> ${abiertos} de ${TOTAL} módulos habilitados. El módulo ${String(siguiente.n).padStart(2, "0")} se habilita el <b>${fechaLarga(fechaDesbloqueo(siguiente.n))}</b>.</div>`
+        : `<span class="cohorte-banner__dot" aria-hidden="true"></span><div><strong>Curso completo.</strong> Los 10 módulos están habilitados.</div>`;
+    }
   }
 
   function initCohorte() {

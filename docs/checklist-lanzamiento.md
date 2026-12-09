@@ -5,13 +5,13 @@ Documento de trabajo para Leonardo Esperon. No se publica en el sitio.
 ## Fase 0 · Decisiones (2–4 semanas antes)
 
 - [ ] Definir a quién le hablás: dueño de PyME, emprendedor, equipo interno.
-- [ ] Definir la promesa en una frase: “en 10 semanas tenés X automatizaciones funcionando”.
+- [ ] Definir la promesa en una frase: “en 11 semanas tenés X automatizaciones funcionando”.
 - [ ] Fecha de inicio, día, hora y sede (o Zoom).
-- [ ] Duración: 10 clases + Semana 0 opcional + proyecto final.
+- [ ] Duración: 11 encuentros (Semana 0 + 10 módulos) + proyecto final.
 - [ ] Cupo: 8 a 15 personas (recomendado 12).
 - [ ] Precio y qué incluye: clases, material, workflows, certificado, soporte.
 - [ ] Política de reembolso y de recuperación de clases.
-- [ ] Decidir si la Semana 0 es obligatoria u opcional.
+- [ ] Semana 0 obligatoria: Quick wins con ChatGPT antes de n8n.
 
 ## Fase 1 · Inscripción y cobro (3 semanas antes)
 
@@ -52,7 +52,7 @@ Documento de trabajo para Leonardo Esperon. No se publica en el sitio.
 - [ ] Registrar asistencia y entregas.
 - [ ] Anotar qué funcionó y qué hay que ajustar.
 
-## Fase 4 · Cierre (semanas 11 y 12)
+## Fase 4 · Cierre (semanas 12 y 13)
 
 - [ ] Presentaciones de proyecto final (5 min por alumno).
 - [ ] Evaluar con la rúbrica de 100 puntos.
@@ -75,7 +75,7 @@ Documento de trabajo para Leonardo Esperon. No se publica en el sitio.
 
 ## Riesgos típicos
 
-- **Grupo heterogéneo:** usar parejas y un “tutor” por mesa.
+- **Grupo heterogéneo:** usar parejas y un “tutor” por mesa; la Semana 0 nivela el lenguaje.
 - **Se cae internet:** hotspot, video grabado y datos cargados.
 - **Alumno trabado en n8n:** no resolverle todo; mostrar el panel de ejecución y el error.
 - **Sobrecarga de contenido:** respetar los 90 minutos; la tarea es para después.
@@ -88,8 +88,9 @@ En `assets/js/curso.js`:
 ```js
 const COHORTE = {
   activo: true,
-  inicio: "2027-03-02T19:00:00-03:00", // fecha y hora de la clase 1
-  intervaloDias: 7
+  inicio: "2027-03-02T19:00:00-03:00", // fecha y hora de la Semana 0
+  intervaloDias: 7,
+  incluirSemanaCero: true
 };
 ```
 
