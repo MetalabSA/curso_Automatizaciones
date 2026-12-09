@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Módulo 2 · n8n de cero — Curso Automatiza</title>
-<meta name="description" content="El lienzo, los nodos y los datos: triggers, items, expresiones, lógica y errores. Construye el capturador de leads de Vereda en n8n 3.x.">
+<title>Módulo 2 · n8n sin miedo — Curso Automatiza</title>
+<meta name="description" content="El tablero, las fichas y tu primer flujo real: formulario, Google Sheets y Gmail. Sin programar, con Google conectado paso a paso.">
 <meta name="theme-color" content="#fbf7f0">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,12 +24,12 @@
 
     <section class="module-hero">
       <p class="eyebrow">Módulo 02 · Semana 2</p>
-      <h1>n8n de cero</h1>
-      <p class="lead">El lienzo, los nodos y los datos. Vas a construir el capturador de leads de Vereda: un formulario que valida, guarda y avisa sin que nadie lo empuje.</p>
+      <h1>n8n sin miedo</h1>
+      <p class="lead">No vas a programar. Vas a conectar cajas: un formulario que dispara, una planilla que guarda y un correo que avisa. Y vas a conectar Google una sola vez, con un clic.</p>
       <ul class="chips">
         <li class="chip chip--terra">⏱ 90 minutos</li>
         <li class="chip">🎯 Nivel cero</li>
-        <li class="chip">🛠 n8n 3.x + Google Sheets</li>
+        <li class="chip">🔌 Google + n8n</li>
         <li class="chip chip--salvia">Tarea: capturador de leads</li>
       </ul>
     </section>
@@ -38,273 +38,183 @@
       <div class="callout callout--info">
         <p class="callout__title">En 3 minutos</p>
         <ul style="margin-bottom:0">
-          <li>Un <strong>workflow</strong> (flujo) es una cadena de nodos que arranca con un disparador. Los datos viajan como <strong>items</strong>: objetos JSON.</li>
-          <li>Las <strong>expresiones <code class="inline">{{ }}</code></strong> toman un dato, lo limpian y lo ponen donde lo necesitas. Son el pegamento del flujo.</li>
-          <li>El <strong>trigger</strong> define cuándo corre: manual, por horario, por webhook o por formulario.</li>
-          <li>Los errores se diseñan: reintentos, salidas de error y un flujo que te avisa.</li>
+          <li><strong>n8n es un tablero.</strong> Cada caja es una ficha que hace una cosa; los cables llevan los datos de una ficha a otra.</li>
+          <li>Todo flujo tiene un <strong>disparador</strong> (qué lo inicia) y una <strong>acción</strong> (qué hace).</li>
+          <li><strong>Google se conecta una vez</strong> con “Iniciar sesión con Google”. No le das tu contraseña a n8n: le das una llave solo para Sheets, Gmail o Drive.</li>
+          <li>Se prueba de a una ficha y se lee el panel rojo. No hay que adivinar.</li>
         </ul>
       </div>
 
       <h2>Objetivos del módulo</h2>
       <ul class="clean">
-        <li>Moverte por el lienzo y distinguir los tipos de nodo que usarás siempre.</li>
-        <li>Leer items en JSON y mapear campos por nombre con expresiones.</li>
-        <li>Construir el capturador de leads con validación, Sheets, dos correos y una rama para mayoristas.</li>
-        <li>Configurar reintentos y un workflow de error que te avise.</li>
-        <li>Versionar y documentar un flujo para que otra persona pueda mantenerlo.</li>
+        <li>Moverte por el tablero y distinguir un disparador de una acción.</li>
+        <li>Conectar Google Sheets y Gmail con tu cuenta, sin ayuda técnica.</li>
+        <li>Armar un formulario que guarda el lead en una planilla y envía una bienvenida.</li>
+        <li>Probar tres casos y corregir los errores más comunes mirando el panel del nodo.</li>
       </ul>
 
       <h3>Cómo usamos los 90 minutos</h3>
       <ul class="agenda">
-        <li><span class="t">10′</span><div><b>Arranque: el lead que se perdió</b><span>El flujo a mano y dónde se cae cada contacto.</span></div></li>
-        <li><span class="t">20′</span><div><b>Lienzo, items y expresiones</b><span>Qué viaja entre nodos y cómo se escribe.</span></div></li>
-        <li><span class="t">30′</span><div><b>Demo en vivo</b><span>Formulario, validación, Sheets, Gmail y aviso.</span></div></li>
-        <li><span class="t">15′</span><div><b>Taller</b><span>Tu formulario, tu planilla y tu primera ejecución.</span></div></li>
-        <li><span class="t">10′</span><div><b>Errores y versiones</b><span>Cómo enterarte antes que tu cliente.</span></div></li>
-        <li><span class="t">5′</span><div><b>Cierre y tarea</b><span>Qué se entrega y qué viene en la semana 3.</span></div></li>
+        <li><span class="t">10′</span><div><b>Repaso</b><span>Qué flujo armaste en el módulo 1 y qué te trabó.</span></div></li>
+        <li><span class="t">15′</span><div><b>El tablero</b><span>Fichas, cables y los dos botones que importan.</span></div></li>
+        <li><span class="t">20′</span><div><b>Conectar Google</b><span>Sheets y Gmail en vivo, con la guía a mano.</span></div></li>
+        <li><span class="t">25′</span><div><b>Demo</b><span>Formulario → planilla → correo de bienvenida.</span></div></li>
+        <li><span class="t">15′</span><div><b>Taller</b><span>Tu formulario, tu planilla y tres pruebas.</span></div></li>
+        <li><span class="t">5′</span><div><b>Cierre</b><span>Errores, tarea y qué viene en la semana 3.</span></div></li>
       </ul>
     </section>
 
-    <section class="section" id="lienzo">
+    <section class="section" id="tablero">
       <span class="section__kicker">Concepto 1</span>
-      <h2>El lienzo no muerde</h2>
-      <p class="dropcap">n8n es un lienzo con una regla simple: cada nodo hace una cosa y los datos viajan de izquierda a derecha. Arrastras un nodo, lo conectas, lo configuras y ejecutas. No hay que compilar nada para probar.</p>
-      <p>El lienzo tiene tres zonas: la barra de nodos, el área de trabajo y el panel del nodo. Ahí ves parámetros, ajustes y los datos que entraron y salieron. Es tu mejor herramienta de diagnóstico.</p>
-      <p>Prueba por partes: <em>Execute step</em> corre un nodo; <em>Execute workflow</em> corre todo. Así sabes dónde se rompió.</p>
+      <h2>El tablero y las fichas</h2>
+      <p class="dropcap">Abrí n8n y vas a ver un lienzo vacío. No hay código: hay cajas. Cada caja se llama <strong>nodo</strong> y hace una sola cosa. Las arrastras, las conectas y completas un formulario dentro de cada una.</p>
+      <p>Hay tres tipos de ficha que vas a usar al principio:</p>
+      <div class="card-grid">
+        <article class="card"><h3>Disparador</h3><p>La primera ficha. Decide <strong>cuándo</strong> arranca el flujo: un formulario, un horario, un correo que llega.</p></article>
+        <article class="card"><h3>Acción</h3><p>Hace algo con los datos: guarda una fila en Sheets, manda un correo, crea un evento.</p></article>
+        <article class="card"><h3>Ficha de orden</h3><p>Ordena o decide. Al principio casi no la vas a usar; el workflow descargable ya trae una armada.</p></article>
+      </div>
+      <p>Los cables entre las fichas no son decorativos: por ahí viajan los datos. Si el formulario se llama <code class="inline">Email</code>, ese dato llega a la ficha siguiente y lo puedes elegir de una lista.</p>
+
+      <div class="wf" aria-label="Anatomía de un flujo">
+        <div class="wf__row">
+          <div class="wf__box wf__box--trigger">Formulario<small>dispara</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box">Guardar en Sheets<small>acción</small></div>
+          <span class="wf__arrow">→</span>
+          <div class="wf__box wf__box--out">Enviar correo<small>acción</small></div>
+        </div>
+        <p class="wf__caption">Tres fichas y dos cables. Ese es todo el flujo de hoy.</p>
+      </div>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">Los dos botones que importan</p>
+        <p><strong>Execute step</strong> prueba una sola ficha y te muestra qué entró y qué salió. <strong>Execute workflow</strong> prueba todo el flujo. Si algo falla, prueba de a una ficha: así sabes exactamente dónde se rompió.</p>
+      </div>
 
       <div class="callout callout--warn">
-        <p class="callout__title">Estás en n8n 3.x</p>
-        <p>Desde la versión 3.0, el self-hosted se instala solo con Docker: <code class="inline">curl -fsSL https://get.n8n.io | sh</code>. Si un tutorial te dice <code class="inline">npm install -g n8n</code>, es de la 1.x y no aplica. El trial de Cloud dura 14 días, con 1.000 ejecuciones y sin tarjeta. El plan Starter ronda los 20 €/mes (pago anual) con 2.500 ejecuciones (precio de referencia a dic-2026; verifícalo en <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n.io/pricing</a>).</p>
-      </div>
-
-      <div class="wf" aria-label="Recorrido del capturador de leads">
-        <div class="wf__row">
-          <div class="wf__box wf__box--trigger">Formulario<small>trigger</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box">Validar email<small>lógica</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box">Guardar en Leads<small>acción</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box">Bienvenida<small>acción</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box wf__box--out">Aviso a Camila<small>solo mayorista</small></div>
-        </div>
-        <p class="wf__caption">El capturador de hoy, de punta a punta.</p>
+        <p class="callout__title">No toques lo que no entiendes</p>
+        <p>El workflow descargable trae fichas de normalización y una validación de email ya armadas. No hace falta que las edites para la clase. Si quieres entenderlas, están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a>, pero no son obligatorias.</p>
       </div>
     </section>
 
-    <section class="section" id="items">
+    <section class="section" id="google">
       <span class="section__kicker">Concepto 2</span>
-      <h2>Items y JSON: lo que de verdad viaja</h2>
-      <p>Por debajo del dibujo, n8n mueve listas. Cada elemento es un <strong>item</strong> y cada item tiene un objeto <code class="inline">json</code>. También puede traer un <code class="inline">binary</code>, que es un archivo: un PDF, una foto, un audio.</p>
-      <div class="code">
-        <div class="code__bar"><span>Dos items de entrada</span><button type="button" class="copy" data-copy="#m2-items">Copiar</button></div>
-        <pre><code id="m2-items">[
-  {
-    "json": {
-      "nombre": "Lucía Fernández",
-      "email": "lucia@cafedelbarrio.com",
-      "interes": "mayorista"
-    }
-  },
-  {
-    "json": {
-      "nombre": "Marco Ruiz",
-      "email": "marco@example.com",
-      "interes": "minorista"
-    }
-  }
-]</code></pre>
-      </div>
-      <p>Si Sheets recibe dos items, escribe dos filas. No necesitas un bucle: el nodo ya recorre la lista. Por eso el mismo flujo procesa una consulta o mil sin cambiar.</p>
-      <ul class="clean clean--arrow">
-        <li><code class="inline">$json</code>: el item que el nodo está procesando.</li>
-        <li><code class="inline">$items()</code>: todos los items que llegaron.</li>
-        <li><code class="inline">$input.all()</code>: lo mismo dentro de un nodo Code.</li>
-      </ul>
-      <div class="callout callout--info">
-        <p class="callout__title">Piensa en listas, no en filas</p>
-        <p>Una fila es un item, pero también un correo o un pedido.</p>
-      </div>
-    </section>
+      <h2>Conectar Google sin miedo</h2>
+      <p>Cuando agregas una ficha de Google Sheets, Gmail, Drive, Docs o Calendar, n8n te pide una <strong>credencial</strong>. Una credencial es un permiso guardado: es como darle a n8n una llave que abre solo la puerta de esa herramienta, no la puerta de tu casa.</p>
+      <p>El botón dice <strong>“Iniciar sesión con Google”</strong>. Eliges la cuenta del negocio, aceptas los permisos y listo. n8n no ve tu contraseña y tú puedes quitarle el acceso cuando quieras desde tu cuenta de Google.</p>
 
-    <section class="section" id="expresiones">
-      <span class="section__kicker">Concepto 3</span>
-      <h2>Expresiones: el pegamento</h2>
-      <p>Todo lo que escribas entre <code class="inline">{{ }}</code> se evalúa antes de ejecutar el nodo. Si escribes el email a mano, el flujo siempre manda al mismo; con <code class="inline">{{ $json.email }}</code>, manda al lead que acaba de entrar.</p>
-      <div class="prompt">
-        <div class="code__bar"><span>Expresiones que vas a usar</span><button type="button" class="copy" data-copy="#m2-expresiones">Copiar</button></div>
-        <pre><code id="m2-expresiones">{{ $json.email }}
-{{ $json['Teléfono'] }}
-{{ $json.email.toLowerCase().trim() }}
-{{ $now.toFormat('yyyy-MM-dd HH:mm') }}
-{{ $json.interes === 'mayorista' }}
-{{ $('Normalizar lead').item.json.interes }}</code></pre>
-      </div>
-      <p>Los corchetes son para nombres con espacios, mayúsculas o acentos. La última línea es la clave: después de un nodo de acción, <code class="inline">$json</code> ya no es tu lead, sino la respuesta de esa acción. Para volver atrás, nombra el nodo: <code class="inline">$('Normalizar lead')</code>.</p>
-      <p>El error clásico es mapear por posición: asignar columnas en el orden en que aparecen. Funciona hasta que alguien agrega una columna y todo se corre. Mapea por nombre.</p>
-      <div class="callout callout--tip">
-        <p class="callout__title">No escribas expresiones a mano</p>
-        <p>En Sheets usa <em>Auto-map input data</em>. En los demás nodos, arrastra el campo desde el panel de entrada: n8n escribe la expresión sola.</p>
-      </div>
-    </section>
-
-    <section class="section" id="triggers">
-      <span class="section__kicker">Concepto 4</span>
-      <h2>Triggers: cuándo empieza todo</h2>
-      <p>El trigger decide cuándo corre el flujo. Estos cuatro cubren casi todo lo que necesita un negocio pequeño:</p>
       <div class="table-wrap">
         <table class="table">
-          <thead>
-            <tr><th>Trigger</th><th>Cuándo lo usas</th><th>Latencia</th><th>Ejemplo</th></tr>
-          </thead>
+          <thead><tr><th>Servicio</th><th>Para qué lo vas a usar</th><th>Prueba mínima</th></tr></thead>
           <tbody>
-            <tr><td><b>Manual</b></td><td>Para probar o para tareas de una vez.</td><td>Instantánea.</td><td>Cargar un gasto ahora.</td></tr>
-            <tr><td><b>Schedule</b></td><td>Cada día, semana o mes.</td><td>Según el intervalo.</td><td>Resumen a las 8:00.</td></tr>
-            <tr><td><b>Webhook</b></td><td>Un sistema externo avisa que algo pasó.</td><td>Inmediata.</td><td>Tiendanube cuando entra un pedido.</td></tr>
-            <tr><td><b>Formulario</b></td><td>Una persona completa un formulario.</td><td>Inmediata.</td><td>Contacto desde la web.</td></tr>
+            <tr><td><b>Google Sheets</b></td><td>Guardar leads, pedidos o gastos.</td><td>Leer una pestaña con encabezados.</td></tr>
+            <tr><td><b>Gmail</b></td><td>Enviar una bienvenida o un aviso.</td><td>Crear un borrador para tu propio correo.</td></tr>
+            <tr><td><b>Drive</b></td><td>Guardar PDFs y fotos.</td><td>Listar una carpeta de prueba.</td></tr>
+            <tr><td><b>Docs</b></td><td>Completar una propuesta desde plantilla.</td><td>Leer un documento de prueba.</td></tr>
+            <tr><td><b>Calendar</b></td><td>Agendar un seguimiento o una visita.</td><td>Crear un evento en un calendario de prueba.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>El formulario de n8n se arma dentro del nodo: es la opción más rápida. Si usas un Google Form, las respuestas caen en una planilla y n8n la vigila con un <strong>Google Sheets Trigger</strong>, <em>Row Added</em>.</p>
-      <p>Consulta cada minuto: no es instantáneo y consume cuota, pero es robusto y no tocas la web.</p>
-      <div class="callout callout--warn">
-        <p class="callout__title">No confundas un trigger con otro</p>
-        <p>El Form Trigger escucha un formulario de n8n; el Sheets Trigger, una planilla. Si los mezclas, el flujo nunca arranca y culpas al nodo equivocado.</p>
+
+      <div class="callout callout--case">
+        <p class="callout__title">En Vereda</p>
+        <p>Camila usa una cuenta de Google del negocio, no la personal. Conectó Sheets y Gmail una vez y los reutiliza en todos los flujos. Cuando alguien deja el equipo, le quita el acceso desde Google, no desde n8n.</p>
+      </div>
+
+      <p><strong>La guía completa, con el paso a paso de cada servicio y los errores típicos, está en <a href="../google.html">Conectar Google en n8n</a>.</strong> Hacela antes de la clase 2: son 20 minutos y te evita perder la clase en permisos.</p>
+
+      <div class="callout callout--tip">
+        <p class="callout__title">La regla de oro de las credenciales</p>
+        <p>Una cuenta de negocio, permisos mínimos y una credencial por servicio. Si algo deja de funcionar, lo primero que se revisa es la credencial, no el flujo.</p>
       </div>
     </section>
 
-    <section class="section" id="logica">
-      <span class="section__kicker">Concepto 5</span>
-      <h2>Transformar y decidir</h2>
-      <p>Transformar es ordenar el dato. <strong>Edit Fields</strong> (el viejo Set) crea, renombra o elimina campos; <strong>Code</strong> te da JavaScript cuando necesitas algo más fino. Para el 90% de los casos, Edit Fields alcanza.</p>
-      <p>Decidir es elegir un camino. <strong>IF</strong> tiene dos salidas; <strong>Switch</strong>, varias reglas y un respaldo. <strong>Filter</strong> descarta items, <strong>Merge</strong> une ramas y <strong>Loop Over Items</strong> procesa en lotes cuando una API limita las llamadas.</p>
+    <section class="section" id="mapear">
+      <span class="section__kicker">Concepto 3</span>
+      <h2>Mapear sin escribir</h2>
+      <p>Mapear es decirle a una ficha de dónde sale cada dato. En n8n casi siempre se hace con el mouse: eliges la planilla, la pestaña y, en cada columna, seleccionas el campo del formulario que corresponde.</p>
       <div class="table-wrap">
         <table class="table table--compact">
-          <thead><tr><th>Si quieres…</th><th>Usa</th></tr></thead>
+          <thead><tr><th>Columna de la planilla</th><th>Campo del formulario</th></tr></thead>
           <tbody>
-            <tr><td>Separar dos caminos</td><td><b>IF</b></td></tr>
-            <tr><td>Clasificar en cinco categorías</td><td><b>Switch</b></td></tr>
-            <tr><td>Descartar pruebas internas</td><td><b>Filter</b></td></tr>
-            <tr><td>Unir dos fuentes</td><td><b>Merge</b></td></tr>
-            <tr><td>Mandar de a 10 a una API</td><td><b>Loop Over Items</b></td></tr>
+            <tr><td><code class="inline">nombre</code></td><td>Nombre</td></tr>
+            <tr><td><code class="inline">email</code></td><td>Email</td></tr>
+            <tr><td><code class="inline">telefono</code></td><td>Teléfono</td></tr>
+            <tr><td><code class="inline">interes</code></td><td>Me interesa</td></tr>
+            <tr><td><code class="inline">mensaje</code></td><td>Mensaje</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="wf" aria-label="Bifurcación por interés mayorista">
-        <div class="wf__row">
-          <div class="wf__box">Lead válido<small>datos normalizados</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box wf__box--ai">¿Es mayorista?<small>IF</small></div>
-          <span class="wf__arrow">→</span>
-          <div class="wf__box wf__box--out">Aviso a Camila<small>sí</small></div>
-          <span class="wf__arrow">↘</span>
-          <div class="wf__box">Solo bienvenida<small>no</small></div>
-        </div>
-        <p class="wf__caption">Una decisión, dos salidas. El flujo no se detiene: se bifurca.</p>
-      </div>
-      <div class="callout callout--tip">
-        <p class="callout__title">No uses Loop por costumbre</p>
-        <p>Si el nodo ya procesa listas, un Loop solo agrega complejidad. Úsalo para pausar entre lotes o controlar el tamaño de las llamadas.</p>
-      </div>
-    </section>
+      <p>Los nombres tienen que coincidir exactamente: si la planilla dice <code class="inline">Email</code> con mayúscula y el flujo busca <code class="inline">email</code>, el dato no aparece. Usa minúsculas, sin espacios y sin tildes.</p>
 
-    <section class="section" id="errores-flujo">
-      <span class="section__kicker">Concepto 6</span>
-      <h2>Cuando algo falla: errores, versiones y notas</h2>
-      <p>Todo flujo falla: una credencial vencida, una columna renombrada, una API caída. La diferencia entre un aficionado y alguien que opera es qué pasa después.</p>
-      <p>Cada nodo tiene dos controles. <strong>Retry On Fail</strong> reintenta antes de darlo por fallido: tres intentos con un segundo de espera resuelven casi todos los errores de red. <strong>On Error</strong> decide qué pasa si igual falla: detener el flujo, continuar con la salida de error o con la normal. La salida de error es una conexión más: úsala para registrar el caso.</p>
-      <p>Para fallas del flujo completo existe el <strong>Error Trigger</strong>: un workflow aparte que te manda el nombre del flujo, el nodo que falló, el mensaje y el link a la ejecución. Lo declaras como <em>Error Workflow</em> en los ajustes del principal.</p>
-      <p>El panel de ejecuciones es tu caja negra: cada corrida y sus datos. Cuando algo falla, busca el nodo en rojo y lee el mensaje.</p>
-      <p>Versionar es parte del trabajo. Antes de un cambio grande, duplica y nombra con versión: <code class="inline">M02 · Leads v1</code>, <code class="inline">v2</code>. Exporta el JSON a Drive con la fecha; el historial de n8n depende del plan. Documenta con <strong>Sticky Notes</strong> qué hace, qué credenciales usa y quién es el dueño.</p>
-      <div class="callout callout--danger">
-        <p class="callout__title">Nunca pruebes en el flujo que atiende clientes</p>
-        <p>Duplica, prueba en el duplicado y recién ahí cambia el original. Un flujo de prueba que manda correos reales quema confianza.</p>
+      <div class="callout callout--info">
+        <p class="callout__title">¿Y esas llaves {{ }}?</p>
+        <p>Son <strong>expresiones</strong>, una especie de fórmula de Excel. Sirven para calcular fechas o combinar textos. Para el 90% de los flujos de una PyME no las necesitas: alcanza con elegir campos de una lista. Si el workflow descargable trae alguna, no la toques. Están explicadas en el <a href="../anexo-n8n.html">anexo técnico</a> para cuando quieras profundizar.</p>
       </div>
     </section>
 
     <section class="section" id="demo">
       <span class="section__kicker">Demo guiada</span>
-      <h2>El capturador de leads, paso a paso</h2>
-      <p>Entra un contacto desde un Google Form, el flujo valida el email, lo guarda en <code class="inline">Leads</code>, manda una bienvenida y avisa a Camila si es mayorista. Si el email no es válido, va a <code class="inline">Descartados</code>.</p>
-      <p><strong>Resultado esperado:</strong> tres pruebas distintas, tres comportamientos correctos y una planilla que cuenta la historia.</p>
+      <h2>Formulario → planilla → bienvenida</h2>
+      <p>Vas a construir el capturador de leads de Vereda con tres fichas. El objetivo no es que quede perfecto: es que entre un contacto y salga un correo, sin que nadie copie nada.</p>
+      <p><strong>Resultado esperado:</strong> completas el formulario, aparece una fila en <code class="inline">Leads</code> y llega un correo de bienvenida.</p>
 
       <ol class="steps">
         <li>
-          <strong>Prepara la planilla</strong>
-          <p>Crea <code class="inline">Vereda · CRM</code> con dos pestañas: <code class="inline">Leads</code> y <code class="inline">Descartados</code>. En la primera, escribe estos encabezados exactos en la fila 1:</p>
+          <strong>Prepará la planilla</strong>
+          <p>Crea un Google Sheet llamado <code class="inline">Vereda · CRM</code> con una pestaña <code class="inline">Leads</code>. En la fila 1, estos encabezados exactos:</p>
           <div class="prompt">
             <div class="code__bar"><span>Encabezados de Leads</span><button type="button" class="copy" data-copy="#m2-headers">Copiar</button></div>
             <pre><code id="m2-headers">id_lead | fecha_alta | nombre | email | telefono | interes | mensaje | origen | estado</code></pre>
           </div>
-          <p>Minúsculas y sin espacios: viajan por todo el flujo.</p>
+          <p>Minúsculas, sin espacios y sin tildes. Es la única parte donde un error de tipeo se paga caro.</p>
         </li>
         <li>
-          <strong>Crea el formulario</strong>
-          <p>Arma un Google Form con Nombre, Email (con validación), Teléfono, Interés (minorista, mayorista, suscripción) y Mensaje. Vincula las respuestas a una hoja nueva.</p>
+          <strong>Crea el formulario en n8n</strong>
+          <p>Agrega una ficha <strong>Form Trigger</strong> (Formulario). Ponele un título, elige “Form Is Submitted” y agrega cinco campos: Nombre, Email, Teléfono, Me interesa y Mensaje. Guarda y copia la URL de prueba.</p>
         </li>
         <li>
-          <strong>Agrega el trigger</strong>
-          <p>Google Sheets Trigger, operación <em>Row Added</em>, sobre la hoja de respuestas. Envía una respuesta de prueba. Si el nodo no ve la fila, revisa que la hoja sea la de respuestas. La primera vez, n8n te pide conectar Google. Es OAuth: autorizas permisos concretos, como planillas o correo, sin compartir tu contraseña. En Cloud es un clic; en self-hosted necesitas un cliente OAuth en Google Cloud.</p>
+          <strong>Conecta Google Sheets</strong>
+          <p>Agrega la ficha <strong>Google Sheets</strong>, operación <em>Append Row</em>. En “Credential”, crea una nueva y haz clic en <strong>Iniciar sesión con Google</strong>. Elige la cuenta del negocio y acepta. Después selecciona la planilla y la pestaña <code class="inline">Leads</code>.</p>
         </li>
         <li>
-          <strong>Normaliza los campos</strong>
-          <p>Edit Fields convierte los títulos del formulario en el contrato del flujo: de acá en adelante todos los campos se llaman igual, vengan de Forms, de la web o de Instagram.</p>
-          <div class="prompt">
-            <div class="code__bar"><span>Nodo Normalizar lead</span><button type="button" class="copy" data-copy="#m2-normalizar">Copiar</button></div>
-            <pre><code id="m2-normalizar">nombre     {{ $json['Nombre'] }}
-email      {{ ($json['Email'] || '').toLowerCase().trim() }}
-telefono   {{ $json['Teléfono'] }}
-interes    {{ $json['Interés'].toLowerCase() }}
-mensaje    {{ $json['Mensaje'] }}
-origen     google_form
-estado     nuevo
-id_lead    {{ 'LEAD-' + $now.toMillis() }}
-fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
-          </div>
+          <strong>Mapeá las columnas</strong>
+          <p>Deja <em>Auto-map input data</em> activado. n8n toma los campos del formulario y los pega en las columnas con el mismo nombre. Si alguna columna queda vacía, elige el campo a mano en la lista.</p>
         </li>
         <li>
-          <strong>Valida el email</strong>
-          <p>IF con una condición booleana. Verdadero sigue; falso hace un Append en <code class="inline">Descartados</code> con el motivo.</p>
-          <div class="code">
-            <div class="code__bar"><span>Condición del IF</span><button type="button" class="copy" data-copy="#m2-regex">Copiar</button></div>
-            <pre><code id="m2-regex">{{ /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($json.email || '') }}</code></pre>
-          </div>
-          <p>El formulario ya valida el formato, pero el flujo no confía en la fuente.</p>
+          <strong>Agrega el correo</strong>
+          <p>Agrega <strong>Gmail</strong>, operación <em>Send</em>. Conecta la misma cuenta, poné como destinatario el email del formulario, un asunto de bienvenida y un cuerpo breve. Usa el nombre del contacto para que no suene a plantilla.</p>
         </li>
         <li>
-          <strong>Guarda y responde</strong>
-          <p>Append Row en <code class="inline">Leads</code> con <em>Auto-map</em>. Después Gmail, <em>Send</em>: destinatario <code class="inline">{{ $json.email }}</code>, asunto <code class="inline">Bienvenido a Vereda, {{ $json.nombre }}</code> y un cuerpo breve con el catálogo. Verifica la fila.</p>
+          <strong>Prueba de a una ficha</strong>
+          <p>Primero <em>Execute step</em> en el formulario: completalo y mira los datos. Después en Sheets: verifica que la fila aparezca. Al final, <em>Execute workflow</em> completo y revisa el correo.</p>
         </li>
         <li>
-          <strong>Avisa a Camila</strong>
-          <p>IF con <code class="inline">{{ $('Normalizar lead').item.json.interes === 'mayorista' }}</code>. Si es verdadero, Gmail a Camila con nombre, email y mensaje. Ojo: después del Gmail, <code class="inline">$json</code> es la respuesta de Gmail; por eso nombramos el nodo.</p>
-        </li>
-        <li>
-          <strong>Prueba los tres casos y documenta</strong>
-          <p>Prueba un lead normal, uno con email inválido y uno mayorista. Revisa la planilla y <code class="inline">Descartados</code>. Agrega una Sticky Note y exporta el JSON como <code class="inline">M02 · Leads v1</code>.</p>
+          <strong>Rompé algo a propósito</strong>
+          <p>Cambiá una columna de la planilla y volvé a ejecutar. Mirá el panel rojo: te dice qué ficha falló y por qué. Arreglalo y volvé a probar. Ese ida y vuelta es la clase.</p>
         </li>
       </ol>
 
       <div class="callout callout--tip">
         <p class="callout__title">Atajo</p>
-        <p>Descarga el flujo en <a href="../workflows/m02-leads-form-a-crm.json">m02-leads-form-a-crm.json</a>, impórtalo y reemplaza el ID de la planilla. Las credenciales quedan vacías a propósito.</p>
+        <p>El flujo ya armado está en <a href="../workflows/m02-leads-form-a-crm.json">m02-leads-form-a-crm.json</a>. Importalo, conecta tus cuentas y reemplaza el ID de la planilla. Trae una validación de email y un aviso interno que hoy no vamos a explicar: funcionan solos.</p>
       </div>
 
       <div class="callout callout--info">
         <p class="callout__title">Qué cambia en el archivo descargable</p>
-        <p>El JSON usa el <strong>Form Trigger de n8n</strong> (no Google Forms) y deja la rama de email inválido sin conectar para que el flujo se lea de un vistazo. Los campos ya están normalizados con los encabezados de la tabla. Si quieres replicar la demo al pie de la letra, cambia el trigger por un <strong>Google Sheets Trigger</strong> (<em>Row Added</em>) y conecta la salida falsa a una hoja <code class="inline">Descartados</code>. El resto del flujo no cambia.</p>
+        <p>Usa el Form Trigger de n8n y deja la rama de email inválido sin conectar para que se lea de un vistazo. Si quieres replicar la demo con Google Forms, cambia el trigger por un <strong>Google Sheets Trigger</strong> (<em>Row Added</em>). El resto del flujo no cambia.</p>
       </div>
     </section>
 
     <section class="section" id="vereda">
       <span class="section__kicker">Caso</span>
-      <h2>En Vereda: de la libreta al flujo</h2>
+      <h2>En Vereda: el lead que ya no se pierde</h2>
       <p>Antes, Camila revisaba Instagram a la noche y copiaba los contactos en una libreta. Cuarenta leads por semana, uno de cada tres sin respuesta y sin registro de mayoristas.</p>
-      <p>El capturador cambió tres cosas: el lead queda registrado, la bienvenida sale en menos de dos minutos y Camila solo recibe mayoristas. No hay IA en este flujo, y no hace falta: el problema era de proceso.</p>
+      <p>El capturador cambió tres cosas: el lead queda registrado, la bienvenida sale en menos de dos minutos y Camila solo recibe un aviso cuando el contacto es mayorista. No hay IA en este flujo, y no hace falta: el problema era de proceso.</p>
       <div class="callout callout--case">
         <p class="callout__title">En Vereda</p>
-        <p>Camila dejó de perseguir leads: la planilla es la única fuente de verdad y el aviso llega solo con los mayoristas.</p>
+        <p>La planilla es la única fuente de verdad. Si un lead no está ahí, no existe. El correo automático compra tiempo; la decisión de responder sigue siendo humana.</p>
       </div>
       <div class="kpis">
         <div class="kpi"><b>40</b><span>leads por semana que antes dependían de la memoria.</span></div>
@@ -317,26 +227,12 @@ fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
       <span class="section__kicker">Adaptación</span>
       <h2>Para tu negocio</h2>
       <div class="card-grid">
-        <article class="card">
-          <h3>Clínica</h3>
-          <p>Turno solicitado → validar teléfono → agenda → confirmación. Sin datos clínicos en el formulario.</p>
-        </article>
-        <article class="card">
-          <h3>Estudio contable</h3>
-          <p>Consulta web → filtro por tipo de contribuyente → carpeta de Drive → correo con instrucciones.</p>
-        </article>
-        <article class="card">
-          <h3>E-commerce</h3>
-          <p>Pedido nuevo → validar pago → Sheets → etiqueta → correo al cliente.</p>
-        </article>
-        <article class="card">
-          <h3>Inmobiliaria</h3>
-          <p>Consulta por propiedad → guardar con ID → aviso al agente → ficha en PDF.</p>
-        </article>
-        <article class="card">
-          <h3>Agencia</h3>
-          <p>Brief de cliente → validar campos obligatorios → tablero → aviso al equipo.</p>
-        </article>
+        <article class="card"><h3>Estudio contable</h3><p>Formulario de consulta → planilla de clientes → correo con los pasos para enviar comprobantes.</p></article>
+        <article class="card"><h3>Clínica o consultorio</h3><p>Turno solicitado → planilla de agenda → correo con instrucciones previas.</p></article>
+        <article class="card"><h3>E-commerce</h3><p>Pedido nuevo → planilla de pedidos → correo de confirmación con número de seguimiento.</p></article>
+        <article class="card"><h3>Inmobiliaria</h3><p>Consulta por una propiedad → planilla de interesados → correo con la ficha en PDF.</p></article>
+        <article class="card"><h3>Gastronomía</h3><p>Reserva web → planilla de reservas → correo con horario y dirección.</p></article>
+        <article class="card"><h3>Agencia</h3><p>Lead desde la web → planilla → correo de bienvenida → aviso interno si es mayorista.</p></article>
       </div>
     </section>
 
@@ -344,75 +240,74 @@ fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
       <div class="task-box__head">
         <div>
           <span class="task-box__label">Tarea de la semana</span>
-          <h2 style="margin-top:10px">Capturador de leads con tres pruebas</h2>
+          <h2 style="margin-top:10px">Tu capturador, con tres pruebas</h2>
         </div>
         <span class="task-progress">0 de 6 pasos marcados</span>
       </div>
       <div class="task-box__meta">
-        <span><b>Entregable:</b> workflow + planilla + capturas de las 3 pruebas</span>
-        <span><b>Tiempo:</b> 75–90 min</span>
+        <span><b>Entregable:</b> flujo funcionando + captura de las 3 pruebas</span>
+        <span><b>Tiempo:</b> 45–60 min</span>
         <span><b>Se entrega:</b> antes de la clase 3</span>
       </div>
-      <p>No alcanza con que corra una vez: debe comportarse bien en el caso normal, el roto y el que te interesa.</p>
+      <p>No hace falta que entiendas cada ficha del workflow descargable. Hace falta que puedas explicar qué dispara el flujo, dónde guarda y qué envía.</p>
 
-      <h3>Paso a paso</h3>
       <ol>
-        <li><strong>Crea la planilla</strong> con las pestañas <code class="inline">Leads</code> y <code class="inline">Descartados</code>, y los encabezados de la demo.</li>
-        <li><strong>Arma el formulario</strong> con cinco campos. Si usas Google Forms, vincula las respuestas a una hoja.</li>
-        <li><strong>Construye el flujo</strong>: trigger, normalización, validación, append, bienvenida y rama mayorista.</li>
-        <li><strong>Prueba el caso normal</strong>: fila nueva, correo de bienvenida y estado <code class="inline">nuevo</code>.</li>
-        <li><strong>Prueba los casos rotos</strong>: email inválido y campos vacíos. Deben ir a <code class="inline">Descartados</code>, sin correo al lead.</li>
-        <li><strong>Prueba el mayorista</strong> y documenta con Sticky Note, nombre con versión y JSON exportado.</li>
+        <li>Crea la planilla con los encabezados exactos.</li>
+        <li>Arma el formulario con los cinco campos.</li>
+        <li>Conecta Google Sheets y Gmail con tu cuenta de negocio.</li>
+        <li>Mapeá las columnas y ejecuta una prueba feliz.</li>
+        <li>Prueba un email inválido y un lead mayorista.</li>
+        <li>Documentá qué ficha falló cuando rompiste algo y cómo lo arreglaste.</li>
       </ol>
 
-      <h3>Checklist de entrega</h3>
       <ul class="checklist">
-        <li><label><input type="checkbox" data-task="m2-t1"><span>Planilla con las dos pestañas y los encabezados exactos.</span></label></li>
-        <li><label><input type="checkbox" data-task="m2-t2"><span>Formulario con los cinco campos y validación de email.</span></label></li>
-        <li><label><input type="checkbox" data-task="m2-t3"><span>Flujo completo con la rama de email inválido.</span></label></li>
-        <li><label><input type="checkbox" data-task="m2-t4"><span>Captura de las tres pruebas con su resultado.</span></label></li>
-        <li><label><input type="checkbox" data-task="m2-t5"><span>Aviso a Camila funcionando solo con mayoristas.</span></label></li>
-        <li><label><input type="checkbox" data-task="m2-t6"><span>Sticky Note, nombre con versión y JSON exportado.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t1"><span>Planilla <code class="inline">Leads</code> con los 9 encabezados.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t2"><span>Formulario con 5 campos y URL de prueba.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t3"><span>Google Sheets y Gmail conectados con la cuenta del negocio.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t4"><span>Una fila nueva y un correo de bienvenida.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t5"><span>Tres pruebas: normal, email inválido, mayorista.</span></label></li>
+        <li><label><input type="checkbox" data-task="m2-t6"><span>Captura del panel de error y de la solución.</span></label></li>
       </ul>
 
       <details class="solution">
         <summary>Ver solución paso a paso</summary>
         <div class="solution__body">
-          <p><strong>1. Planilla.</strong> Carga filas de ejemplo a mano antes de conectar el formulario. <code class="inline">Descartados</code> lleva <code class="inline">fecha | nombre | email | motivo</code>.</p>
-          <p><strong>2. Normalización.</strong> Usa el nombre exacto de la pregunta, con corchetes si tiene acentos. Si un campo viene vacío, <code class="inline">{{ $json['Teléfono'] || '' }}</code> evita que Sheets reciba <code class="inline">undefined</code>.</p>
-          <p><strong>3. Validación.</strong> La expresión devuelve verdadero o falso. En el IF, elige tipo booleano y pégala sin comillas alrededor.</p>
-          <p><strong>4. Si falla.</strong> Revisa en orden: credencial conectada, pestaña correcta, encabezados idénticos, trigger sobre la hoja de respuestas y permiso de edición.</p>
-          <p><strong>5. Criterio de aprobación.</strong> Las tres pruebas dan el resultado esperado, no hay correos a emails inválidos y el flujo tiene nombre, versión y nota.</p>
+          <p><strong>1. Planilla.</strong> Crea una pestaña <code class="inline">Leads</code> con: <code class="inline">id_lead, fecha_alta, nombre, email, telefono, interes, mensaje, origen, estado</code>. Nada de mayúsculas ni espacios.</p>
+          <p><strong>2. Formulario.</strong> En n8n, Form Trigger con cinco campos. El nombre interno del campo debe ser <code class="inline">nombre</code>, <code class="inline">email</code>, etc. Copia la URL de prueba.</p>
+          <p><strong>3. Conexión.</strong> Sheets → Create new credential → Iniciar sesión con Google → cuenta del negocio → permitir. Repetí para Gmail. Si no ves la planilla, revisa que estés con la cuenta correcta y que la planilla sea tuya.</p>
+          <p><strong>4. Mapeo.</strong> Auto-map. Si una columna queda vacía, elige el campo a mano. Si el flujo dice “column not found”, el nombre de la columna no coincide.</p>
+          <p><strong>5. Pruebas.</strong> Normal: fila + correo. Inválido: el flujo no debe escribir en Leads; si tu versión no tiene la rama, no pasa nada, pero documentalo. Mayorista: debe disparar el aviso interno.</p>
+          <p><strong>6. Error.</strong> Cambiá una columna y ejecuta. El panel del nodo muestra el mensaje. Volvé a dejar el nombre correcto y ejecuta de nuevo.</p>
         </div>
       </details>
 
       <div class="callout callout--warn" style="margin-bottom:0">
-        <p class="callout__title">Datos inventados, por ahora</p>
-        <p>Usa tu propio correo y leads de prueba. Los datos reales llegan en el módulo 9, con permisos y criterios de privacidad.</p>
+        <p class="callout__title">No uses datos reales todavía</p>
+        <p>Practicá con datos inventados. Recién en el módulo 9 vas a ver permisos, datos personales y qué se puede tocar en producción.</p>
       </div>
     </section>
 
     <section class="section" id="errores">
-      <h2>Errores comunes en la semana 2</h2>
+      <h2>Errores comunes en la primera semana</h2>
       <details class="acc" open>
-        <summary>Mapear campos por posición</summary>
-        <div class="acc__body"><p>Funciona hasta que alguien agrega una columna y los datos se corren. Usa Auto-map o el nombre del campo.</p></div>
+        <summary>Conecté la cuenta personal en vez de la del negocio</summary>
+        <div class="acc__body"><p>Es el error más común. n8n guarda la primera cuenta que elegiste. Si la planilla no aparece, revisa el avatar de la cuenta en la credencial y volvé a conectar con la correcta.</p></div>
       </details>
       <details class="acc">
-        <summary>No probar el caso vacío</summary>
-        <div class="acc__body"><p>El lead sin teléfono o con mensaje en blanco rompe Sheets. Pruébalo.</p></div>
+        <summary>El nombre de la columna no coincide</summary>
+        <div class="acc__body"><p>La planilla dice <code class="inline">Email</code> y el flujo espera <code class="inline">email</code>. No es lo mismo. Definí una convención en minúsculas y no la cambies sin avisar.</p></div>
       </details>
       <details class="acc">
-        <summary>Usar el workflow productivo para pruebas</summary>
-        <div class="acc__body"><p>Duplica y prueba ahí. Si el flujo real manda correos, cada prueba es un riesgo.</p></div>
+        <summary>Probé todo el flujo con clientes reales</summary>
+        <div class="acc__body"><p>Nunca conectes un flujo nuevo a una casilla real o a un WhatsApp de clientes. Usa tu propio correo, datos inventados y la URL de prueba hasta que esté estable.</p></div>
       </details>
       <details class="acc">
-        <summary>No versionar</summary>
-        <div class="acc__body"><p>Sin copia anterior no hay marcha atrás. Duplica, nombra con versión y exporta el JSON.</p></div>
+        <summary>No sé qué ficha falló</summary>
+        <div class="acc__body"><p>Ejecuta de a una ficha con <em>Execute step</em>. El panel del nodo te muestra la entrada, la salida y el error. El problema casi siempre está en el dato que entra, no en la ficha que sale.</p></div>
       </details>
       <details class="acc">
-        <summary>Ignorar el panel de ejecuciones</summary>
-        <div class="acc__body"><p>Ahí está la verdad: qué entró, qué salió y dónde falló. Sin revisarlo, falla en silencio.</p></div>
+        <summary>Toqué una expresión y rompí el flujo</summary>
+        <div class="acc__body"><p>Volvé a importar el workflow original o deshaz el cambio. Las expresiones son fórmulas avanzadas; si no las entiendes, no las edites. Están en el anexo técnico para cuando quieras aprenderlas.</p></div>
       </details>
     </section>
 
@@ -422,57 +317,57 @@ fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
       <p>Cinco preguntas. Puedes reintentar las veces que quieras; el objetivo es entender, no acertar de casualidad.</p>
 
       <div class="quiz" data-quiz="m2">
-        <article class="quiz-q" data-correct="b" data-explain="Un item es la unidad de datos que viaja entre nodos: un objeto json y, si hay archivos, binary.">
-          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué es un item en n8n?</p>
+        <article class="quiz-q" data-correct="b" data-explain="El disparador es la ficha que decide cuándo arranca el flujo. Sin él, el flujo no sabe que tiene que empezar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué hace el disparador de un flujo?</p>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Una fila de la planilla, siempre.</button>
-            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">La unidad de datos que viaja entre nodos.</button>
-            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Un tipo de credencial de Google.</button>
-            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">El botón para ejecutar el flujo.</button>
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Guarda los datos en la planilla.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Decide cuándo arranca el flujo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Envía el correo al cliente.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Corrige los errores del flujo.</button>
           </div>
           <p class="quiz-feedback"></p>
         </article>
 
-        <article class="quiz-q" data-correct="c" data-explain="La expresión toma el email del item actual; escribirlo a mano fija un destinatario.">
-          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Cómo mandas el correo al lead que acaba de entrar?</p>
+        <article class="quiz-q" data-correct="c" data-explain="Execute step prueba una sola ficha y te muestra qué entró y qué salió. Es la forma más rápida de encontrar dónde se rompió.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">2</span> Una ficha falla. ¿Qué botón usas para ver exactamente qué pasó?</p>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Escribiendo el email en el nodo.</button>
-            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Con <code class="inline">{{ $now }}</code>.</button>
-            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Con <code class="inline">{{ $json.email }}</code>.</button>
-            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Con el nombre de la pestaña.</button>
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Execute workflow completo otra vez.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Borrar el flujo y empezar de nuevo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Execute step en esa ficha y mirar el panel de error.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Cambiar la contraseña de Google.</button>
           </div>
           <p class="quiz-feedback"></p>
         </article>
 
-        <article class="quiz-q" data-correct="d" data-explain="El webhook recibe una llamada externa y arranca el flujo en el momento.">
-          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> Una tienda externa debe avisar cuando entra un pedido. ¿Qué trigger usas?</p>
+        <article class="quiz-q" data-correct="a" data-explain="Las credenciales se guardan en el apartado Credentials, no dentro del flujo ni en un mensaje. Así no se filtran y se pueden reutilizar.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Dónde va la conexión con tu cuenta de Google?</p>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Manual Trigger.</button>
-            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Schedule Trigger.</button>
-            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Form Trigger.</button>
-            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Webhook.</button>
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">En la credencial de la ficha, con “Iniciar sesión con Google”.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Escrita en el mensaje del correo.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">En una hoja de cálculo compartida.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">En el asunto del formulario.</button>
           </div>
           <p class="quiz-feedback"></p>
         </article>
 
-        <article class="quiz-q" data-correct="a" data-explain="Retry On Fail reintenta el nodo antes de marcarlo fallido. No corrige datos ni credenciales.">
-          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Qué hace Retry On Fail?</p>
+        <article class="quiz-q" data-correct="d" data-explain="Si la planilla tiene “Email” y el flujo busca “email”, el dato no aparece. Los nombres de las columnas deben coincidir exactamente.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">4</span> La planilla tiene la columna “Email” y el flujo espera “email”. ¿Qué pasa?</p>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Reintenta el nodo antes de darlo por fallido.</button>
-            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Corrige las expresiones mal escritas.</button>
-            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Reinicia el workflow desde el primer nodo.</button>
-            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Duplica el flujo automáticamente.</button>
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">n8n lo corrige solo.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Se guarda igual, pero en otra columna.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">El correo se envía sin destinatario.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">El dato no aparece y el flujo puede fallar.</button>
           </div>
           <p class="quiz-feedback"></p>
         </article>
 
-        <article class="quiz-q" data-correct="b" data-explain="Un duplicado te deja probar sin afectar clientes ni la planilla real.">
-          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Por qué conviene probar en un duplicado?</p>
+        <article class="quiz-q" data-correct="b" data-explain="No necesitas escribir expresiones para el flujo base. Alcanza con elegir campos de una lista y usar auto-map; las expresiones son un tema avanzado y opcional.">
+          <p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Necesitas escribir expresiones {{ }} para el capturador de leads?</p>
           <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Porque el original no se puede ejecutar dos veces.</button>
-            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">Porque así no afectas clientes ni datos reales.</button>
-            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Porque el duplicado usa menos ejecuciones.</button>
-            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Porque el original pierde las credenciales.</button>
+            <button type="button" class="quiz-opt" data-opt="a" data-letter="a">Sí, son obligatorias para que funcione.</button>
+            <button type="button" class="quiz-opt" data-opt="b" data-letter="b">No: alcanza con elegir campos y usar auto-map.</button>
+            <button type="button" class="quiz-opt" data-opt="c" data-letter="c">Sí, pero solo para el correo.</button>
+            <button type="button" class="quiz-opt" data-opt="d" data-letter="d">Solo si usas Google Sheets.</button>
           </div>
           <p class="quiz-feedback"></p>
         </article>
@@ -487,36 +382,22 @@ fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
     <section class="section" id="recursos">
       <h2>Recursos del módulo</h2>
       <div class="card-grid">
-        <article class="card">
-          <h3>Workflow listo</h3>
-          <p><a href="../workflows/m02-leads-form-a-crm.json">m02-leads-form-a-crm.json</a></p>
-          <p>Importa, conecta tu planilla y prueba los tres casos.</p>
-        </article>
-        <article class="card">
-          <h3>Datos de práctica</h3>
-          <p><a href="../datos/leads-ejemplo.csv">leads-ejemplo.csv</a></p>
-          <p>Leads para probar la validación.</p>
-        </article>
-        <article class="card">
-          <h3>Documentación</h3>
-          <p><a href="https://docs.n8n.io/" target="_blank" rel="noopener">docs.n8n.io</a></p>
-          <p>Empieza por Key concepts y la referencia de Sheets.</p>
-        </article>
-        <article class="card">
-          <h3>Webhooks</h3>
-          <p><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/" target="_blank" rel="noopener">Nodo Webhook</a></p>
-          <p>Cómo recibir datos con una URL.</p>
-        </article>
+        <article class="card"><h3>Workflow listo</h3><p><a href="../workflows/m02-leads-form-a-crm.json">m02-leads-form-a-crm.json</a></p><p>Importalo y conecta tus cuentas. Las fichas extra ya vienen armadas.</p></article>
+        <article class="card"><h3>Conectar Google</h3><p><a href="../google.html">Guía paso a paso</a></p><p>Sheets, Gmail, Drive, Docs y Calendar, con los errores típicos.</p></article>
+        <article class="card"><h3>Anexo técnico</h3><p><a href="../anexo-n8n.html">Datos, expresiones y lógica</a></p><p>Para cuando quieras entender las fichas avanzadas. No es obligatorio.</p></article>
+        <article class="card"><h3>Datos de práctica</h3><p><a href="../datos/leads-ejemplo.csv">leads-ejemplo.csv</a></p><p>Diez leads ficticios para probar la planilla.</p></article>
       </div>
 
       <h3>Glosario mínimo</h3>
       <div class="table-wrap">
         <table class="table table--compact">
           <tbody>
-            <tr><td><b>Workflow</b></td><td>El conjunto de nodos conectados que resuelve un proceso.</td></tr>
-            <tr><td><b>Item</b></td><td>Una unidad de datos que viaja por el flujo.</td></tr>
-            <tr><td><b>Credencial</b></td><td>El permiso guardado para acceder a Google u otro servicio.</td></tr>
-            <tr><td><b>Ejecución</b></td><td>Una corrida completa del workflow, con sus datos y su resultado.</td></tr>
+            <tr><td><b>Nodo</b></td><td>Una ficha del tablero que hace una acción concreta.</td></tr>
+            <tr><td><b>Disparador</b></td><td>La ficha que inicia el flujo: formulario, horario o webhook.</td></tr>
+            <tr><td><b>Credencial</b></td><td>El permiso guardado para acceder a Google, Gmail o Drive.</td></tr>
+            <tr><td><b>Mapear</b></td><td>Decir de qué campo sale cada columna de la planilla.</td></tr>
+            <tr><td><b>Ejecutar</b></td><td>Probar el flujo o una ficha para ver qué pasa.</td></tr>
+            <tr><td><b>OAuth</b></td><td>La forma de autorizar sin compartir tu contraseña.</td></tr>
           </tbody>
         </table>
       </div>
@@ -524,7 +405,7 @@ fecha_alta {{ $now.toFormat('yyyy-MM-dd HH:mm') }}</code></pre>
 
     <section class="module-end" id="cierre">
       <h2>Cerraste el módulo 02</h2>
-      <p>Ya tienes un flujo que captura, valida, guarda y avisa. La semana que viene aprende a leer: clasificaremos correos, extraeremos pedidos y mediremos si la IA acierta.</p>
+      <p>Ya tienes un flujo que recibe, guarda y responde. La semana que viene sumamos IA para que clasifique y redacte: vas a completar formularios, no a escribir código.</p>
       <button class="btn js-complete" disabled>Marcar módulo como completado</button>
       <p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p>
     </section>

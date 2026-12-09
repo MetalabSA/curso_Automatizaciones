@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar Google en n8n — Curso Automatiza</title>
+<meta name="description" content="Guía paso a paso para conectar Google Sheets, Gmail, Drive, Docs y Calendar en n8n, sin conocimientos técnicos.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="google" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Puesta a punto · Antes del módulo 2</p>
+    <h1>Conectar Google en n8n</h1>
+    <p class="lead">Sheets, Gmail, Drive, Docs y Calendar, con el paso a paso y los errores típicos. Son 20–30 minutos y te evitan perder la clase en permisos.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">⏱ 20–30 minutos</li>
+      <li class="chip">🎯 Nivel cero</li>
+      <li class="chip">🔌 5 servicios</li>
+      <li class="chip chip--salvia">Se hace antes de la clase 2</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">La idea en 30 segundos</p>
+      <p>Cuando una ficha de n8n necesita Google, te pide una <strong>credencial</strong>. Es un permiso que guardas una vez: n8n abre la puerta de Sheets o Gmail con una llave, no con tu contraseña. Tú puedes quitarla cuando quieras desde tu cuenta de Google.</p>
+    </div>
+
+    <h2>Antes de empezar</h2>
+    <ul class="clean">
+      <li>Una cuenta de Google <strong>del negocio</strong>, no la personal que usas para todo.</li>
+      <li>n8n Cloud (recomendado para la cohorte) o tu instancia self-hosted ya funcionando.</li>
+      <li>Una planilla, un documento y un calendario de prueba. No uses datos reales.</li>
+      <li>El navegador con una sola sesión de Google abierta. Si tienes varias cuentas, usa una ventana de incógnito.</li>
+    </ul>
+
+    <div class="callout callout--warn">
+      <p class="callout__title">Cloud vs self-hosted</p>
+      <p>En <strong>n8n Cloud</strong>, conectar Google es un clic: n8n ya tiene la aplicación registrada. En <strong>self-hosted</strong> tienes que crear un proyecto en Google Cloud y pegar un Client ID y un Secret. Eso es más técnico: está al final, en la sección avanzada. Si puedes, haz el curso en Cloud y evita ese trámite.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sheets">
+    <span class="section__kicker">Servicio 1</span>
+    <h2>Google Sheets</h2>
+    <ol class="steps">
+      <li><strong>Crea la planilla de prueba</strong><p>Un Sheet llamado <code class="inline">Curso · Prácticas</code> con una pestaña <code class="inline">Leads</code> y estos encabezados en la fila 1: <code class="inline">fecha, nombre, email, interes</code>.</p></li>
+      <li><strong>Agrega una ficha de Google Sheets en n8n</strong><p>Buscá “Google Sheets”, arrastrala al tablero y abrí el campo <em>Credential</em>. Elige <em>Create new credential</em>.</p></li>
+      <li><strong>Iniciá sesión con Google</strong><p>Haz clic en <strong>Sign in with Google</strong>. Elige la cuenta del negocio. Google te muestra los permisos que n8n pide; acepta los que correspondan a Sheets.</p></li>
+      <li><strong>Prueba una lectura</strong><p>En la ficha, elige la planilla y la pestaña. Ejecuta con <em>Execute step</em>. Si devuelve las filas, la conexión funciona.</p></li>
+    </ol>
+    <div class="callout callout--tip"><p class="callout__title">Señal de que salió bien</p><p>La ficha muestra un tilde y, en el panel de salida, aparecen los encabezados de tu planilla. Si no ves la planilla en la lista, estás con otra cuenta o el archivo no es tuyo.</p></div>
+  </section>
+
+  <section class="section" id="gmail">
+    <span class="section__kicker">Servicio 2</span>
+    <h2>Gmail</h2>
+    <ol class="steps">
+      <li><strong>Agrega una ficha de Gmail</strong><p>Operación <em>Send</em> o <em>Create Draft</em>. Para practicar, siempre borrador: no quieres mandarle un correo de prueba a un cliente.</p></li>
+      <li><strong>Crea la credencial</strong><p>Otra vez <em>Create new credential</em> → <strong>Sign in with Google</strong>. Es una credencial distinta de la de Sheets, aunque sea la misma cuenta.</p></li>
+      <li><strong>Mándate un borrador a ti mismo</strong><p>Destinatario: tu propio correo. Asunto: “Prueba n8n”. Cuerpo: “Si ves esto, Gmail está conectado”. Ejecuta y revisa la carpeta Borradores.</p></li>
+    </ol>
+    <div class="callout callout--warn"><p class="callout__title">No envíes a clientes todavía</p><p>En la primera prueba usa tu correo. El flujo no distingue entre una prueba y un envío real: si el destinatario es un cliente, el correo sale.</p></div>
+  </section>
+
+  <section class="section" id="drive-docs">
+    <span class="section__kicker">Servicios 3 y 4</span>
+    <h2>Drive y Docs</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Drive</h3>
+        <ol>
+          <li>Crea una carpeta <code class="inline">Curso · Pruebas</code>.</li>
+          <li>Agrega una ficha de Google Drive y crea la credencial.</li>
+          <li>Prueba <em>List</em> o <em>Search</em> en esa carpeta.</li>
+          <li>Si aparece el archivo, está conectado.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Docs</h3>
+        <ol>
+          <li>Crea un Doc con el texto “Hola, {{nombre}}”.</li>
+          <li>Agrega una ficha de Google Docs y crea la credencial.</li>
+          <li>Prueba <em>Get</em> con el ID del documento.</li>
+          <li>Si devuelve el contenido, está conectado.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small">El ID de un documento o carpeta está en la URL: <code class="inline">docs.google.com/document/d/ESTE_ES_EL_ID/edit</code>.</p>
+  </section>
+
+  <section class="section" id="calendar">
+    <span class="section__kicker">Servicio 5</span>
+    <h2>Calendar</h2>
+    <ol class="steps">
+      <li><strong>Crea un calendario de prueba</strong><p>En Google Calendar, crea un calendario llamado <code class="inline">Curso · Pruebas</code>. No uses el calendario principal para las prácticas.</p></li>
+      <li><strong>Conecta la ficha</strong><p>Agrega Google Calendar en n8n, crea la credencial y elige el calendario de prueba.</p></li>
+      <li><strong>Crea un evento</strong><p>Título “Prueba n8n”, dentro de una hora, duración 15 minutos. Ejecuta y revisa que aparezca en Google Calendar.</p></li>
+    </ol>
+    <div class="callout callout--tip"><p class="callout__title">Un evento, no una reunión</p><p>No invites a nadie en la prueba. Cuando el flujo esté estable, agrega invitados y recordatorios.</p></div>
+  </section>
+
+  <section class="section">
+    <h2>Checklist de conexión</h2>
+    <p>Marcá cada punto solo cuando viste el resultado en pantalla. Si algo falla, mira la sección de errores antes de volver a empezar.</p>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-task="g-t1"><span>Usé una cuenta de Google del negocio, no la personal.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t2"><span>Sheets conectado y leí una pestaña de prueba.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t3"><span>Gmail conectado y creé un borrador para mí.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t4"><span>Drive conectado y listé la carpeta de prueba.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t5"><span>Docs conectado y leí el documento de prueba.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t6"><span>Calendar conectado y creé el evento de prueba.</span></label></li>
+      <li><label><input type="checkbox" data-task="g-t7"><span>Guardé una captura de cada conexión para la clase.</span></label></li>
+    </ul>
+  </section>
+
+  <section class="section" id="errores">
+    <h2>Errores típicos (y qué hacer)</h2>
+    <details class="acc" open>
+      <summary>No veo mi planilla en la lista</summary>
+      <div class="acc__body"><p>Estás con otra cuenta de Google o la planilla no es tuya. Cerrá sesión en Google, abrí una ventana de incógnito y volvé a conectar con la cuenta correcta. Si la planilla es de otra persona, pedile que te la comparta con permiso de edición.</p></div>
+    </details>
+    <details class="acc">
+      <summary>Google dice que la app no está verificada</summary>
+      <div class="acc__body"><p>Pasa con proyectos propios de Google Cloud en modo prueba. Es esperable si estás en self-hosted. Revisa la guía de n8n para publicar la app o usar una cuenta interna de Workspace. No ignores advertencias de una app que no reconoces.</p></div>
+    </details>
+    <details class="acc">
+      <summary>La conexión funcionó y a los días dejó de andar</summary>
+      <div class="acc__body"><p>En modo prueba, el token de Google vence a los 7 días. Publicá la app o usa una cuenta de Workspace interna. En Cloud no debería pasar.</p></div>
+    </details>
+    <details class="acc">
+      <summary>“Insufficient permissions” o “scope”</summary>
+      <div class="acc__body"><p>La credencial se creó sin el permiso necesario. Eliminá la credencial, volvé a crearla y acepta todos los permisos que n8n pide para ese servicio. No alcanza con reconectar: hay que borrar la credencial vieja.</div>
+    </details>
+    <details class="acc">
+      <summary>La ficha dice “column not found”</summary>
+      <div class="acc__body"><p>El nombre de la columna no coincide. La planilla dice <code class="inline">Email</code> y el flujo espera <code class="inline">email</code>. Corregí el encabezado o el mapeo, no el flujo entero.</p></div>
+    </details>
+  </section>
+
+  <section class="section">
+    <details class="acc">
+      <summary>Avanzado: conectar Google en self-hosted</summary>
+      <div class="acc__body">
+        <p>Esto solo aplica si corres n8n en tu propia máquina o servidor. En Cloud, saltealo.</p>
+        <ol>
+          <li>Crea un proyecto en <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>.</li>
+          <li>Habilitá las APIs de Sheets, Gmail, Drive, Docs y Calendar.</li>
+          <li>Configurá la pantalla de consentimiento OAuth. Para pruebas, agrega tu cuenta como usuario de prueba.</li>
+          <li>Crea credenciales OAuth 2.0 de tipo “Aplicación web”.</li>
+          <li>En “URI de redirección autorizado”, pega la URL de callback de n8n: <code class="inline">https://TU-DOMINIO/rest/oauth2-credential/callback</code> (en local, <code class="inline">http://localhost:5678/rest/oauth2-credential/callback</code>).</li>
+          <li>Copia el Client ID y el Client Secret en la credencial de n8n.</li>
+        </ol>
+        <p>Si el token vence a los 7 días, publica la app o usa una cuenta de Workspace. La documentación oficial está en <a href="https://docs.n8n.io/integrations/builtin/credentials/google/" target="_blank" rel="noopener">docs.n8n.io</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Listo para la clase 2</p>
+      <p>Ya puedes conectar cualquier ficha de Google. En el <a href="modulos/02-n8n.html">módulo 2</a> vas a usar Sheets y Gmail para el capturador de leads. Si algo no funciona, traé la captura del error: lo vemos en 5 minutos.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn-arrow" href="modulos/02-n8n.html">Ir al módulo 2</a>
+      <a class="btn btn--ghost" href="empezar.html">Volver a la puesta a punto</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

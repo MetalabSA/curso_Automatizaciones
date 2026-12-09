@@ -20,7 +20,7 @@
 |---|---|
 | `00-semana-0-chatgpt.pptx` | Semana 0 · Quick wins con ChatGPT |
 | `01-automatizar-sin-humo.pptx` | Módulo 1 |
-| `02-n8n-de-cero.pptx` | Módulo 2 |
+| `02-n8n-sin-miedo.pptx` | Módulo 2 |
 | `03-ia-que-trabaja.pptx` | Módulo 3 |
 | `04-tu-negocio-conectado.pptx` | Módulo 4 |
 | `05-tu-conocimiento-disponible.pptx` | Módulo 5 |

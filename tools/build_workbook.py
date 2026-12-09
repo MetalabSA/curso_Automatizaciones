@@ -105,7 +105,7 @@ def map_page(total, no):
 <table><thead><tr><th>#</th><th>Tema</th><th>Qué te llevas</th></tr></thead><tbody>
 <tr><td>0</td><td>Quick wins con ChatGPT</td><td>Contexto, prompts y el techo del asistente.</td></tr>
 <tr><td>1</td><td>Automatizar sin humo</td><td>Mapa regla/IA/agente + ROI + primer flujo.</td></tr>
-<tr><td>2</td><td>n8n de cero</td><td>Triggers, items, expresiones y errores.</td></tr>
+<tr><td>2</td><td>n8n sin miedo</td><td>Tablero, fichas, Google y primer flujo.</td></tr>
 <tr><td>3</td><td>IA que trabaja</td><td>Prompts, tokens y salidas confiables.</td></tr>
 <tr><td>4</td><td>Tu negocio conectado</td><td>Sheets, Gmail, Docs y PDF.</td></tr>
 <tr><td>5</td><td>Tu conocimiento disponible</td><td>RAG y respuestas con fuente.</td></tr>

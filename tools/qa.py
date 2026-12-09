@@ -86,6 +86,9 @@ def check(path: Path):
     if missing: problems.append("enlaces roto(s): " + ", ".join(sorted(set(missing))))
     if ("PEGA_AQUI" in html or "COMPLETAR" in html) and path.name not in ("recursos.html", "instructor.html"):
         problems.append("contiene placeholders PEGA_AQUI/COMPLETAR")
+    voseo = re.findall(r"\b(vos|tenés|podés|querés|sabés|mostrá|hacé|empezá|elegí|probá|medí|citá|derivá|enseñá|guardá|escribí|explicá|conectá|dibujá|aprobá|pasá|dejá|copiá|ejecutá|completás|aceptás|elegís)\b", html, re.I)
+    if voseo:
+        problems.append("voseo: " + ", ".join(sorted(set(voseo))))
     rel = path.relative_to(ROOT)
     print(("OK   " if not problems else "FAIL ") + str(rel))
     for p in problems: print("     - " + p)
@@ -114,7 +117,7 @@ def module_check(path: Path, d: Doc, n: int):
     return not problems
 
 def main():
-    files = [ROOT/"index.html", ROOT/"empezar.html", ROOT/"quick-wins.html", ROOT/"proyecto.html", ROOT/"certificado.html"]
+    files = [ROOT/"index.html", ROOT/"empezar.html", ROOT/"quick-wins.html", ROOT/"google.html", ROOT/"anexo-n8n.html", ROOT/"proyecto.html", ROOT/"certificado.html"]
     files += sorted((ROOT/"modulos").glob("*.html"))
     files += [p for p in [ROOT/"recursos.html", ROOT/"instructor.html"] if p.exists()]
     ok = True

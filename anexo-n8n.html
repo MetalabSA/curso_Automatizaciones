@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anexo técnico · Datos, expresiones y lógica — Curso Automatiza</title>
+<meta name="description" content="Anexo opcional del curso: items, JSON, expresiones, IF, Switch, Merge, errores y versiones en n8n, explicados con analogías.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="anexo" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Anexo opcional · Después del módulo 2</p>
+    <h1>Anexo técnico</h1>
+    <p class="lead">Items, JSON, expresiones, lógica y errores. No es una clase ni una tarea: es la caja de herramientas para cuando un flujo se pone serio. Leelo cuando lo necesites, no antes.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">📚 Referencia</li>
+      <li class="chip">⚙️ Opcional</li>
+      <li class="chip">🧰 n8n intermedio</li>
+      <li class="chip chip--salvia">No cuenta para el certificado</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">Para qué sirve este anexo</p>
+      <p>El curso base se hace con fichas, listas y formularios. Este anexo explica lo que hay debajo: qué datos viajan, cómo se calculan, cómo se toman decisiones y cómo se evita que un error pase desapercibido. No necesitas leerlo para el módulo 2; sí te va a servir en los módulos 4, 6 y 9.</p>
+    </div>
+  </section>
+
+  <section class="section" id="items">
+    <span class="section__kicker">Nivel 1</span>
+    <h2>Items y JSON: qué viaja por los cables</h2>
+    <p>Cuando un formulario recibe una respuesta, n8n la convierte en un <strong>item</strong>. Pensalo como una fila de planilla o un expediente: una unidad de datos. Si entran diez respuestas, hay diez items y la ficha de Sheets escribe diez filas.</p>
+    <p>Cada item tiene un objeto <strong>JSON</strong>: una lista de etiquetas y valores. Es la misma idea que una planilla con encabezados, pero con llaves en lugar de columnas:</p>
+    <div class="code">
+      <div class="code__bar"><span>Un item de ejemplo</span><button class="copy" data-copy="#anexo-json">Copiar</button></div>
+      <pre><code id="anexo-json">{
+  "nombre": "Lucía Fernández",
+  "email": "lucia@cafedelbarrio.com",
+  "interes": "mayorista"
+}</code></pre>
+    </div>
+    <p>Cuando una ficha devuelve “2 items”, no significa que haya dos ejecuciones: hay una ejecución con dos expedientes. Por eso el mismo flujo procesa una consulta o mil sin cambiar de estructura.</p>
+    <div class="callout callout--tip"><p class="callout__title">La prueba de la planilla</p><p>Si entiendes una fila de Excel con encabezados, entiendes un item. La diferencia es que n8n puede tener muchas filas a la vez y cada ficha las recorre sola.</p></div>
+  </section>
+
+  <section class="section" id="expresiones">
+    <span class="section__kicker">Nivel 2</span>
+    <h2>Expresiones: las fórmulas de n8n</h2>
+    <p>Una expresión es un cálculo entre llaves dobles. Es lo más parecido a una fórmula de Excel: en lugar de <code class="inline">=A2&amp;" "&amp;B2</code>, escribes <code class="inline">{{ $json.nombre }}</code>. n8n la evalúa cuando corre el flujo.</p>
+    <div class="table-wrap">
+      <table class="table table--compact">
+        <thead><tr><th>Quieres…</th><th>Escribes…</th></tr></thead>
+        <tbody>
+          <tr><td>Un campo del item</td><td><code class="inline">{{ $json.email }}</code></td></tr>
+          <tr><td>La fecha de hoy</td><td><code class="inline">{{ $now.toFormat('yyyy-MM-dd') }}</code></td></tr>
+          <tr><td>Un dato de otra ficha</td><td><code class="inline">{{ $('Normalizar').item.json.nombre }}</code></td></tr>
+          <tr><td>El primer item</td><td><code class="inline">{{ $item(0).json }}</code></td></tr>
+          <tr><td>Un parámetro para la IA</td><td><code class="inline">{{ $fromAI('pedido_id', 'Código del pedido', 'string') }}</code></td></tr>
+          <tr><td>Un texto en mayúsculas</td><td><code class="inline">{{ $json.nombre.toUpperCase() }}</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--warn"><p class="callout__title">Texto plano vs expresión</p><p>Si escribes <code class="inline">{{ $json.email }}</code> en un campo que no está en modo expresión, se copia literal. En n8n, el campo tiene un selector “Expression” o el ícono <code class="inline">{{ }}</code>. Si no lo activas, no calcula.</p></div>
+    <p>No hace falta memorizar nada: el panel de la ficha te muestra los campos disponibles y puedes insertarlos con un clic. La expresión es el resultado de ese clic.</p>
+  </section>
+
+  <section class="section" id="logica">
+    <span class="section__kicker">Nivel 3</span>
+    <h2>IF, Switch y Merge: decisiones y uniones</h2>
+    <p>La lógica es lo que hace que un flujo no sea una línea recta. Hay tres fichas que vas a ver siempre:</p>
+    <div class="card-grid">
+      <article class="card"><h3>IF</h3><p>Dos caminos: <strong>sí</strong> o <strong>no</strong>. Ejemplo: si el email es válido, guardar; si no, descartar.</p></article>
+      <article class="card"><h3>Switch</h3><p>Varios caminos. Ejemplo: según la categoría del correo, enviarlo a envíos, devoluciones o ventas.</p></article>
+      <article class="card"><h3>Merge</h3><p>Une dos caminos que se separaron. Ejemplo: después de tratar un caso, volver a una sola lista para registrar todo.</p></article>
+    </div>
+    <p>Un IF se configura con una condición visible: <em>si</em> <code class="inline">{{ $json.email }}</code> <em>contiene</em> <code class="inline">@</code>. No es código; es un formulario con un campo, un operador y un valor.</p>
+    <div class="callout callout--info"><p class="callout__title">Empieza por el IF</p><p>El 90% de las decisiones de una PyME se resuelven con un IF. El Switch y el Merge llegan cuando hay tres o más caminos o cuando el flujo se parte en dos ramas.</p></div>
+  </section>
+
+  <section class="section" id="errores">
+    <span class="section__kicker">Nivel 4</span>
+    <h2>Errores: que no fallen en silencio</h2>
+    <p>Un flujo sin manejo de errores es un flujo que falla y nadie se entera. Hay tres niveles de defensa:</p>
+    <ol class="steps">
+      <li><strong>Reintentos</strong><p>En la ficha, activa <em>Retry On Fail</em> y definí cuántas veces y cada cuánto. Sirve para APIs que a veces tardan o devuelven un error temporal.</p></li>
+      <li><strong>Continuar con el error</strong><p><em>Continue On Fail</em> deja que el flujo siga y marque el item como fallido. Útil cuando un item roto no debe frenar a los otros 99.</p></li>
+      <li><strong>Workflow de error</strong><p>Un flujo aparte que se dispara cuando otro falla y te avisa por email o Telegram con el nombre del flujo, la hora y el error. Es la alarma de incendio.</p></li>
+    </ol>
+    <div class="code">
+      <div class="code__bar"><span>Workflow de error mínimo</span><button class="copy" data-copy="#anexo-error">Copiar</button></div>
+      <pre><code id="anexo-error">Error Trigger
+  → Set (nombre del flujo, hora, mensaje)
+  → Gmail / Telegram (aviso al responsable)</code></pre>
+    </div>
+    <div class="callout callout--danger"><p class="callout__title">Una alerta no probada no existe</p><p>Forzá un error a propósito y comprueba que llega el aviso. Si nunca lo probaste, no sabes si funciona.</p></div>
+  </section>
+
+  <section class="section" id="versiones">
+    <span class="section__kicker">Nivel 5</span>
+    <h2>Versiones y documentación</h2>
+    <p>Antes de cambiar un flujo que funciona, duplicalo. Exportá el JSON y guardalo con un nombre claro: <code class="inline">M02 · Leads v1</code>, <code class="inline">v2</code>. Agrega una <strong>Sticky Note</strong> con qué hace, qué credenciales usa y qué reemplazar.</p>
+    <p>La prueba de que un flujo está documentado es simple: otra persona puede entenderlo en cinco minutos sin que tú expliques nada.</p>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Cuándo volver a este anexo</p>
+      <p>Cuando el módulo 4 te pida buscar un cliente y actualizar una fila; cuando el módulo 6 te pida una tool con parámetros; cuando el módulo 9 te pida un workflow de error. No antes.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn-arrow" href="modulos/02-n8n.html">Volver al módulo 2</a>
+      <a class="btn btn--ghost" href="modulos/04-google-workspace.html">Ir al módulo 4</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

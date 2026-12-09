@@ -38,7 +38,7 @@ Nivel: de cero a avanzado. Cada módulo asume el anterior. Los módulos 8-10 son
 | # | Semana | Módulo | Tarea principal | Workflow |
 |---|--------|--------|-----------------|----------|
 | 1 | 1 | Automatizar sin humo: el mapa de 0 a 100 | Auditoría de 5 horas + primer flujo de gastos | `m01-gastos-a-sheets.json` |
-| 2 | 2 | n8n de cero: datos, triggers y errores | Capturador de leads (Form → Sheets → email) | `m02-leads-form-a-crm.json` |
+| 2 | 2 | n8n sin miedo: tablero, Google y primer flujo | Capturador de leads (Form → Sheets → email) | `m02-leads-form-a-crm.json` |
 | 3 | 3 | IA que trabaja: prompts, tokens y salidas confiables | Triaje de bandeja de entrada con clasificador | `m03-triaje-emails.json` |
 | 4 | 4 | Tu negocio conectado: Google Workspace como sistema | CRM mínimo con propuesta en PDF y recordatorios | `m04-crm-propuesta.json` |
 | 5 | 5 | Tu conocimiento disponible: RAG y asistentes | Cargar 10 documentos y medir precisión | `m05-asistente-rag.json` |
@@ -53,7 +53,7 @@ Nivel: de cero a avanzado. Cada módulo asume el anterior. Los módulos 8-10 son
 
 **M1 — Automatizar sin humo.** Qué es automatizar; espectro regla → IA → agente; mitos ("la IA lo hace todo", "hay que programar", "es caro"); cuándo NO automatizar; anatomía trigger → dato → acción; costo/beneficio y ROI; tour de n8n; primer flujo. Tarea: auditoría de 5 tareas repetitivas + flujo manual → Google Sheets + cálculo de ahorro.
 
-**M2 — n8n de cero.** Canvas, nodos, items, JSON, expresiones `{{ }}`, mapeo, triggers (Manual, Schedule, Webhook, Form), lógica (IF, Switch, Merge), loops, errores (retry, continue on fail, error workflow), versiones y sticky notes. Demo: Google Form → validar → Sheets → Gmail. Tarea: capturador de leads con 3 variantes.
+**M2 — n8n sin miedo.** Tablero, fichas, disparador/acción, credenciales de Google, mapeo con el mouse, prueba por ficha y lectura del panel de error. Demo: Form Trigger → Sheets → Gmail. Tarea: capturador con 3 pruebas. El detalle técnico (items/JSON, expresiones, IF/Switch/Merge, error workflows) pasa al **anexo opcional** `anexo-n8n.html` y se usa just-in-time en M4, M6 y M9. La conexión de Google tiene guía previa `google.html`.
 
 **M3 — IA que trabaja.** Qué es un LLM sin matemática; tokens y costo; temperatura; system/user; few-shot; salida estructurada JSON; clasificar, extraer, resumir; alucinaciones y verificación; ChatGPT vs API; OpenAI y Gemini en n8n; evaluar con casos de prueba. Demo: clasificador de emails + extracción de pedido. Tarea: triaje de 20 emails, medir aciertos.
 

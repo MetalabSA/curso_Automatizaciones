@@ -11,7 +11,7 @@
    * ---------------------------------------------------------------------- */
   const MODULOS = [
     { n: 1,  slug: "01-fundamentos",        titulo: "Automatizar sin humo",            resumen: "El mapa de 0 a 100: qué automatizar, qué no y cuánto vale.", nivel: "Cero",      semana: 1 },
-    { n: 2,  slug: "02-n8n",                titulo: "n8n de cero",                     resumen: "Triggers, datos y errores: tu primer flujo que funciona solo.", nivel: "Cero",     semana: 2 },
+    { n: 2,  slug: "02-n8n",                titulo: "n8n sin miedo",                   resumen: "El tablero, las fichas y tu primer flujo real.", nivel: "Cero",     semana: 2 },
     { n: 3,  slug: "03-ia-practica",        titulo: "IA que trabaja",                  resumen: "Prompts, tokens y salidas confiables para tareas reales.", nivel: "Inicial",     semana: 3 },
     { n: 4,  slug: "04-google-workspace",   titulo: "Tu negocio conectado",            resumen: "Google Workspace como sistema operativo de tu PyME.", nivel: "Inicial",        semana: 4 },
     { n: 5,  slug: "05-rag",                titulo: "Tu conocimiento disponible",      resumen: "RAG y asistentes que responden con tus propios documentos.", nivel: "Intermedio", semana: 5 },
@@ -227,6 +227,8 @@
       <div class="sidebar__extra">
         <a class="side-link" href="${url("empezar.html")}"><span class="side-link__num">00</span><span>Puesta a punto</span><span></span></a>
         <a class="side-link" href="${url("quick-wins.html")}"><span class="side-link__num">0</span><span>Semana 0 · ChatGPT</span><span></span></a>
+        <a class="side-link" href="${url("google.html")}"><span class="side-link__num">G</span><span>Conectar Google</span><span></span></a>
+        <a class="side-link" href="${url("anexo-n8n.html")}"><span class="side-link__num">⚙</span><span>Anexo técnico</span><span></span></a>
         <a class="side-link" href="${url("proyecto.html")}"><span class="side-link__num">★</span><span>Proyecto final</span><span></span></a>
         <a class="side-link" href="${url("recursos.html")}"><span class="side-link__num">▤</span><span>Recursos y plantillas</span><span></span></a>
         <a class="side-link" href="${url("certificado.html")}"><span class="side-link__num">◎</span><span>Mi certificado</span><span></span></a>
