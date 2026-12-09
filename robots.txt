@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://metalabsa.github.io/curso_Automatizaciones/sitemap.xml

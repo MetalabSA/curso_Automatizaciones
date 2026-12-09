@@ -1,6 +1,6 @@
 # Automatiza tu negocio: de 0 a 100 con IA
 
-**Curso dictado por Leonardo Esperon** · [github.com/MetalabSA/curso_Automatizaciones](https://github.com/MetalabSA/curso_Automatizaciones)
+**Curso dictado por Leonardo Esperon** · [Sitio publicado](https://metalabsa.github.io/curso_Automatizaciones/) · [Repositorio](https://github.com/MetalabSA/curso_Automatizaciones)
 
 Curso semanal de **10 módulos + proyecto final** para dueños de negocio y emprendedores que quieren automatizar con n8n e IA. Este repositorio contiene el sitio completo: material del alumno, quizzes, progreso, workflows importables, datasets, guía del instructor y certificado.
 
@@ -38,6 +38,7 @@ o usá el script incluido:
 
 ```
 index.html                  Portada, ruta de módulos y calculadora de ROI
+robots.txt / sitemap.xml    Indexación y mapa del sitio
 empezar.html                Módulo 0: puesta a punto de cuentas y credenciales
 quick-wins.html             Semana 0 opcional: tres quick wins con ChatGPT
 modulos/01-fundamentos.html … 10-escalar.html
