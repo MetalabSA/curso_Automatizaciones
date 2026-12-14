@@ -44,7 +44,9 @@ quick-wins.html             Semana 0 obligatoria: tres quick wins con ChatGPT
 google.html                 Guía para conectar Sheets, Gmail, Drive, Docs y Calendar
 telegram.html               Mini guía: bot, credencial y chat ID
 anexo-n8n.html              Anexo opcional: items, JSON, expresiones, IF/Merge y errores
-copiar-pegar.html           Recetario de 38 fórmulas, filtros, JSON y prompts
+anexo-ia-partner.html       Anexo avanzado: Claude Code, contexto, CLAUDE.md, skills, MCP y multiagentes
+modulos/11-ia-partner.html  Bonus: modelo IA Partner, MAPA, oferta en 3 fases y precios
+copiar-pegar.html           Recetario de 42 fórmulas, filtros, JSON y prompts
 slides/                     11 presentaciones PPTX (Semana 0 + 10 módulos)
 descargas/                  Cuaderno de ejercicios PDF y ZIP de slides
 modulos/01-fundamentos.html … 10-escalar.html
@@ -219,6 +221,10 @@ Material educativo de uso libre para dictar, adaptar y mejorar. Podés usarlo en
 ## 11. Para dictar el curso
 
 Abrí [`instructor.html`](instructor.html): tiene el plan minuto a minuto de los 11 encuentros, guion de demos, preguntas incómodas, logística técnica, mails listos y checklist por clase. La rúbrica del proyecto final está en [`proyecto.html`](proyecto.html).
+
+### Bonus IA Partner (opcional)
+
+El bonus [`modulos/11-ia-partner.html`](modulos/11-ia-partner.html) y el anexo [`anexo-ia-partner.html`](anexo-ia-partner.html) están inspirados en ideas del video [“Curso Definitivo de IA Partner en 8 horas”](https://www.youtube.com/watch?v=BMbg9SvJuc8) de Agustín Medina. No forman parte del certificado de 10 módulos y no reemplazan el camino de n8n: son una extensión para quien quiera vender implementaciones o trabajar con Claude Code. Los textos, ejemplos y adaptaciones son propios.
 
 ### Materiales descargables
 

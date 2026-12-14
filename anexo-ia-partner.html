@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anexo · Claude Code, contexto y agentes — Curso Automatiza</title>
+<meta name="description" content="Anexo opcional para IA Partner: Claude Code, ventana de contexto, CLAUDE.md, skills, MCP, contract.md, patrones multiagente y RAG local con Qdrant.">
+<meta name="theme-color" content="#fbf7f0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/curso.css">
+<script defer src="assets/js/curso.js"></script>
+</head>
+<body data-page="anexo-ia" data-root=".">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+
+<main id="contenido" class="module" style="margin:0 auto;padding:40px 24px 80px">
+
+  <section class="module-hero">
+    <p class="eyebrow">Anexo opcional · Después del bonus</p>
+    <h1>Claude Code y agentes</h1>
+    <p class="lead">Para quien quiere implementar con agentes que trabajan sobre archivos, repositorios y sistemas: contexto, instrucciones, skills, MCP, patrones multiagente y RAG local. No es requisito del curso base.</p>
+    <ul class="chips">
+      <li class="chip chip--terra">🧰 Nivel avanzado</li>
+      <li class="chip">📄 Plantillas copiables</li>
+      <li class="chip">🤖 Claude Code + MCP</li>
+      <li class="chip chip--salvia">Opcional</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--info">
+      <p class="callout__title">Antes de empezar</p>
+      <p>Este anexo toma ideas del curso “Curso Definitivo de IA Partner en 8 horas” de Agustín Medina. El curso base está pensado para dueños de negocio que automatizan con n8n; esta parte es para quien va a vender o construir implementaciones más técnicas. Si todavía no terminaste el módulo 10, volvé después.</p>
+    </div>
+
+    <h2>1. Qué es Claude Code</h2>
+    <p>Claude Code es un agente que trabaja en tu computadora, desde la terminal o el editor. No es un chat al que le pegas texto: puede leer archivos, ejecutar comandos, editar código y probar lo que hizo. Su ciclo es simple:</p>
+    <div class="wf" aria-label="Ciclo de un agente">
+      <div class="wf__row">
+        <div class="wf__box wf__box--trigger">Observar<small>contexto y archivos</small></div>
+        <span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--ai">Razonar<small>elegir pasos y tools</small></div>
+        <span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--out">Actuar<small>editar, ejecutar, probar</small></div>
+      </div>
+      <p class="wf__caption">Repite hasta cumplir el objetivo o llegar a un límite.</p>
+    </div>
+    <div class="callout callout--warn">
+      <p class="callout__title">Permisos y límites</p>
+      <p>Un agente que puede ejecutar comandos y tocar archivos necesita reglas: qué puede leer, qué puede modificar, qué requiere aprobación humana y cómo se detiene. No lo dejes trabajar sobre producción sin respaldo y sin un criterio de fracaso.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contexto">
+    <span class="section__kicker">Contexto</span>
+    <h2>2. Ventana de contexto y degradación</h2>
+    <p>La ventana de contexto es la memoria activa del modelo: todo lo que leíste, escribiste y le pasaste como archivo compite por ese espacio. Cuando se llena, el modelo empieza a perder instrucciones y a mezclar datos. No es que “se olvide” de golpe: se degrada.</p>
+    <p>Comandos útiles (según tu versión; verifica con <code class="inline">/help</code>):</p>
+    <div class="table-wrap">
+      <table class="table table--compact">
+        <thead><tr><th>Comando</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">/clear</code></td><td>Borra la conversación activa.</td><td>Cambias de tarea o de proyecto.</td></tr>
+          <tr><td><code class="inline">/compact</code></td><td>Resume el historial y libera tokens.</td><td>La sesión creció y la calidad baja.</td></tr>
+          <tr><td><code class="inline">/usage</code> · <code class="inline">/context</code></td><td>Muestra consumo, costo y límites.</td><td>Antes de una tarea larga.</td></tr>
+          <tr><td><code class="inline">/init</code></td><td>Analiza el proyecto y genera instrucciones.</td><td>Proyecto nuevo.</td></tr>
+          <tr><td><code class="inline">/goal</code></td><td>Fija un objetivo cerrado con autoevaluación.</td><td>Tareas largas con criterio de éxito.</td></tr>
+          <tr><td><code class="inline">/loop</code></td><td>Ejecuta una instrucción en intervalos.</td><td>Trabajos periódicos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--tip">
+      <p class="callout__title">Regla práctica</p>
+      <p>Trabaja por debajo del 50–60% de la ventana. Si la conversación ya tiene varias horas, resumí con <code class="inline">/compact</code> o abrí una sesión nueva. Un contexto limpio con un objetivo claro rinde más que un hilo eterno con 80 archivos pegados.</p>
+    </div>
+  </section>
+
+  <section class="section" id="archivos">
+    <span class="section__kicker">Instrucciones</span>
+    <h2>3. CLAUDE.md, skills y contrato de prompt</h2>
+    <p>Las reglas del proyecto no deberían vivir en el chat. Se guardan en archivos Markdown que el agente lee al empezar o cuando hacen falta.</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Archivo</th><th>Cuándo se carga</th><th>Para qué sirve</th></tr></thead>
+        <tbody>
+          <tr><td><b>CLAUDE.md</b> (instrucciones del proyecto)</td><td>Siempre, al iniciar la sesión.</td><td>Reglas, arquitectura, comandos, estilo y límites del proyecto.</td></tr>
+          <tr><td><b>Skill</b> (<code class="inline">.claude/skills/</code>)</td><td>Solo cuando la tarea la invoca.</td><td>Un procedimiento repetible: facturas, informes, evaluación de negocios.</td></tr>
+          <tr><td><b>contract.md</b></td><td>Antes de una tarea compleja.</td><td>Objetivo, entregables, prueba, límites y criterios de fracaso.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">El curso fuente lo llama <code class="inline">claude.md</code>; las versiones actuales suelen usar <code class="inline">CLAUDE.md</code>. Verifica el nombre y la ubicación en tu instalación. Lo mismo con el nombre del archivo de skill.</p>
+
+    <h3>Plantilla de instrucciones del proyecto</h3>
+    <div class="snippet">
+      <div class="snippet__head">
+        <span class="snippet__label">Copiar y pegar · corte técnico</span>
+        <span class="snippet__where">Archivo CLAUDE.md del proyecto</span>
+        <button type="button" class="copy" data-copy="#aip-claude">Copiar</button>
+      </div>
+      <div class="snippet__body">
+        <p class="snippet__what"><strong>Contexto permanente:</strong> lo que el agente debe saber antes de tocar nada.</p>
+        <pre><code id="aip-claude"># Proyecto: [nombre]
+## Qué es
+[una frase]
+## Stack
+- [n8n / Node / Python / Supabase / etc.]
+## Comandos
+- Instalar: [comando]
+- Probar: [comando]
+- Lint: [comando]
+## Reglas
+- No tocar [archivo o carpeta].
+- Pedir aprobación antes de [acción sensible].
+- Si un test falla, no seguir: mostrar el error.
+## Criterio de éxito
+- [métrica o test que debe pasar].</code></pre>
+      </div>
+    </div>
+
+    <h3>Contrato de una tarea compleja</h3>
+    <div class="snippet">
+      <div class="snippet__head">
+        <span class="snippet__label">Copiar y pegar · corte técnico</span>
+        <span class="snippet__where">contract.md o prompt inicial</span>
+        <button type="button" class="copy" data-copy="#aip-contract">Copiar</button>
+      </div>
+      <div class="snippet__body">
+        <p class="snippet__what"><strong>Cinco campos:</strong> sin esto, el agente improvisa.</p>
+        <pre><code id="aip-contract">OBJETIVO: [qué tiene que lograr, en una frase]
+ALCANCE: [qué incluye y qué no]
+PRUEBA: [comando o verificación que demuestra que funciona]
+LÍMITES: [supuestos, archivos que no se tocan, permisos]
+FRACASO: [qué resultado es inaceptable y obliga a detenerse]</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mcp">
+    <span class="section__kicker">Integraciones</span>
+    <h2>4. MCP, skills y herramientas</h2>
+    <p><strong>MCP</strong> (Model Context Protocol) es un estándar para conectar un agente con herramientas y datos: Gmail, Calendar, Supabase, Netlify, n8n, Apify y muchos más. En n8n ya viste MCP Server y MCP Client Tool; Claude Code lo usa para lo mismo: exponer herramientas sin crear una integración a medida para cada modelo.</p>
+    <ul class="clean">
+      <li><strong>Skills:</strong> procedimientos que se cargan solo cuando se necesitan. Ahorran contexto y ordenan el trabajo repetitivo.</li>
+      <li><strong>MCP:</strong> herramientas externas con permisos. Empieza por solo lectura y un token propio.</li>
+      <li><strong>Contrato:</strong> antes de escribir código, cinco campos y un criterio de fracaso. Sin contrato, el agente “hace algo”, no lo que necesitas.</li>
+    </ul>
+    <div class="callout callout--warn">
+      <p class="callout__title">El agente no es inmune a los permisos</p>
+      <p>Si le das acceso a un CRM, una base o un repositorio, puede leer, escribir o borrar. Alcance mínimo, aprobación humana en acciones sensibles y registro de lo que hizo.</p>
+    </div>
+  </section>
+
+  <section class="section" id="patrones">
+    <span class="section__kicker">Multiagente</span>
+    <h2>5. Seis patrones de diseño</h2>
+    <p>Cuando una tarea es grande, ambigua o necesita precisión, se usan varios agentes con contextos separados. Estos son los patrones que menciona el curso fuente, con su uso práctico:</p>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Patrón</th><th>Cómo funciona</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td><b>Clasificar y actuar</b></td><td>Un agente clasifica y deriva a especialistas.</td><td>Reclamo de envío → agente de logística.</td></tr>
+          <tr><td><b>Repartir y sintetizar</b></td><td>Varios agentes analizan en paralelo y uno integra.</td><td>80 reseñas → 8 agentes → resumen.</td></tr>
+          <tr><td><b>Verificación adversaria</b></td><td>Uno produce, otros auditan hasta acordar.</td><td>Propuesta → revisor legal → revisor financiero.</td></tr>
+          <tr><td><b>Generar y filtrar</b></td><td>Se generan opciones y se criban con reglas.</td><td>20 borradores → filtro de tono y datos.</td></tr>
+          <tr><td><b>Torneo</b></td><td>Se comparan alternativas por pares.</td><td>Elegir el mejor título entre 8.</td></tr>
+          <tr><td><b>Bucle hasta terminar</b></td><td>El agente se evalúa contra un criterio y repite.</td><td>Arreglar tests hasta que pasen.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--tip">
+      <p class="callout__title">Empieza por uno</p>
+      <p>Un solo agente con buenas tools y un contrato claro suele alcanzar. Los patrones multiagente se justifican cuando hay volumen, especialización o necesidad de verificación independiente, no por moda.</p>
+    </div>
+  </section>
+
+  <section class="section" id="rag-local">
+    <span class="section__kicker">Datos</span>
+    <h2>6. RAG local y privacidad</h2>
+    <p>Ya viste RAG en el módulo 5 con Supabase. Si el cliente tiene documentos sensibles, una opción es ejecutar el motor vectorial en su propia infraestructura. <strong>Qdrant</strong> es una base vectorial open source que se puede correr local y evita sacar documentos de la empresa.</p>
+    <div class="wf" aria-label="RAG local">
+      <div class="wf__row">
+        <div class="wf__box">Documentos<small>Drive / disco</small></div>
+        <span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--ai">Chunks + embeddings<small>modelo</small></div>
+        <span class="wf__arrow">→</span>
+        <div class="wf__box">Qdrant local<small>vector store</small></div>
+        <span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--out">Respuesta con cita<small>LLM</small></div>
+      </div>
+      <p class="wf__caption">Mismos pasos que el módulo 5; cambia dónde vive el índice.</p>
+    </div>
+    <p>Privacidad no es solo “local”: es controlar quién accede, cuánto se retiene y qué se registra. Definí permisos, respaldos y una política de borrado antes de cargar datos de clientes.</p>
+  </section>
+
+  <section class="section" id="prospeccion">
+    <span class="section__kicker">Captación</span>
+    <h2>7. Prospección y contenido: úsalo con cuidado</h2>
+    <p>El curso fuente muestra cómo usar Apify para extraer contenido o contactos públicos, reescribir guiones con agentes y personalizar secuencias de correo. Es una práctica que existe, pero tiene límites legales y de reputación:</p>
+    <ul class="clean clean--x">
+      <li>No envíes correo masivo sin base legal ni consentimiento; cumplí las leyes de datos y anti-spam de tu país.</li>
+      <li>Respeta los términos de uso de las plataformas y los derechos de autor del contenido ajeno.</li>
+      <li>No automatices promesas falsas ni presión; la personalización tiene que ser real.</li>
+      <li>El scraping de datos personales tiene reglas; consulta antes con un asesor legal.</li>
+    </ul>
+    <p>Para un dueño de negocio, la prospección automatizada no es el primer paso. Primero: un caso propio con resultados medidos. Después, un sistema de captación con permisos y cumplimiento.</p>
+  </section>
+
+  <section class="section" id="comparativa">
+    <span class="section__kicker">Decisión</span>
+    <h2>8. n8n o Claude Code</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th></th><th>n8n</th><th>Claude Code</th></tr></thead>
+        <tbody>
+          <tr><td><b>Qué hace</b></td><td>Conecta apps y ejecuta flujos.</td><td>Trabaja sobre archivos, código y repositorios.</td></tr>
+          <tr><td><b>Quién lo usa</b></td><td>Dueño, operación, marketing.</td><td>Equipo técnico o implementador.</td></tr>
+          <tr><td><b>Ventaja</b></td><td>Visible, editable, 24/7, con credenciales.</td><td>Potencia para construir, refactorizar y probar.</td></tr>
+          <tr><td><b>Costo</b></td><td>Plan o self-hosted.</td><td>Consumo de tokens y tiempo de ingeniería.</td></tr>
+          <tr><td><b>Cuándo</b></td><td>Procesos repetitivos entre sistemas.</td><td>Producto, automatización profunda, código.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--case">
+      <p class="callout__title">La combinación realista</p>
+      <p>n8n para la operación diaria del cliente; Claude Code para construir las piezas que n8n no puede resolver solo (un servicio, un scraper, una migración, un sistema de evaluación). No son excluyentes.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="callout callout--tip">
+      <p class="callout__title">Siguiente paso</p>
+      <p>Si vas a vender implementaciones, empieza por el <a href="modulos/11-ia-partner.html">bonus de IA Partner</a>. Si vas a construir con Claude Code, arma un proyecto chico con un contrato y una prueba; no empieces por un sistema completo.</p>
+    </div>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="modulos/11-ia-partner.html">Volver al bonus</a>
+      <a class="btn btn--ghost" href="modulos/05-rag.html">Ver RAG en n8n</a>
+    </div>
+    <p class="small" style="margin-top:24px">Fuente de las ideas técnicas: “Curso Definitivo de IA Partner en 8 horas”, Agustín Medina (YouTube). Los comandos y nombres de archivos pueden variar según la versión; verifica la documentación de tu herramienta.</p>
+  </section>
+
+</main>
+
+<footer id="footer"></footer>
+</body>
+</html>

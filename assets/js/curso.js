@@ -231,6 +231,8 @@
         <a class="side-link" href="${url("telegram.html")}"><span class="side-link__num">✈</span><span>Conectar Telegram</span><span></span></a>
         <a class="side-link" href="${url("copiar-pegar.html")}"><span class="side-link__num">📋</span><span>Recetario copiar/pegar</span><span></span></a>
         <a class="side-link" href="${url("anexo-n8n.html")}"><span class="side-link__num">⚙</span><span>Anexo técnico</span><span></span></a>
+        <a class="side-link" href="${url("modulos/11-ia-partner.html")}"><span class="side-link__num">✧</span><span>Bonus · IA Partner</span><span></span></a>
+        <a class="side-link" href="${url("anexo-ia-partner.html")}"><span class="side-link__num">⌘</span><span>Anexo Claude Code</span><span></span></a>
         <a class="side-link" href="${url("proyecto.html")}"><span class="side-link__num">★</span><span>Proyecto final</span><span></span></a>
         <a class="side-link" href="${url("recursos.html")}"><span class="side-link__num">▤</span><span>Recursos y plantillas</span><span></span></a>
         <a class="side-link" href="${url("certificado.html")}"><span class="side-link__num">◎</span><span>Mi certificado</span><span></span></a>
