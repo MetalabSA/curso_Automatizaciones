@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Módulo 2 · MAPA y diagnóstico</title>
+<meta name="theme-color" content="#1f4436">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+<script defer src="../assets/js/widgets.js"></script>
+</head>
+<body data-page="modulo" data-module="2" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 02 · 35 minutos</p>
+      <h1>MAPA y diagnóstico</h1>
+      <p class="lead">El cliente pide una solución; tu trabajo es encontrar el problema que cuesta dinero. MAPA es el método para no construir lo que no hay que construir.</p>
+      <ul class="chips"><li class="chip chip--terra">⏱ 35 min</li><li class="chip">🎯 Nivel base</li><li class="chip">🧭 Guion de diagnóstico</li><li class="chip chip--salvia">Tarea: un MAPA real</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info"><p class="callout__title">En 3 minutos</p>
+      <ul style="margin-bottom:0">
+        <li>El pedido del cliente suele ser una <strong>moda</strong> o una solución superficial.</li>
+        <li>Una <strong>fuga</strong> es una pérdida repetitiva que se puede medir en dinero.</li>
+        <li>MAPA: <strong>Mapear</strong> el flujo, <strong>Aislar</strong> la fuga, <strong>Poner precio</strong> a la pérdida y <strong>Atacar</strong> con una automatización mínima.</li>
+        <li>Antes de cotizar, valida los supuestos con el dueño.</li>
+      </ul></div>
+      <h2>Objetivos</h2>
+      <ul class="clean"><li>Entender por qué el pedido inicial no es el diagnóstico.</li><li>Mapear un proceso con pasos, responsables y tiempos.</li><li>Priorizar tres fugas con un criterio simple.</li><li>Escribir un guion de preguntas para la reunión de diagnóstico.</li></ul>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 1</span>
+      <h2>El pedido inicial no es el problema</h2>
+      <p class="dropcap">Un dueño de una clínica dental pide un chatbot para responder preguntas frecuentes. El chatbot ahorraría unos pocos cientos de euros al mes en recepción. Al mirar el proceso completo, la fuga real es otra: los presupuestos que se entregan y nadie hace seguimiento después de la consulta. Ahí se van miles de euros por mes.</p>
+      <p>El cliente no te está mintiendo: te está pidiendo lo que cree que necesita. Si implementas solo lo que pide, entregas una herramienta y dejas la fuga intacta. El diagnóstico es el servicio.</p>
+      <div class="callout callout--case"><p class="callout__title">La pregunta que cambia la reunión</p><p>“¿Qué pasa con los presupuestos que se entregan y no se cierran el mismo día?”. Esa pregunta abre el proceso; el chatbot recién aparece después.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 2</span>
+      <h2>MAPA paso a paso</h2>
+      <ol class="steps">
+        <li><strong>Mapear</strong><p>Recorrer el proceso de punta a punta: cómo entra un cliente, quién hace cada paso, qué datos se usan, cuánto tarda y qué pasa si nadie interviene.</p></li>
+        <li><strong>Aislar</strong><p>Separar una sola fuga: la más frecuente, la más grande y la más fácil de medir. No intentes arreglar cinco cosas a la vez.</p></li>
+        <li><strong>Poner precio</strong><p>Calcular cuánto cuesta esa fuga por mes y por año. Usa un rango si no tienes datos exactos.</p></li>
+        <li><strong>Atacar</strong><p>Diseñar la automatización mínima que cierra esa fuga. Nada de agentes que “hacen de todo”: un proceso puntual, una métrica.</p></li>
+      </ol>
+      <div class="wf"><div class="wf__row">
+        <div class="wf__box wf__box--trigger">Proceso<small>cómo funciona hoy</small></div><span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--ai">Fuga<small>dónde se pierde</small></div><span class="wf__arrow">→</span>
+        <div class="wf__box">Precio<small>cuánto cuesta</small></div><span class="wf__arrow">→</span>
+        <div class="wf__box wf__box--out">Piloto<small>una métrica</small></div>
+      </div><p class="wf__caption">El diagnóstico no es un informe largo: es una conversación con números.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 3</span>
+      <h2>Guion de diagnóstico</h2>
+      <p>Puedes usar estas preguntas en una reunión de 30 minutos. No todas aplican; elige las que abren el proceso.</p>
+      <div class="prompt"><div class="code__bar"><span>Preguntas de diagnóstico</span><button type="button" class="copy" data-copy="#ip2-guion">Copiar</button></div>
+      <pre><code id="ip2-guion">1. Descríbeme el proceso completo, desde que entra un cliente hasta que cobras.
+2. ¿Cuántas veces por semana pasa esto?
+3. ¿Quién lo hace y cuánto tiempo le lleva?
+4. ¿Qué pasa si nadie lo hace? ¿Se pierde un cliente, una venta o solo tiempo?
+5. ¿Cuánto vale aproximadamente un cliente para ti?
+6. ¿Qué pasa con los presupuestos que no se cierran el mismo día?
+7. ¿Cómo sabes que un cliente no volvió? ¿Quién se encarga de recordárselo?
+8. Si pudieras borrar una tarea repetitiva de tu semana, ¿cuál sería?</code></pre></div>
+      <div class="callout callout--tip"><p class="callout__title">Escucha la excepción</p><p>Cuando el dueño dice “esto siempre funciona así”, pregunta “¿y cuándo no?”. Las excepciones son donde aparecen las fugas.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Simulador</span>
+      <h2>Prioriza tres fugas</h2>
+      <p>Asignale a cada fuga un costo mensual, una frecuencia (1 a 5) y una facilidad de resolver (1 a 5). El puntaje es costo × frecuencia × facilidad: sirve para elegir la primera, no para predecir el futuro.</p>
+      <div class="table-wrap">
+        <table class="table prio-table">
+          <thead><tr><th>Fuga</th><th>Costo mensual</th><th>Frecuencia (1–5)</th><th>Facilidad (1–5)</th></tr></thead>
+          <tbody>
+            <tr><td><input id="prio-1-name" value="Presupuestos sin seguimiento"></td><td><input id="prio-1-cost" type="number" value="150000"></td><td><input id="prio-1-freq" type="number" value="4" min="1" max="5"></td><td><input id="prio-1-ease" type="number" value="3" min="1" max="5"></td></tr>
+            <tr><td><input id="prio-2-name" value="Clientes que no repiten"></td><td><input id="prio-2-cost" type="number" value="162000"></td><td><input id="prio-2-freq" type="number" value="5" min="1" max="5"></td><td><input id="prio-2-ease" type="number" value="4" min="1" max="5"></td></tr>
+            <tr><td><input id="prio-3-name" value="Cobranzas vencidas"></td><td><input id="prio-3-cost" type="number" value="90000"></td><td><input id="prio-3-freq" type="number" value="2" min="1" max="5"></td><td><input id="prio-3-ease" type="number" value="2" min="1" max="5"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="prio-out" id="prio-out"></pre>
+      <p class="small" id="prio-msg"></p>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 4</span>
+      <h2>Validar el número antes de vender</h2>
+      <p>Una fuga calculada con supuestos propios es una hipótesis. Antes de cotizar, convertila en un dato compartido con el dueño:</p>
+      <ul class="clean"><li>“¿Este ticket promedio es correcto?”</li><li>“¿Cuántos clientes dejaron de comprar el mes pasado?”</li><li>“¿Este margen es el real o el que te gustaría?”</li><li>“¿Qué parte de esto depende de que alguien se acuerde?”</li></ul>
+      <div class="callout callout--warn"><p class="callout__title">Si el dueño no te puede dar el dato</p><p>Propone medirlo en el piloto. La línea base también puede ser parte del proyecto: “la primera semana medimos, después automatizamos”.</p></div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head"><div><span class="task-box__label">Tarea del módulo</span><h2 style="margin-top:10px">Un MAPA real</h2></div><span class="task-progress">0 de 6 pasos marcados</span></div>
+      <div class="task-box__meta"><span><b>Entregable:</b> mapa, fuga y guion de 3 preguntas</span><span><b>Tiempo:</b> 40–50 min</span></div>
+      <ol><li>Elige un negocio y un proceso.</li><li>Escribe los pasos, responsables y tiempos.</li><li>Marca tres puntos de fuga.</li><li>Elige una y calcula el costo.</li><li>Escribe tres preguntas para validar.</li><li>Anota la métrica que medirías en el piloto.</li></ol>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="ip2-t1"><span>Proceso mapeado en 5–8 pasos.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip2-t2"><span>Tres fugas identificadas.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip2-t3"><span>Una fuga priorizada con costo mensual.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip2-t4"><span>Tres preguntas de validación.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip2-t5"><span>Métrica base del piloto.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip2-t6"><span>Supuestos anotados.</span></label></li>
+      </ul>
+      <details class="solution"><summary>Ver un ejemplo resuelto</summary><div class="solution__body"><p><strong>Proceso:</strong> consulta → presupuesto → seguimiento → cierre. <strong>Fuga:</strong> 40% de los presupuestos no se retoman. <strong>Validación:</strong> “¿Cuántos presupuestos se enviaron el mes pasado y cuántos se cerraron?”. <strong>Métrica:</strong> porcentaje de presupuestos con seguimiento a los 3 días. <strong>Piloto:</strong> 30 días, con recordatorio automático y registro de respuestas.</p></div></details>
+    </section>
+
+    <section class="section">
+      <h2>Errores comunes</h2>
+      <details class="acc" open><summary>Mapear la solución en vez del proceso</summary><div class="acc__body"><p>Si el mapa empieza en “entonces usamos un chatbot”, no estás mapeando. Volvé al flujo real: quién, qué, cuándo y con qué dato.</p></div></details>
+      <details class="acc"><summary>Isolar tres fugas a la vez</summary><div class="acc__body"><p>El proyecto se vuelve inmedible. Elige una y guarda las otras para la siguiente fase.</p></div></details>
+      <details class="acc"><summary>Poner un precio de la fuga sin validarlo</summary><div class="acc__body"><p>Un número puesto por ti es una hipótesis. Un número confirmado por el dueño es la base de la venta.</p></div></details>
+      <details class="acc"><summary>Automatizar una tarea que no se repite</summary><div class="acc__body"><p>Si pasa dos veces al año, no es una fuga: es un trámite. Busca frecuencia.</p></div></details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span><h2>Quiz del módulo</h2>
+      <div class="quiz" data-quiz="ip2">
+        <article class="quiz-q" data-correct="a" data-explain="La fuga es una pérdida repetitiva en el proceso; el pedido del cliente suele ser una solución superficial."><p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué es una fuga de dinero?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Una pérdida repetitiva y medible en el proceso.</button><button class="quiz-opt" data-opt="b" data-letter="b">Un gasto en herramientas de IA.</button><button class="quiz-opt" data-opt="c" data-letter="c">Un pedido que el cliente hace en la primera reunión.</button><button class="quiz-opt" data-opt="d" data-letter="d">La diferencia entre dos presupuestos.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="Primero se entiende el proceso; después se aísla una fuga; luego se le pone precio; recién al final se ataca."><p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Cuál es el orden de MAPA?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Atacar, Mapear, Poner precio, Aislar.</button><button class="quiz-opt" data-opt="b" data-letter="b">Aislar, Atacar, Mapear, Poner precio.</button><button class="quiz-opt" data-opt="c" data-letter="c">Mapear, Aislar, Poner precio, Atacar.</button><button class="quiz-opt" data-opt="d" data-letter="d">Poner precio, Mapear, Aislar, Atacar.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="d" data-explain="Antes de cotizar, el número de la fuga debe ser confirmado o corregido por el dueño; si no lo sabe, se mide en el piloto."><p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Qué haces con el número de la fuga antes de vender?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Lo publicas en la propuesta sin preguntar.</button><button class="quiz-opt" data-opt="b" data-letter="b">Lo cambias por el precio del proyecto.</button><button class="quiz-opt" data-opt="c" data-letter="c">Lo ignoras y te enfocas en la herramienta.</button><button class="quiz-opt" data-opt="d" data-letter="d">Lo validas con el dueño o lo mides en el piloto.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="b" data-explain="El guion sirve para recorrer el proceso y hacer hablar al dueño de lo que pasa en la práctica, no de lo que le gustaría."><p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Para qué sirve el guion de diagnóstico?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Para cerrar la venta en la primera reunión.</button><button class="quiz-opt" data-opt="b" data-letter="b">Para recorrer el proceso y encontrar fugas.</button><button class="quiz-opt" data-opt="c" data-letter="c">Para impresionar con tecnología.</button><button class="quiz-opt" data-opt="d" data-letter="d">Para reemplazar el contrato.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="La primera automatización debe ser chica, medible y enfocada en una sola fuga."><p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Cómo se ataca la fuga?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Con un agente que haga todo.</button><button class="quiz-opt" data-opt="b" data-letter="b">Comprando la herramienta más cara.</button><button class="quiz-opt" data-opt="c" data-letter="c">Con una automatización mínima y una métrica.</button><button class="quiz-opt" data-opt="d" data-letter="d">Con un plan de 50 páginas.</button></div><p class="quiz-feedback"></p></article>
+        <div class="quiz-footer"><p class="quiz-progress"><b>0</b> de 5 correctas</p><button class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button></div>
+      </div>
+    </section>
+
+    <section class="section"><h2>Recursos</h2><div class="card-grid"><article class="card"><h3>Guion</h3><p><a href="../recursos.html#diagnostico">Preguntas de diagnóstico</a></p></article><article class="card"><h3>Fuente</h3><p><a href="https://www.youtube.com/watch?v=BMbg9SvJuc8" target="_blank" rel="noopener">Curso Definitivo de IA Partner</a></p></article></div></section>
+
+    <section class="module-end" id="cierre"><h2>Módulo 2 completado</h2><p>Ya sabes mirar un proceso y encontrar la fuga. El siguiente paso es elegir a quién venderle y cómo empaquetar la oferta.</p><button class="btn js-complete" disabled>Marcar módulo como completado</button><p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p></section>
+    <nav class="modnav" id="modnav"></nav>
+  </main>
+</div>
+<footer id="footer"></footer>
+</body>
+</html>

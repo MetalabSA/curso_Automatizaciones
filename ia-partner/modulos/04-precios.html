@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Módulo 4 · Precios, ROI y rentabilidad</title>
+<meta name="theme-color" content="#1f4436">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+<script defer src="../assets/js/widgets.js"></script>
+</head>
+<body data-page="modulo" data-module="4" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 04 · 35 minutos</p>
+      <h1>Precios, ROI y rentabilidad</h1>
+      <p class="lead">El precio no sale de las horas ni de lo que cobra la competencia. Sale de cuánto vale la fuga para el cliente y de cuánto te cuesta a ti entregarla.</p>
+      <ul class="chips"><li class="chip chip--terra">⏱ 35 min</li><li class="chip">🎯 Nivel práctica</li><li class="chip">💰 Calculadora de ROI</li><li class="chip chip--salvia">Tarea: precio defendido</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info"><p class="callout__title">En 3 minutos</p>
+      <ul style="margin-bottom:0"><li><strong>Piso:</strong> costos + imprevistos + margen. Debajo de ahí, trabajas a pérdida.</li><li><strong>Techo:</strong> el cliente debe recuperar al menos 5 veces lo que paga.</li><li><strong>ROI:</strong> ahorro anual ÷ precio. Un ROI de 5 a 10 hace que la relación dure.</li><li>El retainer no es un extra: es el modelo que sostiene el negocio.</li></ul></div>
+      <h2>Objetivos</h2>
+      <ul class="clean"><li>Calcular el piso de un proyecto.</li><li>Fijar un techo según el valor recuperado.</li><li>Entender por qué cobrar por hora limita el negocio.</li><li>Defender el precio con números, no con descuentos.</li></ul>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 1</span>
+      <h2>Piso y techo</h2>
+      <div class="compare">
+        <div class="compare__col"><h4>Piso: costos</h4><ul><li>Horas de diagnóstico y construcción.</li><li>Herramientas, API y licencias.</li><li>20% de imprevistos.</li><li>Soporte inicial.</li><li>30% de margen de beneficio.</li></ul></div>
+        <div class="compare__col compare__col--good"><h4>Techo: valor</h4><ul><li>El cliente recupera al menos 5 veces lo que paga.</li><li>ROI anualizado entre 5 y 10.</li><li>Si el ROI baja de 5, la relación se rompe.</li><li>El techo se calcula con el ahorro anual, no con la emoción.</li></ul></div>
+      </div>
+      <div class="callout callout--case"><p class="callout__title">Una fórmula simple</p><p><b>Piso</b> = (horas × tarifa + herramientas) × 1,20 × 1,30.<br><b>Techo</b> = ahorro anual del cliente ÷ 5.<br>Si el piso es mayor que el techo, el proyecto no cierra con esos supuestos.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Simulador</span>
+      <h2>Calcula tu rango</h2>
+      <p>Cambia los supuestos. Las horas y la tarifa son tu costo interno; el ahorro anual es del cliente. El resultado es un rango, no una imposición.</p>
+      <div class="calc">
+        <div class="calc__form">
+          <div class="calc__row"><label for="roi-savings">Ahorro anual del cliente</label><input type="number" id="roi-savings" value="1944000" step="1000"></div>
+          <div class="calc__row"><label for="roi-hours">Horas de diagnóstico y construcción</label><input type="number" id="roi-hours" value="20"></div>
+          <div class="calc__row"><label for="roi-rate">Tu costo por hora</label><input type="number" id="roi-rate" value="8000" step="500"></div>
+          <div class="calc__row"><label for="roi-tools">Herramientas y API</label><input type="number" id="roi-tools" value="50000" step="1000"></div>
+          <div class="calc__row"><label for="roi-risk">Imprevistos (%)</label><input type="number" id="roi-risk" value="20"></div>
+          <div class="calc__row"><label for="roi-margin">Margen objetivo (%)</label><input type="number" id="roi-margin" value="30"></div>
+          <p class="small">Ejemplo: fuga de Vereda de $162.000/mes = $1.944.000/año.</p>
+        </div>
+        <div class="calc__out">
+          <h3>Tu rango</h3>
+          <p class="calc__label">Piso</p>
+          <p class="calc__big" id="roi-floor">$0</p>
+          <div class="calc__line"><span>Techo (ROI 5x)</span><b id="roi-ceiling">$0</b></div>
+          <div class="calc__line"><span>Rango viable</span><b id="roi-range">—</b></div>
+          <div class="calc__alert" id="roi-alert"></div>
+          <p class="calc__note">El techo no es el precio que debes cobrar: es el máximo para que el cliente recupere 5 veces. Cobrar menos puede dejar dinero sobre la mesa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 2</span>
+      <h2>Por qué no cobrar por hora</h2>
+      <p>Si cobras por hora, tu ingreso está limitado por el tiempo y tu incentivo es que el proyecto tarde. Si cobras por valor, tu incentivo es que el problema se resuelva rápido y bien.</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Modelo</th><th>Cuándo sirve</th><th>Riesgo</th></tr></thead><tbody>
+        <tr><td><b>Precio fijo</b></td><td>Alcance claro y fuga medible.</td><td>Que el alcance se estire.</td></tr>
+        <tr><td><b>Valor compartido</b></td><td>El ahorro se puede medir con el cliente.</td><td>Depende de que los datos sean confiables.</td></tr>
+        <tr><td><b>Retainer</b></td><td>Hay que mantener y optimizar.</td><td>Que se vuelva un gasto sin revisión.</td></tr>
+        <tr><td><b>Por hora</b></td><td>Tareas chicas o asesoría puntual.</td><td>Limita el ingreso y castiga la eficiencia.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 3</span>
+      <h2>Cómo defender el precio</h2>
+      <ul class="clean clean--arrow"><li>No compares tu precio con “otro chatbot”; comparalo con la fuga anual.</li><li>Muestra el piso y el techo: el precio tiene lógica, no es un sueño.</li><li>Ofrecé piloto con condición de éxito, no descuento.</li><li>Si el cliente pide bajar el precio, reducí el alcance. No regales trabajo.</li><li>El retainer se justifica con monitoreo, ajustes y reporte, no con “soporte”.</li></ul>
+      <div class="callout callout--warn"><p class="callout__title">No vendas por debajo del piso</p><p>Un proyecto que no cubre costos y margen se convierte en una trampa: lo entregas mal, no puedes sostenerlo y el cliente queda insatisfecho.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 4</span>
+      <h2>Forma de pago y retainer</h2>
+      <p>El piloto se paga al inicio (o mitad al inicio y mitad al cerrar). El proyecto completo se factura por hitos. El retainer se cobra por adelantado, mes a mes, con un alcance de soporte definido.</p>
+      <div class="callout callout--tip"><p class="callout__title">El retainer debe tener un techo de horas</p><p>“Soporte ilimitado” no existe. Define horas, tiempos de respuesta y qué se considera un cambio de alcance.</p></div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head"><div><span class="task-box__label">Tarea del módulo</span><h2 style="margin-top:10px">Precio defendido</h2></div><span class="task-progress">0 de 5 pasos marcados</span></div>
+      <div class="task-box__meta"><span><b>Entregable:</b> piso, techo y justificación</span><span><b>Tiempo:</b> 35–45 min</span></div>
+      <ol><li>Elige un caso con fuga anual estimada.</li><li>Calcula tu piso con horas, tarifa, herramientas y margen.</li><li>Calcula el techo con ROI 5x.</li><li>Define el precio del piloto y del proyecto.</li><li>Escribe tres argumentos para defenderlo.</li></ol>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="ip4-t1"><span>Fuga anual estimada.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip4-t2"><span>Piso calculado.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip4-t3"><span>Techo con ROI 5x.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip4-t4"><span>Precio de piloto y proyecto.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip4-t5"><span>Tres argumentos de precio.</span></label></li>
+      </ul>
+      <details class="solution"><summary>Ver un ejemplo resuelto</summary><div class="solution__body"><p>Fuga anual $1.944.000. Piso: (20 h × $8.000 + $50.000) × 1,20 × 1,30 = $327.600. Techo: $1.944.000 ÷ 5 = $388.800. Rango: $327.600–$388.800. Piloto: $250.000, con una métrica base; proyecto completo: $380.000; retainer: $150.000/mes. Argumento: “El proyecto se paga con menos de 3 meses de fuga recuperada”.</p></div></details>
+    </section>
+
+    <section class="section">
+      <h2>Errores comunes</h2>
+      <details class="acc" open><summary>Cobrar por hora en un proyecto de valor</summary><div class="acc__body"><p>Si resuelves rápido, cobras menos. El modelo te castiga justo cuando sos mejor.</p></div></details>
+      <details class="acc"><summary>Bajar el precio sin bajar el alcance</summary><div class="acc__body"><p>Estás regalando margen y horas. Si el cliente quiere pagar menos, recorta entregables.</p></div></details>
+      <details class="acc"><summary>Prometer ROI sin línea base</summary><div class="acc__body"><p>No puedes demostrar un retorno si no mediste el punto de partida. La línea base es parte del piloto.</p></div></details>
+      <details class="acc"><summary>Retainer sin alcance</summary><div class="acc__body"><p>“Te ayudo con todo” es un contrato de horas infinitas. Define horas, prioridades y tiempos de respuesta.</p></div></details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span><h2>Quiz del módulo</h2>
+      <div class="quiz" data-quiz="ip4">
+        <article class="quiz-q" data-correct="a" data-explain="El techo se fija para que el cliente recupere al menos 5 veces lo que paga; si el ROI es menor a 5, la relación se vuelve insostenible."><p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Qué regla define el techo del precio?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Que el cliente recupere al menos 5 veces lo pagado.</button><button class="quiz-opt" data-opt="b" data-letter="b">Cobrar el 10% del ahorro.</button><button class="quiz-opt" data-opt="c" data-letter="c">Sumar horas y multiplicar por dos.</button><button class="quiz-opt" data-opt="d" data-letter="d">Igualar el precio de la competencia.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="El piso incluye horas, herramientas, imprevistos, soporte y un margen de beneficio. Si cobras por debajo, trabajas a pérdida."><p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué incluye el piso de precio?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Solo las horas de programación.</button><button class="quiz-opt" data-opt="b" data-letter="b">Solo las herramientas.</button><button class="quiz-opt" data-opt="c" data-letter="c">Costos, imprevistos, soporte y margen.</button><button class="quiz-opt" data-opt="d" data-letter="d">El precio de la competencia.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="b" data-explain="Cobrar por hora limita el ingreso al tiempo disponible y premia la lentitud; el valor premia resolver antes."><p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Cuál es el problema de cobrar por hora?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Es difícil de explicar.</button><button class="quiz-opt" data-opt="b" data-letter="b">Limita el ingreso y castiga la eficiencia.</button><button class="quiz-opt" data-opt="c" data-letter="c">No se puede facturar.</button><button class="quiz-opt" data-opt="d" data-letter="d">Siempre es más caro para el cliente.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="d" data-explain="Si el cliente pide un descuento, se reduce el alcance; bajar el precio sin recortar entregables destruye el margen."><p class="quiz-q__prompt"><span class="quiz-q__num">4</span> El cliente pide un descuento. ¿Qué haces?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Bajas el precio y mantienes todo.</button><button class="quiz-opt" data-opt="b" data-letter="b">Le regalas horas.</button><button class="quiz-opt" data-opt="c" data-letter="c">Le vendes otra herramienta.</button><button class="quiz-opt" data-opt="d" data-letter="d">Reduces el alcance o la fase.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="El retainer debe tener horas, tiempos de respuesta y un límite de alcance; “soporte ilimitado” no es sostenible."><p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Qué debe definir un retainer?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Todas las tareas futuras sin límite.</button><button class="quiz-opt" data-opt="b" data-letter="b">Solo el precio mensual.</button><button class="quiz-opt" data-opt="c" data-letter="c">Horas, tiempos de respuesta y alcance.</button><button class="quiz-opt" data-opt="d" data-letter="d">Un descuento permanente.</button></div><p class="quiz-feedback"></p></article>
+        <div class="quiz-footer"><p class="quiz-progress"><b>0</b> de 5 correctas</p><button class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button></div>
+      </div>
+    </section>
+
+    <section class="section"><h2>Recursos</h2><div class="card-grid"><article class="card"><h3>Calculadora</h3><p><a href="../recursos.html#precios">Piso, techo y ROI</a></p></article><article class="card"><h3>Fuente</h3><p><a href="https://www.youtube.com/watch?v=BMbg9SvJuc8" target="_blank" rel="noopener">Curso Definitivo de IA Partner</a></p></article></div></section>
+
+    <section class="module-end" id="cierre"><h2>Módulo 4 completado</h2><p>El precio ya tiene lógica. Ahora hay que entregar sin perder el margen ni la relación: piloto, métricas y operación.</p><button class="btn js-complete" disabled>Marcar módulo como completado</button><p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p></section>
+    <nav class="modnav" id="modnav"></nav>
+  </main>
+</div>
+<footer id="footer"></footer>
+</body>
+</html>

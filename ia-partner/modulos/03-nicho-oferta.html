@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Módulo 3 · Nicho, actores y oferta</title>
+<meta name="theme-color" content="#1f4436">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+<script defer src="../assets/js/widgets.js"></script>
+</head>
+<body data-page="modulo" data-module="3" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 03 · 40 minutos</p>
+      <h1>Nicho, actores y oferta</h1>
+      <p class="lead">No le vendes a “las empresas”: le vendes a un tipo de negocio, a un dueño concreto y a un problema que se repite. Y lo empaquetas en tres fases para que acepte probar.</p>
+      <ul class="chips"><li class="chip chip--terra">⏱ 40 min</li><li class="chip">🎯 Nivel práctica</li><li class="chip">🎯 Scorecard + oferta</li><li class="chip chip--salvia">Tarea: nicho y oferta</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info"><p class="callout__title">En 3 minutos</p>
+      <ul style="margin-bottom:0"><li>El nicho se elige con cinco filtros, no con un capricho.</li><li>En la empresa hay tres actores: quien paga, quien usa y quien bloquea.</li><li>La oferta se vende en tres fases: piloto, proyecto y retainer.</li><li>La propuesta se escribe en una página y dice qué no incluye.</li></ul></div>
+      <h2>Objetivos</h2>
+      <ul class="clean"><li>Evaluar un nicho con cinco criterios.</li><li>Entender el rol de los tres actores de la venta.</li><li>Diseñar una oferta de tres fases.</li><li>Armar una propuesta de una página.</li></ul>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 1</span>
+      <h2>Los cinco filtros del nicho</h2>
+      <ol class="steps">
+        <li><strong>Conocimiento o acceso</strong><p>Conoces el sector por experiencia propia o tenes contacto con dueños. No hace falta ser experto: hace falta poder hacer buenas preguntas.</p></li>
+        <li><strong>Decisor accesible</strong><p>Llegas al dueño o a quien firma el gasto. Si tu único contacto es un empleado que no decide, el ciclo se estira.</p></li>
+        <li><strong>Fuga real</strong><p>Hay una pérdida que se puede medir en dinero. No un “sería lindo tener un bot”.</p></li>
+        <li><strong>Frecuencia</strong><p>La fuga pasa todas las semanas o todos los días. Si pasa una vez al año, no es prioridad.</p></li>
+        <li><strong>Aguante</strong><p>Te ves trabajando en ese nicho por lo menos 90 días. Si te aburre a las dos semanas, no es tu nicho.</p></li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Simulador</span>
+      <h2>Scorecard de nicho</h2>
+      <p>Puntúa cada criterio de 1 a 5. No es una fórmula mágica: es una forma de no elegir con entusiasmo.</p>
+      <div class="builder niche-score">
+        <div class="score-list">
+          <div class="score-row"><label for="niche-1">Conocimiento o acceso al sector</label><input type="range" id="niche-1" min="1" max="5" value="3"><span class="score-val" id="niche-1-val">3/5</span></div>
+          <div class="score-row"><label for="niche-2">Acceso al decisor (dueño o CEO)</label><input type="range" id="niche-2" min="1" max="5" value="3"><span class="score-val" id="niche-2-val">3/5</span></div>
+          <div class="score-row"><label for="niche-3">Fuga de dinero real y medible</label><input type="range" id="niche-3" min="1" max="5" value="3"><span class="score-val" id="niche-3-val">3/5</span></div>
+          <div class="score-row"><label for="niche-4">Frecuencia diaria o semanal</label><input type="range" id="niche-4" min="1" max="5" value="3"><span class="score-val" id="niche-4-val">3/5</span></div>
+          <div class="score-row"><label for="niche-5">Aguante: te ves 90 días ahí</label><input type="range" id="niche-5" min="1" max="5" value="3"><span class="score-val" id="niche-5-val">3/5</span></div>
+        </div>
+        <p class="score-result"><b>Total: <span id="niche-total">15/25</span></b><br><span id="niche-msg"></span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 2</span>
+      <h2>Los tres actores de la venta</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Actor</th><th>Qué le importa</th><th>Cómo le hablas</th></tr></thead><tbody>
+        <tr><td><b>Quien paga</b> (dueño o CEO)</td><td>Retorno, riesgo y tiempo.</td><td>“Esto recupera $X por mes; el piloto cuesta $Y y se mide en 30 días.”</td></tr>
+        <tr><td><b>Quien usa</b> (equipo)</td><td>Que no lo reemplace y que le quite trabajo.</td><td>“Esto te avisa lo que hay que hacer y te devuelve tiempo; la decisión sigue siendo tuya.”</td></tr>
+        <tr><td><b>Quien bloquea</b> (contabilidad)</td><td>Que sea inversión, no gasto.</td><td>“Tiene contrato, métricas, piso y techo, y se puede apagar.”</td></tr>
+      </tbody></table></div>
+      <div class="callout callout--warn"><p class="callout__title">No vendas solo al dueño</p><p>Si el dueño compra pero el equipo no usa la herramienta, el proyecto fracasa. Desde la primera reunión, pregunta quién va a usarlo y qué le preocupa.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 3</span>
+      <h2>La oferta en tres fases</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Fase</th><th>Propósito</th><th>Qué incluye</th></tr></thead><tbody>
+        <tr><td><b>Piloto</b></td><td>Probar en una unidad, con una métrica base.</td><td>Alcance chico, 30 días, inversión contenida, condición de éxito.</td></tr>
+        <tr><td><b>Proyecto completo</b></td><td>Desplegar en toda la operación.</td><td>Integración, documentación, capacitación y métricas.</td></tr>
+        <tr><td><b>Retainer</b></td><td>Mantener, auditar y optimizar.</td><td>Monitoreo, ajustes, reporte mensual y soporte.</td></tr>
+      </tbody></table></div>
+      <p>La lógica es reducir el riesgo: el cliente no compra “un proyecto de IA”, compra una prueba acotada que puede medir. Si el piloto funciona, el proyecto completo se vende casi solo.</p>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Simulador</span>
+      <h2>Arma tu oferta</h2>
+      <p>Completa los campos y genera una propuesta base de una página. Después editala con los datos reales.</p>
+      <div class="builder">
+        <div class="builder__grid">
+          <div><label for="offer-niche">Nicho</label><input id="offer-niche" value="Cafeterías de especialidad"></div>
+          <div><label for="offer-metric">Métrica base</label><input id="offer-metric" value="porcentaje de reposición a tiempo"></div>
+          <div><label for="offer-pilot">Precio del piloto</label><input id="offer-pilot" value="$250.000"></div>
+          <div><label for="offer-full">Precio del proyecto completo</label><input id="offer-full" value="$900.000"></div>
+          <div><label for="offer-retainer">Precio del retainer mensual</label><input id="offer-retainer" value="$150.000/mes"></div>
+        </div>
+        <div class="builder__out"><pre id="offer-out"></pre></div>
+        <div class="builder__actions"><button type="button" class="copy" data-copy="#offer-out">Copiar propuesta</button></div>
+      </div>
+      <div class="callout callout--tip"><p class="callout__title">La propuesta no es el contrato</p><p>La página ordena la conversación. El contrato define alcance, plazos, pagos, confidencialidad y qué pasa si no se cumple.</p></div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head"><div><span class="task-box__label">Tarea del módulo</span><h2 style="margin-top:10px">Nicho y oferta</h2></div><span class="task-progress">0 de 6 pasos marcados</span></div>
+      <div class="task-box__meta"><span><b>Entregable:</b> scorecard + propuesta de una página</span><span><b>Tiempo:</b> 45–60 min</span></div>
+      <ol><li>Elige un nicho y puntúa los cinco filtros.</li><li>Define a quién le vendes y quién usa la solución.</li><li>Elige una fuga concreta.</li><li>Diseña las tres fases con precios.</li><li>Genera la propuesta y editala.</li><li>Anota las tres objeciones más probables.</li></ol>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="ip3-t1"><span>Nicho evaluado con 5 criterios.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip3-t2"><span>Fuga y métrica base definidas.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip3-t3"><span>Piloto, proyecto y retainer con precios.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip3-t4"><span>Propuesta de una página.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip3-t5"><span>Tres objeciones y respuesta.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip3-t6"><span>Qué no incluye el alcance.</span></label></li>
+      </ul>
+      <details class="solution"><summary>Ver un ejemplo resuelto</summary><div class="solution__body"><p><strong>Nicho:</strong> cafeterías mayoristas. <strong>Métrica:</strong> reposición a tiempo. <strong>Piloto:</strong> 2 clientes, 30 días, aviso automático. <strong>Proyecto:</strong> los 8 clientes, CRM y seguimiento. <strong>Retainer:</strong> monitoreo y reporte mensual. <strong>Objeción:</strong> “Ya tenemos un grupo de WhatsApp” → “El grupo no te dice quién no repuso ni te recuerda a quién escribirle”.</p></div></details>
+    </section>
+
+    <section class="section">
+      <h2>Errores comunes</h2>
+      <details class="acc" open><summary>Elegir un nicho por moda</summary><div class="acc__body"><p>Si no tienes acceso ni conoces el proceso, vas a aprender a golpes. Los cinco filtros existen para eso.</p></div></details>
+      <details class="acc"><summary>Ofrecer “automatización” sin fase</summary><div class="acc__body"><p>El cliente no sabe qué compra ni cuándo termina. Las tres fases ordenan el riesgo.</p></div></details>
+      <details class="acc"><summary>Ignorar a quien usa la herramienta</summary><div class="acc__body"><p>El equipo puede boicotear una herramienta que siente impuesta. Involucralo desde el piloto.</p></div></details>
+      <details class="acc"><summary>No escribir qué no incluye</summary><div class="acc__body"><p>Todo proyecto tiene un borde. Si no lo escribes, el cliente lo estira y el margen desaparece.</p></div></details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span><h2>Quiz del módulo</h2>
+      <div class="quiz" data-quiz="ip3">
+        <article class="quiz-q" data-correct="b" data-explain="El decisor accesible es uno de los cinco filtros; sin acceso a quien firma, el ciclo de venta se estira."><p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Cuál es un criterio para elegir nicho?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Que use la herramienta más moderna.</button><button class="quiz-opt" data-opt="b" data-letter="b">Tener acceso al decisor y una fuga medible.</button><button class="quiz-opt" data-opt="c" data-letter="c">Que todos los competidores ya lo usen.</button><button class="quiz-opt" data-opt="d" data-letter="d">Que el proyecto sea enorme.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="El equipo que usa la herramienta es quien puede frenar la adopción; hay que garantizarle que le devuelve tiempo y no lo reemplaza."><p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué le importa a “quien usa”?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">El ROI anual.</button><button class="quiz-opt" data-opt="b" data-letter="b">La marca del proveedor.</button><button class="quiz-opt" data-opt="c" data-letter="c">Que le quite trabajo y no lo reemplace.</button><button class="quiz-opt" data-opt="d" data-letter="d">El contrato con el área contable.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="a" data-explain="El piloto reduce el riesgo percibido: alcance chico, 30 días y una métrica base."><p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Para qué sirve el piloto?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Para demostrar valor con bajo riesgo.</button><button class="quiz-opt" data-opt="b" data-letter="b">Para cobrar el proyecto completo.</button><button class="quiz-opt" data-opt="c" data-letter="c">Para evitar el contrato.</button><button class="quiz-opt" data-opt="d" data-letter="d">Para reemplazar el retainer.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="d" data-explain="La propuesta debe decir qué no incluye; si no, el alcance se estira y el margen se pierde."><p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Qué debe incluir una propuesta?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Solo el precio.</button><button class="quiz-opt" data-opt="b" data-letter="b">Solo la tecnología.</button><button class="quiz-opt" data-opt="c" data-letter="c">Todas las tareas posibles.</button><button class="quiz-opt" data-opt="d" data-letter="d">Alcance, fases, métrica y qué no incluye.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="b" data-explain="La secuencia recomendada es piloto, proyecto completo y retainer: primero se prueba, después se escala y luego se mantiene."><p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Cuál es la secuencia comercial?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Retainer, piloto, proyecto.</button><button class="quiz-opt" data-opt="b" data-letter="b">Piloto, proyecto completo, retainer.</button><button class="quiz-opt" data-opt="c" data-letter="c">Proyecto completo, retainer, piloto.</button><button class="quiz-opt" data-opt="d" data-letter="d">Piloto, retainer, proyecto.</button></div><p class="quiz-feedback"></p></article>
+        <div class="quiz-footer"><p class="quiz-progress"><b>0</b> de 5 correctas</p><button class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button></div>
+      </div>
+    </section>
+
+    <section class="section"><h2>Recursos</h2><div class="card-grid"><article class="card"><h3>Propuesta</h3><p><a href="../recursos.html#propuesta">Plantilla de una página</a></p></article><article class="card"><h3>Fuente</h3><p><a href="https://www.youtube.com/watch?v=BMbg9SvJuc8" target="_blank" rel="noopener">Curso Definitivo de IA Partner</a></p></article></div></section>
+
+    <section class="module-end" id="cierre"><h2>Módulo 3 completado</h2><p>Tienes nicho y oferta. Ahora falta el número: cuánto cobrar sin trabajar a pérdida y sin romper el retorno del cliente.</p><button class="btn js-complete" disabled>Marcar módulo como completado</button><p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p></section>
+    <nav class="modnav" id="modnav"></nav>
+  </main>
+</div>
+<footer id="footer"></footer>
+</body>
+</html>

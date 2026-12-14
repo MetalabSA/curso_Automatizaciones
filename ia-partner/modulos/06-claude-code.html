@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Módulo 6 · Claude Code y stack técnico</title>
+<meta name="theme-color" content="#1f4436">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/curso.css">
+<script defer src="../assets/js/curso.js"></script>
+<script defer src="../assets/js/widgets.js"></script>
+</head>
+<body data-page="modulo" data-module="6" data-root="..">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="topbar"></header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="contenido" class="module">
+
+    <section class="module-hero">
+      <p class="eyebrow">Módulo 06 · 45 minutos</p>
+      <h1>Claude Code y stack técnico</h1>
+      <p class="lead">Para entender qué hay detrás de una implementación profunda: agentes que trabajan sobre archivos y código, contexto limitado, instrucciones persistentes, herramientas MCP y patrones multiagente.</p>
+      <ul class="chips"><li class="chip chip--terra">⏱ 45 min</li><li class="chip">🎯 Nivel técnico</li><li class="chip">🧰 Constructor de contrato</li><li class="chip chip--salvia">Tarea: contrato + caso</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="callout callout--info"><p class="callout__title">En 3 minutos</p>
+      <ul style="margin-bottom:0"><li><strong>Claude Code</strong> es un agente local: observa archivos, razona y ejecuta herramientas.</li><li>La <strong>ventana de contexto</strong> se llena; hay que administrarla.</li><li><strong>CLAUDE.md</strong> guarda reglas permanentes; las <strong>skills</strong> se cargan cuando hacen falta.</li><li><strong>MCP</strong> conecta herramientas; el <strong>contrato</strong> define objetivo, prueba y fracaso.</li></ul></div>
+      <h2>Objetivos</h2>
+      <ul class="clean"><li>Entender el ciclo de trabajo de un agente local.</li><li>Administrar contexto con archivos de instrucciones y comandos.</li><li>Diferenciar CLAUDE.md, skill, MCP y contrato.</li><li>Conocer los seis patrones multiagente y cuándo usarlos.</li></ul>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 1</span>
+      <h2>Claude Code: el agente que trabaja en tu computadora</h2>
+      <p class="dropcap">Claude Code no es un chat al que le pegas texto. Es un agente que corre en tu entorno, lee archivos, ejecuta comandos, edita código y prueba lo que hizo. Su ciclo se repite hasta que se cumple el objetivo o se llega a un límite:</p>
+      <div class="wf"><div class="wf__row"><div class="wf__box wf__box--trigger">Observar<small>contexto y archivos</small></div><span class="wf__arrow">→</span><div class="wf__box wf__box--ai">Razonar<small>elegir pasos</small></div><span class="wf__arrow">→</span><div class="wf__box wf__box--out">Actuar<small>editar y probar</small></div></div><p class="wf__caption">Un agente con permisos puede leer, escribir y ejecutar. Define límites desde el inicio.</p></div>
+      <div class="callout callout--warn"><p class="callout__title">Permisos</p><p>Si le das acceso a un repositorio o a producción, puede romper algo. Usa un entorno de prueba, respaldos y aprobación humana para acciones sensibles.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 2</span>
+      <h2>La ventana de contexto</h2>
+      <p>La ventana de contexto es la memoria activa: lo que leíste, los archivos que pasaste y las respuestas anteriores. Cuando se llena, el modelo pierde instrucciones, mezcla datos o repite errores. Se llama degradación de instrucciones.</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Comando</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead><tbody>
+        <tr><td><code class="inline">/clear</code></td><td>Borra la conversación activa.</td><td>Cambias de tarea o proyecto.</td></tr>
+        <tr><td><code class="inline">/compact</code></td><td>Resume el historial y libera tokens.</td><td>La sesión creció y la calidad baja.</td></tr>
+        <tr><td><code class="inline">/usage</code> · <code class="inline">/context</code></td><td>Muestra consumo, costo y límites.</td><td>Antes de una tarea larga.</td></tr>
+        <tr><td><code class="inline">/init</code></td><td>Analiza el proyecto y genera instrucciones.</td><td>Proyecto nuevo.</td></tr>
+        <tr><td><code class="inline">/goal</code></td><td>Fija un objetivo cerrado con autoevaluación.</td><td>Tareas largas con criterio de éxito.</td></tr>
+        <tr><td><code class="inline">/loop</code></td><td>Ejecuta una instrucción en intervalos.</td><td>Trabajos periódicos.</td></tr>
+      </tbody></table></div>
+      <p class="small">Los comandos disponibles pueden variar según la versión. Verifica con <code class="inline">/help</code> en tu instalación.</p>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 3</span>
+      <h2>CLAUDE.md, skills y contrato</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Archivo</th><th>Cuándo se carga</th><th>Para qué sirve</th></tr></thead><tbody>
+        <tr><td><b>CLAUDE.md</b></td><td>Siempre, al iniciar.</td><td>Reglas, arquitectura, comandos, estilo y límites del proyecto.</td></tr>
+        <tr><td><b>Skill</b> (<code class="inline">.claude/skills/</code>)</td><td>Solo cuando la tarea la invoca.</td><td>Un procedimiento repetible: facturas, informes, evaluación.</td></tr>
+        <tr><td><b>contract.md</b></td><td>Antes de una tarea compleja.</td><td>Objetivo, alcance, prueba, límites y criterios de fracaso.</td></tr>
+      </tbody></table></div>
+      <p class="small">El curso fuente lo llama <code class="inline">claude.md</code>. Las versiones actuales suelen usar <code class="inline">CLAUDE.md</code>; verifica el nombre y la ruta en tu instalación.</p>
+      <div class="snippet"><div class="snippet__head"><span class="snippet__label">Copiar y pegar</span><span class="snippet__where">CLAUDE.md del proyecto</span><button type="button" class="copy" data-copy="#ip6-claude">Copiar</button></div><div class="snippet__body"><p class="snippet__what"><strong>Contexto permanente:</strong> lo que el agente debe saber antes de tocar nada.</p><pre><code id="ip6-claude"># Proyecto: [nombre]
+## Qué es
+[una frase]
+## Stack
+- [Node / Python / n8n / Supabase / etc.]
+## Comandos
+- Instalar: [comando]
+- Probar: [comando]
+## Reglas
+- No tocar [archivo o carpeta].
+- Pedir aprobación antes de [acción sensible].
+- Si un test falla, detenerse y mostrar el error.
+## Criterio de éxito
+- [test o métrica que debe pasar].</code></pre></div></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 4</span>
+      <h2>MCP: herramientas externas</h2>
+      <p><strong>MCP</strong> (Model Context Protocol) es un estándar para conectar agentes con herramientas y datos: Gmail, Calendar, Supabase, Netlify, n8n, Apify y otros. En n8n existe como MCP Server y MCP Client Tool; Claude Code lo usa para exponer herramientas sin construir una integración a medida para cada modelo.</p>
+      <ul class="clean"><li><strong>Alcance mínimo:</strong> solo las herramientas que la tarea necesita.</li><li><strong>Token propio:</strong> no uses la credencial principal.</li><li><strong>Permisos:</strong> lectura por defecto; escritura con aprobación.</li><li><strong>Registro:</strong> guarda qué se ejecutó y cuándo.</li></ul>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Simulador</span>
+      <h2>Constructor de contrato</h2>
+      <p>Completa los cinco campos y obtené un contrato de tarea en Markdown. Es la diferencia entre “haz algo” y “haz esto, con esta prueba y este criterio de fracaso”.</p>
+      <div class="builder">
+        <div class="builder__grid">
+          <div class="builder__full"><label for="contract-goal">Objetivo</label><input id="contract-goal" placeholder="Ej: crear un flujo que avise a las cafeterías que deben reponer"></div>
+          <div class="builder__full"><label for="contract-scope">Alcance</label><input id="contract-scope" placeholder="Ej: 8 clientes, aviso por WhatsApp y registro en Sheets"></div>
+          <div class="builder__full"><label for="contract-test">Prueba de verificación</label><input id="contract-test" placeholder="Ej: 3 clientes de prueba reciben el aviso y la fila queda registrada"></div>
+          <div class="builder__full"><label for="contract-limits">Límites y supuestos</label><input id="contract-limits" placeholder="Ej: no tocar el CRM; solo lectura de pedidos"></div>
+          <div class="builder__full"><label for="contract-fail">Criterio de fracaso</label><input id="contract-fail" placeholder="Ej: si un cliente recibe dos avisos o no queda registro, detenerse"></div>
+        </div>
+        <div class="builder__out"><pre id="contract-out"></pre></div>
+        <div class="builder__actions"><button type="button" class="copy" data-copy="#contract-out">Copiar contrato</button></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 5</span>
+      <h2>Seis patrones multiagente</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Patrón</th><th>Cómo funciona</th><th>Cuándo sirve</th></tr></thead><tbody>
+        <tr><td><b>Clasificar y actuar</b></td><td>Un agente clasifica y deriva a especialistas.</td><td>Muchos tipos de consulta.</td></tr>
+        <tr><td><b>Repartir y sintetizar</b></td><td>Varios agentes analizan en paralelo y uno integra.</td><td>Volumen de documentos o reseñas.</td></tr>
+        <tr><td><b>Verificación adversaria</b></td><td>Uno produce, otros auditan hasta acordar.</td><td>Alto riesgo o precisión.</td></tr>
+        <tr><td><b>Generar y filtrar</b></td><td>Se generan opciones y se criban con reglas.</td><td>Contenido, variantes, propuestas.</td></tr>
+        <tr><td><b>Torneo</b></td><td>Se comparan alternativas por pares.</td><td>Elegir la mejor entre varias.</td></tr>
+        <tr><td><b>Bucle hasta terminar</b></td><td>El agente se evalúa contra un criterio y repite.</td><td>Arreglar tests o refinar.</td></tr>
+      </tbody></table></div>
+      <div class="callout callout--tip"><p class="callout__title">Empieza por uno</p><p>Un agente con buenas herramientas y un contrato claro suele alcanzar. Los patrones se justifican por volumen, especialización o verificación, no por moda.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Idea 6</span>
+      <h2>RAG local y prospección</h2>
+      <p>Si los documentos son sensibles, el índice se puede ejecutar en infraestructura propia con <strong>Qdrant</strong>, una base vectorial open source. Los pasos son los mismos de RAG: chunking, embeddings, almacenamiento y recuperación por similitud. La diferencia es dónde viven los datos.</p>
+      <div class="callout callout--warn"><p class="callout__title">Prospección: el límite es legal y reputacional</p><p>Extraer contactos públicos y enviar correos masivos tiene reglas. No lo hagas sin base legal, consentimiento y cumplimiento de la normativa de datos y anti-spam de tu país. Respeta los términos de las plataformas y los derechos de autor del contenido ajeno.</p></div>
+    </section>
+
+    <section class="section">
+      <span class="section__kicker">Decisión</span>
+      <h2>n8n o Claude Code</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th></th><th>n8n</th><th>Claude Code</th></tr></thead><tbody>
+        <tr><td><b>Qué hace</b></td><td>Conecta apps y ejecuta flujos.</td><td>Trabaja sobre archivos, código y repositorios.</td></tr>
+        <tr><td><b>Quién lo usa</b></td><td>Dueño, operación, marketing.</td><td>Equipo técnico o implementador.</td></tr>
+        <tr><td><b>Ventaja</b></td><td>Visible, editable, 24/7.</td><td>Potencia para construir y probar.</td></tr>
+        <tr><td><b>Cuándo</b></td><td>Procesos repetitivos entre sistemas.</td><td>Producto, automatización profunda, código.</td></tr>
+      </tbody></table></div>
+      <div class="callout callout--case"><p class="callout__title">Se complementan</p><p>n8n para la operación diaria del cliente; Claude Code para construir las piezas que n8n no resuelve solo. No son excluyentes.</p></div>
+    </section>
+
+    <section class="section task-box" id="tarea">
+      <div class="task-box__head"><div><span class="task-box__label">Tarea del módulo</span><h2 style="margin-top:10px">Un contrato y un caso</h2></div><span class="task-progress">0 de 5 pasos marcados</span></div>
+      <div class="task-box__meta"><span><b>Entregable:</b> contrato + decisión n8n/Claude Code</span><span><b>Tiempo:</b> 40 min</span></div>
+      <ol><li>Elige una tarea chica que podría hacer un agente.</li><li>Escribe objetivo, alcance y prueba.</li><li>Define límites y criterio de fracaso.</li><li>Decidí si va en n8n, Claude Code o ambos.</li><li>Anota qué herramienta MCP o API necesitarías.</li></ol>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-task="ip6-t1"><span>Objetivo y alcance escritos.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip6-t2"><span>Prueba verificable.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip6-t3"><span>Límites y criterio de fracaso.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip6-t4"><span>Decisión n8n / Claude Code / ambos.</span></label></li>
+        <li><label><input type="checkbox" data-task="ip6-t5"><span>Herramienta o API necesaria.</span></label></li>
+      </ul>
+      <details class="solution"><summary>Ver un ejemplo resuelto</summary><div class="solution__body"><p><strong>Objetivo:</strong> generar un reporte semanal de reposición. <strong>Alcance:</strong> leer pedidos de Sheets, calcular reposición y enviar un resumen a Telegram. <strong>Prueba:</strong> con 3 filas de prueba, el reporte muestra los clientes correctos. <strong>Límites:</strong> solo lectura; no enviar mensajes a clientes. <strong>Fracaso:</strong> si incluye un cliente sin pedido o duplica el envío. <strong>Decisión:</strong> n8n para el flujo; Claude Code para el script de análisis si la lógica es compleja.</p></div></details>
+    </section>
+
+    <section class="section">
+      <h2>Errores comunes</h2>
+      <details class="acc" open><summary>Contexto eterno</summary><div class="acc__body"><p>Un hilo con 100 archivos pierde precisión. Usa /compact o abrí una sesión nueva con un objetivo claro.</p></div></details>
+      <details class="acc"><summary>Darle acceso total a un agente</summary><div class="acc__body"><p>Los permisos se otorgan por tarea, no por comodidad. Empieza por lectura y un entorno de prueba.</p></div></details>
+      <details class="acc"><summary>Confundir un skill con un proyecto</summary><div class="acc__body"><p>Un skill es un procedimiento que se carga cuando conviene. Las reglas del proyecto van en CLAUDE.md.</p></div></details>
+      <details class="acc"><summary>Automatizar prospección sin cumplimiento</summary><div class="acc__body"><p>El correo masivo sin base legal puede costar caro. Asesoráte antes de implementar.</p></div></details>
+    </section>
+
+    <section class="section" id="quiz">
+      <span class="section__kicker">Autoevaluación</span><h2>Quiz del módulo</h2>
+      <div class="quiz" data-quiz="ip6">
+        <article class="quiz-q" data-correct="b" data-explain="El agente observa el contexto, razona los pasos y actúa ejecutando herramientas hasta cumplir el objetivo o llegar a un límite."><p class="quiz-q__prompt"><span class="quiz-q__num">1</span> ¿Cuál es el ciclo de Claude Code?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Leer, copiar, pegar.</button><button class="quiz-opt" data-opt="b" data-letter="b">Observar, razonar, actuar.</button><button class="quiz-opt" data-opt="c" data-letter="c">Entrenar, validar, publicar.</button><button class="quiz-opt" data-opt="d" data-letter="d">Preguntar, esperar, repetir.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="c" data-explain="Las reglas del proyecto viven en CLAUDE.md y se cargan al inicio; las skills se cargan solo cuando la tarea las necesita."><p class="quiz-q__prompt"><span class="quiz-q__num">2</span> ¿Qué diferencia hay entre CLAUDE.md y una skill?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Ninguna; son sinónimos.</button><button class="quiz-opt" data-opt="b" data-letter="b">La skill se carga siempre y CLAUDE.md nunca.</button><button class="quiz-opt" data-opt="c" data-letter="c">CLAUDE.md es permanente; la skill se carga bajo demanda.</button><button class="quiz-opt" data-opt="d" data-letter="d">CLAUDE.md es solo para código; la skill para texto.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="a" data-explain="MCP es un estándar para conectar modelos con herramientas, APIs y datos externos."><p class="quiz-q__prompt"><span class="quiz-q__num">3</span> ¿Qué es MCP?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Un estándar para conectar agentes con herramientas y datos.</button><button class="quiz-opt" data-opt="b" data-letter="b">Un modelo de lenguaje.</button><button class="quiz-opt" data-opt="c" data-letter="c">Un tipo de base vectorial.</button><button class="quiz-opt" data-opt="d" data-letter="d">Un comando de Telegram.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="d" data-explain="El contrato define objetivo, alcance, prueba, límites y criterio de fracaso antes de escribir código."><p class="quiz-q__prompt"><span class="quiz-q__num">4</span> ¿Para qué sirve un contrato de tarea?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Para pagar menos.</button><button class="quiz-opt" data-opt="b" data-letter="b">Para reemplazar el test.</button><button class="quiz-opt" data-opt="c" data-letter="c">Para esconder el alcance.</button><button class="quiz-opt" data-opt="d" data-letter="d">Para definir objetivo, prueba, límites y fracaso antes de construir.</button></div><p class="quiz-feedback"></p></article>
+        <article class="quiz-q" data-correct="b" data-explain="Un patrón multiagente se justifica cuando hay volumen, especialización o necesidad de verificación independiente; no por moda."><p class="quiz-q__prompt"><span class="quiz-q__num">5</span> ¿Cuándo conviene usar varios agentes?</p><div class="quiz-opts"><button class="quiz-opt" data-opt="a" data-letter="a">Siempre que exista una tarea.</button><button class="quiz-opt" data-opt="b" data-letter="b">Cuando hay volumen, especialización o verificación.</button><button class="quiz-opt" data-opt="c" data-letter="c">Solo para impresionar al cliente.</button><button class="quiz-opt" data-opt="d" data-letter="d">Cuando el modelo no sabe responder.</button></div><p class="quiz-feedback"></p></article>
+        <div class="quiz-footer"><p class="quiz-progress"><b>0</b> de 5 correctas</p><button class="btn btn--ghost btn--sm quiz-reset">Reiniciar quiz</button></div>
+      </div>
+    </section>
+
+    <section class="section"><h2>Recursos</h2><div class="card-grid"><article class="card"><h3>Plantillas</h3><p><a href="../recursos.html#claude">CLAUDE.md y contrato</a></p></article><article class="card"><h3>Fuente</h3><p><a href="https://www.youtube.com/watch?v=BMbg9SvJuc8" target="_blank" rel="noopener">Curso Definitivo de IA Partner</a></p></article></div></section>
+
+    <section class="module-end" id="cierre"><h2>Módulo 6 completado</h2><p>Ya entiendes el stack técnico. Falta convertir todo en un plan de captación y de 90 días que te lleve al primer cliente.</p><button class="btn js-complete" disabled>Marcar módulo como completado</button><p class="complete-status" data-complete-status>Completa el quiz para habilitar este botón.</p></section>
+    <nav class="modnav" id="modnav"></nav>
+  </main>
+</div>
+<footer id="footer"></footer>
+</body>
+</html>
